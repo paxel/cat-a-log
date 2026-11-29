@@ -29,7 +29,7 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: line-tables-only
     steps:
       # The full history, for the blame and the new-code period.
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       # Clippy compiles the desktop's build scripts, so the same system
@@ -54,7 +54,7 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
-          flutter-version: 3.47.9
+          flutter-version: 3.50.1
           cache: true
       - name: Dart packages of the core and the app
         run: |
@@ -63,12 +63,12 @@ jobs:
       # The LCOV files sonar-project.properties names, from the same script
       # as the coverage floors. It never stops the scan: a group below its
       # floor still writes its file. CI and the release gate hold the floors.
-      - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-llvm-cov
       - name: Coverage (LCOV for the analyzer)
         continue-on-error: true
         run: tool/coverage.sh
-      - uses: SonarSource/sonarqube-scan-action@e805d875275f728fac1885b413934be6d7c63f65 # v8.4.1
+      - uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SQ_TOKEN }}

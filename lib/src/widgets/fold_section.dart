@@ -1,5 +1,5 @@
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A section that folds: a header with the count and a chevron, the
 /// rows under it only while open. Closed until the keeper opens it; the

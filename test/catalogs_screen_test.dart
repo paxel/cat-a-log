@@ -8,7 +8,7 @@ import 'package:catlog/main.dart' show CatlogApp;
 import 'package:catlog/src/move_to_catalog.dart' show CatalogSwitching;
 import 'package:catlog/src/pet_mode.dart';
 import 'package:catlog/src/screens/home_shell.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'notes_helper.dart';

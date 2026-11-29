@@ -171,8 +171,8 @@ Future<void> playMoment(CatalogStore store, Cheer moment) =>
 /// Asks for an audio file and keeps a copy of it with the app, so the
 /// choice outlives the file it came from. Null when nothing was picked.
 Future<OwnSound?> pickOwnSound(Cheer moment) async {
-  final picked = await FilePicker.platform.pickFiles(type: FileType.audio);
-  final source = picked?.files.singleOrNull?.path;
+  final picked = await FilePicker.pickFile(type: FileType.audio);
+  final source = picked?.path;
   if (source == null) return null;
   final dir = await getApplicationSupportDirectory();
   final sounds = Directory('${dir.path}/sounds');

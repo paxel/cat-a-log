@@ -80,6 +80,8 @@ fn snapshot(name: &str, prepare: impl FnOnce(&mut App)) {
     catlog_gui::tips::mark_all_seen(app.store());
     prepare(&mut app);
     let mut harness = Harness::builder()
+        // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+        .with_accessibility_check(false)
         .with_size(egui::vec2(1440.0, 900.0))
         .wgpu()
         .build_ui_state(
@@ -92,7 +94,7 @@ fn snapshot(name: &str, prepare: impl FnOnce(&mut App)) {
     harness.run();
     let options = SnapshotOptions::default()
         .threshold(1.5)
-        .failed_pixel_count_threshold(400);
+        .max_failed_pixels(400);
     harness.snapshot_options(name, &options);
 }
 

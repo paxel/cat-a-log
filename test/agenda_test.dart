@@ -6,7 +6,7 @@ import 'package:catlog/src/field_editing.dart';
 import 'package:catlog/src/screens/agenda_screen.dart';
 import 'package:catlog/src/screens/cat_detail_screen.dart';
 import 'package:catlog/src/widgets/reminder_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// #74: the agenda lists every active plan ordered by date, pins

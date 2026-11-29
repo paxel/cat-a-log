@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A quiet fur pattern behind every page (#99): beige on beige, one of
 /// six coats picked anew each time the app opens. The scaffolds are

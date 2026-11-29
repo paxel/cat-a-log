@@ -1,5 +1,5 @@
 import 'package:catlog/src/fur_background.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The fur ground (#99): one of six coats behind every page, beige on

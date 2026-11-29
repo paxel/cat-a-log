@@ -66,7 +66,7 @@ impl PhotoViewer {
             self.index = (self.index + 1) % count;
         }
         let size = ctx.viewport_rect().size() - Vec2::new(80.0, 80.0);
-        let modal = egui::Modal::new(egui::Id::new("photo-viewer")).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique("photo-viewer")).show(ctx, |ui| {
             ui.set_width(size.x.max(200.0));
             ui.horizontal(|ui| {
                 ui.heading(format!("{} / {count}", self.index + 1));
@@ -201,7 +201,7 @@ impl PhotoEditor {
         let mut result = None;
         let mut close = false;
         let size = ctx.viewport_rect().size() - Vec2::new(80.0, 80.0);
-        let modal = egui::Modal::new(egui::Id::new("photo-editor")).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique("photo-editor")).show(ctx, |ui| {
             ui.set_width(size.x.max(200.0));
             ui.heading(title);
             ui.label(hint);

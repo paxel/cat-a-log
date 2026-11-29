@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:catalog_core/catalog_core.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
@@ -112,9 +112,9 @@ class _RestoreScreenState extends State<RestoreScreen> {
   }
 
   Future<void> _pickFiles() async {
-    final picked = await FilePicker.platform.pickFiles(allowMultiple: true);
-    if (picked == null || !mounted) return;
-    for (final f in picked.files) {
+    final picked = await FilePicker.pickFiles();
+    if (picked.isEmpty || !mounted) return;
+    for (final f in picked) {
       if (f.path case final path?) _files.add(File(path));
     }
     _regroup();

@@ -3,7 +3,7 @@ import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/help.dart';
 import 'package:catlog/src/screens/clowder_list_screen.dart';
 import 'package:catlog/src/spotlight.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Help is always one tap away and explains the page you are on.

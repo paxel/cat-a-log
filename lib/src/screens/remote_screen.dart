@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:catalog_core/catalog_core.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../exclusive.dart';
 import '../import_summary.dart';
@@ -72,7 +72,12 @@ class _RemoteScreenState extends State<RemoteScreen> {
   Future<void> _choose() async {
     final chosen = Platform.isAndroid
         ? await SafSyncFolder.pick()
-        : await FilePicker.platform.getDirectoryPath();
+        : switch (await FilePicker.pickDirectory()) {
+            // A directory URI ends in a separator; the kept path never did.
+            final uri? when uri.scheme == 'file' =>
+              uri.toFilePath().replaceFirst(RegExp(r'(?<=.)[\\/]$'), ''),
+            _ => null,
+          };
     if (chosen != null && mounted && widget.store.isOpen) _use(chosen);
   }
 

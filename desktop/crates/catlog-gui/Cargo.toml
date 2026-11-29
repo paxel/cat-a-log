@@ -17,22 +17,22 @@ path = "src/bin/catlog.rs"
 [dependencies]
 catlog-core = { path = "../catlog-core", version = "2.6.0" }
 catlog-l10n = { path = "../catlog-l10n", version = "2.6.0" }
-eframe = "0.35"
-egui = "0.35"
-egui_extras = "0.35"
+eframe = "0.37"
+egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
+egui_extras = "0.37"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 directories = "6"
 sys-locale = "0.3"
-getrandom = "0.3"
-qrcode = { version = "0.14", default-features = false }
+getrandom = "0.4"
+qrcode = { version = "0.15", default-features = false }
 barcoders = { version = "2", default-features = false }
 hex = "0.4"
-rfd = "0.17"
+rfd = "0.18"
 notify-rust = "4"
 open = "5"
-rodio = { version = "0.22", default-features = false, features = ["wav", "mp3", "flac", "vorbis", "playback"] }
+rodio = { version = "0.23", default-features = false, features = ["wav", "mp3", "flac", "vorbis", "playback"] }
 ab_glyph = "0.2"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 
@@ -41,8 +41,8 @@ catlog-l10n = { path = "../catlog-l10n", version = "2.6.0" }
 
 [dev-dependencies]
 ttf-parser = "0.25"
-lopdf = "0.43"
-egui_kittest = { version = "0.35", features = ["wgpu", "snapshot"] }
+lopdf = "0.47"
+egui_kittest = { version = "0.37", features = ["wgpu", "snapshot"] }
 tempfile = "3.10"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 

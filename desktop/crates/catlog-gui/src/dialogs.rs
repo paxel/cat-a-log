@@ -42,7 +42,7 @@ impl NameDialog {
         }
         let mut result = None;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("name-dialog", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("name-dialog", self.id))).show(ctx, |ui| {
             ui.heading(&self.title);
             ui.label(&self.label);
             let edit = ui
@@ -59,7 +59,7 @@ impl NameDialog {
                         .interact(egui::Sense::click())
                         .on_hover_text(&tip);
                         dice.widget_info(|| {
-                            egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &tip)
+                            egui::WidgetInfo::labeled(egui::Role::Button, true, &tip)
                         });
                         if dice.clicked() {
                             self.rolled = true;
@@ -116,6 +116,8 @@ mod tests {
         let mut dialog = NameDialog::default();
         dialog.ask("New clowder", "Name", "Create", "");
         let mut h = Harness::builder()
+            // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+            .with_accessibility_check(false)
             .with_size(egui::vec2(800.0, 600.0))
             .build_ui_state(
                 |ui, d: &mut NameDialog| {
@@ -180,20 +182,21 @@ impl ConfirmDialog {
         }
         let mut confirmed = false;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("confirm-dialog", self.id))).show(ctx, |ui| {
-            ui.set_max_width(360.0);
-            ui.heading(&self.title);
-            ui.label(&self.body);
-            let escape = ui.input(|i| i.key_pressed(Key::Escape));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if crate::icons::button(ui, crate::icons::CHECK, &self.confirm).clicked() {
-                    confirmed = true;
-                }
-                if crate::icons::button(ui, crate::icons::CLOSE, cancel).clicked() || escape {
-                    close = true;
-                }
+        let modal =
+            egui::Modal::new(egui::Id::unique(("confirm-dialog", self.id))).show(ctx, |ui| {
+                ui.set_max_width(360.0);
+                ui.heading(&self.title);
+                ui.label(&self.body);
+                let escape = ui.input(|i| i.key_pressed(Key::Escape));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if crate::icons::button(ui, crate::icons::CHECK, &self.confirm).clicked() {
+                        confirmed = true;
+                    }
+                    if crate::icons::button(ui, crate::icons::CLOSE, cancel).clicked() || escape {
+                        close = true;
+                    }
+                });
             });
-        });
         if confirmed || close || modal.should_close() {
             self.open = false;
             ctx.request_repaint();

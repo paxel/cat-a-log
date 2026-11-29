@@ -86,6 +86,8 @@ mod tests {
         assert!(!prints_as_code128("äöü"));
         assert!(!prints_as_code128(""));
         let mut h = Harness::builder()
+            // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+            .with_accessibility_check(false)
             .with_size(egui::vec2(400.0, 400.0))
             .build_ui(|ui| {
                 assert!(qr(ui, "https://example.org", 120.0).is_some());

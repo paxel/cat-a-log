@@ -1,5 +1,5 @@
 import 'package:catlog/src/celebration.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The paw: a quick local success shows a green paw at the tapped

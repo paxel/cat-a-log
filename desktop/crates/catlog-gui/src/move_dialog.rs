@@ -79,7 +79,7 @@ impl MoveDialog {
         }
         let mut moved = false;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("move-dialog", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("move-dialog", self.id))).show(ctx, |ui| {
             ui.heading(t.move_to());
             for c in &self.clowders {
                 // The home they are in now is named as such; the tick

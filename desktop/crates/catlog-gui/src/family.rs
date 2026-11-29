@@ -191,7 +191,7 @@ pub fn show_family(
                         );
                         let name = cat.name.clone();
                         response.widget_info(|| {
-                            egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &name)
+                            egui::WidgetInfo::labeled(egui::Role::Button, true, &name)
                         });
                         if response.clicked() {
                             opened = Some(cat.id.clone());

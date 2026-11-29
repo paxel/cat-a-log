@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../move_to_catalog.dart';

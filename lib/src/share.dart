@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'exclusive.dart';
@@ -12,7 +12,9 @@ Future<ShareResult?> shareFiles(BuildContext context, List<XFile> files) {
   // One share sheet at a time (#91).
   return runExclusive(
     'share',
-    () => Share.shareXFiles(files, sharePositionOrigin: origin),
+    () => SharePlus.instance.share(
+      ShareParams(files: files, sharePositionOrigin: origin),
+    ),
     context: context,
   );
 }

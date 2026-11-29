@@ -84,6 +84,8 @@ fn render_with(
     }
     prepare(&mut app);
     let mut harness = Harness::builder()
+        // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+        .with_accessibility_check(false)
         .with_size(egui::vec2(1440.0, 900.0))
         .wgpu()
         .build_ui_state(

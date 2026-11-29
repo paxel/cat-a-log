@@ -18,6 +18,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Written by `flutter gen-l10n`, whose template still names the delegates Flutter 3.50 deprecates.
+    - lib/l10n/app_localizations.dart
   # Strict typing and the async and resource rules raised to errors
   # (cat-1015), as in oldbrainfix: no implicit dynamic, no dropped
   # Future, no stream or sink left open.

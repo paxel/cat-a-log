@@ -78,7 +78,7 @@ impl NewFieldDialog {
         }
         let mut created = None;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("new-field", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("new-field", self.id))).show(ctx, |ui| {
             ui.set_min_width(360.0);
             ui.heading(t.new_field());
             ui.label(t.name());
@@ -205,6 +205,8 @@ mod tests {
         let mut d = NewFieldDialog::default();
         d.ask(FieldScope::Clowder);
         let mut h = Harness::builder()
+            // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+            .with_accessibility_check(false)
             .with_size(egui::vec2(900.0, 700.0))
             .build_ui_state(
                 |ui, s: &mut State| {

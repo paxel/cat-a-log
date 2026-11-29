@@ -7,7 +7,7 @@ import 'package:catlog/l10n/app_localizations_en.dart';
 import 'package:catlog/src/field_editing.dart';
 import 'package:catlog/src/field_labels.dart';
 import 'package:catlog/src/units.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Unit Values (#96): entered and shown in the device's unit, stored in

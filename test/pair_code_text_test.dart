@@ -1,6 +1,6 @@
 import 'package:catalog_core/catalog_core.dart';
 import 'package:catlog/src/widgets/pair_code_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The pair code shown to read and type: wrapped into short lines, each

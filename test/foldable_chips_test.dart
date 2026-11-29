@@ -1,6 +1,6 @@
 import 'package:catalog_core/catalog_core.dart';
 import 'package:catlog/src/widgets/foldable_chips.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Chips set once fold away: a header with the count, the chosen labels

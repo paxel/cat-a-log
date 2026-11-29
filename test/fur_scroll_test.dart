@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:catlog/src/fur_background.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The coat scrolls with the page it sits under and remembers where

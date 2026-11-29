@@ -3,7 +3,7 @@ import 'package:catalog_core/catalog_core.dart';
 import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/screens/card_screen.dart';
 import 'package:catlog/src/screens/cat_detail_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// #28: ID fields — typed or scanned identifiers, rendered scannable on

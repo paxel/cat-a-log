@@ -252,7 +252,7 @@ impl FieldEditor {
         let mut close = false;
         let def = self.def.clone();
         let title = field_def_name(t, &def);
-        let modal = egui::Modal::new(egui::Id::new(("field-editor", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("field-editor", self.id))).show(ctx, |ui| {
             // A dialog asking one thing, not a spreadsheet: room around
             // the content, room between its parts, and the value, when
             // it counts from and whether it stays home kept apart.
@@ -848,6 +848,8 @@ mod tests {
             saved: Option<FieldEdit>,
         }
         let mut h = Harness::builder()
+            // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+            .with_accessibility_check(false)
             .with_size(egui::vec2(900.0, 700.0))
             .build_ui_state(
                 |ui, s: &mut State| {

@@ -99,75 +99,77 @@ impl PositionPicker {
         }
         let mut result = None;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("position-picker", self.id))).show(ctx, |ui| {
-            ui.heading(t.pick_on_map());
-            ui.horizontal(|ui| {
-                let edit = ui.add(
-                    egui::TextEdit::singleline(&mut self.query)
-                        .desired_width(320.0)
-                        .hint_text(t.search_place_hint()),
-                );
-                let submitted = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-                if ui.button(t.search()).clicked() || submitted {
-                    self.search();
+        let modal =
+            egui::Modal::new(egui::Id::unique(("position-picker", self.id))).show(ctx, |ui| {
+                ui.heading(t.pick_on_map());
+                ui.horizontal(|ui| {
+                    let edit = ui.add(
+                        egui::TextEdit::singleline(&mut self.query)
+                            .desired_width(320.0)
+                            .hint_text(t.search_place_hint()),
+                    );
+                    let submitted = edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+                    if ui.button(t.search()).clicked() || submitted {
+                        self.search();
+                    }
+                    ui.separator();
+                    // The same closer and further the map page has, so a
+                    // place is picked as precisely here as it is read there.
+                    if crate::icons::icon_button(ui, crate::icons::ADD, t.zoom_in()).clicked() {
+                        self.map.viewport.zoom =
+                            (self.map.viewport.zoom + 1).min(crate::map::MAX_ZOOM);
+                    }
+                    if crate::icons::icon_button(ui, crate::icons::REMOVE, t.zoom_out()).clicked() {
+                        self.map.viewport.zoom = self
+                            .map
+                            .viewport
+                            .zoom
+                            .saturating_sub(1)
+                            .max(crate::map::MIN_ZOOM);
+                    }
+                });
+                if let Some(e) = &self.error {
+                    ui.colored_label(ui.visuals().error_fg_color, e);
                 }
-                ui.separator();
-                // The same closer and further the map page has, so a
-                // place is picked as precisely here as it is read there.
-                if crate::icons::icon_button(ui, crate::icons::ADD, t.zoom_in()).clicked() {
-                    self.map.viewport.zoom = (self.map.viewport.zoom + 1).min(crate::map::MAX_ZOOM);
+                let mut jump: Option<GeoHit> = None;
+                for hit in self.hits.iter().take(5) {
+                    if ui.link(&hit.name).clicked() {
+                        jump = Some(hit.clone());
+                    }
                 }
-                if crate::icons::icon_button(ui, crate::icons::REMOVE, t.zoom_out()).clicked() {
-                    self.map.viewport.zoom = self
-                        .map
-                        .viewport
-                        .zoom
-                        .saturating_sub(1)
-                        .max(crate::map::MIN_ZOOM);
+                if let Some(hit) = jump {
+                    self.jump_to(&hit);
                 }
-            });
-            if let Some(e) = &self.error {
-                ui.colored_label(ui.visuals().error_fg_color, e);
-            }
-            let mut jump: Option<GeoHit> = None;
-            for hit in self.hits.iter().take(5) {
-                if ui.link(&hit.name).clicked() {
-                    jump = Some(hit.clone());
-                }
-            }
-            if let Some(hit) = jump {
-                self.jump_to(&hit);
-            }
-            let pins: Vec<Pin> = self
-                .picked
-                .map(|(lat, lon)| Pin {
-                    id: "picked".into(),
-                    lat,
-                    lon,
-                    label: String::new(),
-                    highlighted: true,
-                    place: false,
-                })
-                .into_iter()
-                .collect();
-            if let MapAction::Click(lat, lon) =
-                self.map.show(ui, Vec2::new(640.0, 420.0), &pins, &[], &[])
-            {
-                self.picked = Some((lat, lon));
-            }
-            let escape = ui.input(|i| i.key_pressed(Key::Escape));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let ready = self.picked.is_some();
-                if ui.add_enabled(ready, egui::Button::new(t.ok())).clicked()
-                    && let Some((lat, lon)) = self.picked
+                let pins: Vec<Pin> = self
+                    .picked
+                    .map(|(lat, lon)| Pin {
+                        id: "picked".into(),
+                        lat,
+                        lon,
+                        label: String::new(),
+                        highlighted: true,
+                        place: false,
+                    })
+                    .into_iter()
+                    .collect();
+                if let MapAction::Click(lat, lon) =
+                    self.map.show(ui, Vec2::new(640.0, 420.0), &pins, &[], &[])
                 {
-                    result = Some(format!("{lat},{lon}"));
+                    self.picked = Some((lat, lon));
                 }
-                if ui.button(t.cancel()).clicked() || escape {
-                    close = true;
-                }
+                let escape = ui.input(|i| i.key_pressed(Key::Escape));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    let ready = self.picked.is_some();
+                    if ui.add_enabled(ready, egui::Button::new(t.ok())).clicked()
+                        && let Some((lat, lon)) = self.picked
+                    {
+                        result = Some(format!("{lat},{lon}"));
+                    }
+                    if ui.button(t.cancel()).clicked() || escape {
+                        close = true;
+                    }
+                });
             });
-        });
         if result.is_some() || close || modal.should_close() {
             self.open = false;
             ctx.request_repaint();

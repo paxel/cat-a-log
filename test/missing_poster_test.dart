@@ -4,7 +4,7 @@ import 'package:catlog/src/missing_poster.dart';
 import 'package:catlog/src/pdf_fonts.dart';
 import 'package:catlog/src/screens/missing_poster_screen.dart';
 import 'package:catlog/src/widgets/poster_frame.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:pdf/widgets.dart' as pw;

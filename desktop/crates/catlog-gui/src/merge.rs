@@ -136,7 +136,7 @@ impl MergeDialog {
         } else {
             t.merge_into().to_string()
         };
-        let modal = egui::Modal::new(egui::Id::new(("merge-dialog", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("merge-dialog", self.id))).show(ctx, |ui| {
             ui.set_max_width(420.0);
             ui.heading(title);
             if self.confirming {
@@ -285,41 +285,42 @@ impl TransferDialog {
         }
         let mut result = None;
         let mut close = false;
-        let modal = egui::Modal::new(egui::Id::new(("transfer-dialog", self.id))).show(ctx, |ui| {
-            ui.set_max_width(420.0);
-            ui.heading(t.move_to_catalog());
-            ui.strong(t.menu_catalog());
-            for (id, name) in &self.targets {
-                ui.radio_value(&mut self.target, Some(id.clone()), name.as_str());
-            }
-            ui.add_space(6.0);
-            ui.strong(t.choose_what_to_move());
-            egui::ScrollArea::vertical()
-                .max_height(240.0)
-                .show(ui, |ui| {
-                    for (_, name, is_clowder, on) in &mut self.options {
-                        let label = if *is_clowder {
-                            format!("{name} ({})", t.kind_clowder())
-                        } else {
-                            format!("{name} ({})", t.stray())
-                        };
-                        crate::icons::check_box(ui, on, label);
+        let modal =
+            egui::Modal::new(egui::Id::unique(("transfer-dialog", self.id))).show(ctx, |ui| {
+                ui.set_max_width(420.0);
+                ui.heading(t.move_to_catalog());
+                ui.strong(t.menu_catalog());
+                for (id, name) in &self.targets {
+                    ui.radio_value(&mut self.target, Some(id.clone()), name.as_str());
+                }
+                ui.add_space(6.0);
+                ui.strong(t.choose_what_to_move());
+                egui::ScrollArea::vertical()
+                    .max_height(240.0)
+                    .show(ui, |ui| {
+                        for (_, name, is_clowder, on) in &mut self.options {
+                            let label = if *is_clowder {
+                                format!("{name} ({})", t.kind_clowder())
+                            } else {
+                                format!("{name} ({})", t.stray())
+                            };
+                            crate::icons::check_box(ui, on, label);
+                        }
+                    });
+                ui.horizontal(|ui| {
+                    let ready = self.target.is_some() && !self.chosen().is_empty();
+                    if ui
+                        .add_enabled(ready, egui::Button::new(t.move_to_catalog()))
+                        .clicked()
+                        && let Some(target) = self.target.clone()
+                    {
+                        result = Some((target, self.chosen()));
+                    }
+                    if ui.button(t.cancel()).clicked() {
+                        close = true;
                     }
                 });
-            ui.horizontal(|ui| {
-                let ready = self.target.is_some() && !self.chosen().is_empty();
-                if ui
-                    .add_enabled(ready, egui::Button::new(t.move_to_catalog()))
-                    .clicked()
-                    && let Some(target) = self.target.clone()
-                {
-                    result = Some((target, self.chosen()));
-                }
-                if ui.button(t.cancel()).clicked() {
-                    close = true;
-                }
             });
-        });
         if result.is_some() || close || modal.should_close() {
             self.open = false;
             ctx.request_repaint();

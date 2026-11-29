@@ -66,6 +66,8 @@ fn main() {
     }
     let options = eframe::NativeOptions {
         viewport,
+        // eframe 0.37 falls back to system fonts by default; the app fetches its own Noto fonts.
+        system_font_fallback: false,
         ..Default::default()
     };
     let result = eframe::run_native(
