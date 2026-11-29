@@ -6,7 +6,7 @@ import 'package:catlog/src/screens/cat_detail_screen.dart';
 import 'package:catlog/src/screens/clowder_detail_screen.dart';
 import 'package:catlog/src/screens/field_graph_screen.dart';
 import 'package:catlog/src/units.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The graph (#97): offered once two values exist, drawn in the

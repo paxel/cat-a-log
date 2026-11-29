@@ -5,7 +5,7 @@ import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/chores/chore_dialog.dart';
 import 'package:catlog/src/chores/chore_reminders.dart';
 import 'package:catlog/src/sounds.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'notes_helper.dart';

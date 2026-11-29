@@ -3,7 +3,7 @@
 //! its label as a painted glyph, never as text, so the ARB strings stay
 //! the only words and the tests keep reading plain labels.
 
-use egui::{Align2, Atom, Button, Color32, FontFamily, FontId, Id, Response, Ui, Vec2};
+use egui::{Align2, Atom, Button, Color32, FontFamily, FontId, Response, Ui, Vec2};
 
 static MATERIAL_ICONS: &[u8] = include_bytes!("../assets/MaterialIcons-Regular.otf");
 
@@ -72,7 +72,7 @@ pub fn paint(ui: &Ui, rect: egui::Rect, icon: &str, color: Color32) {
 /// A button with an icon before its text; the accessible label is the
 /// text alone.
 pub fn button(ui: &mut Ui, icon: &str, text: impl Into<egui::WidgetText>) -> Response {
-    let id = Id::new(("icon-atom", icon)).with(ui.next_auto_id());
+    let id = egui::IdSalt::new(("icon-atom", icon));
     let response = Button::new((Atom::custom(id, Vec2::splat(SIZE)), text.into())).atom_ui(ui);
     if let Some(rect) = response.rect(id) {
         let color = ui.style().interact(&response.response).fg_stroke.color;
@@ -91,7 +91,7 @@ pub fn icon_button(ui: &mut Ui, icon: &str, label: &str) -> Response {
     let color = ui.style().interact(&response).fg_stroke.color;
     paint(ui, response.rect, icon, color);
     let words = label.to_string();
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &words));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &words));
     response
 }
 
@@ -100,7 +100,7 @@ pub fn icon_button(ui: &mut Ui, icon: &str, label: &str) -> Response {
 pub fn more_labeled(ui: &mut Ui, label: &str, add_contents: impl FnOnce(&mut Ui)) -> Response {
     let response = more(ui, add_contents).on_hover_text(label);
     let words = label.to_string();
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &words));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &words));
     response
 }
 
@@ -123,7 +123,7 @@ pub fn selectable(
     icon: &str,
     text: impl Into<egui::WidgetText>,
 ) -> Response {
-    let id = Id::new(("icon-atom", icon)).with(ui.next_auto_id());
+    let id = egui::IdSalt::new(("icon-atom", icon));
     let response = Button::selectable(selected, (Atom::custom(id, Vec2::splat(SIZE)), text.into()))
         .atom_ui(ui);
     if let Some(rect) = response.rect(id) {
@@ -223,9 +223,8 @@ pub fn check_box(ui: &mut Ui, on: &mut bool, text: impl Into<egui::WidgetText>) 
     let words = galley.text().to_string();
     let enabled = ui.is_enabled();
     let ticked = *on;
-    response.widget_info(|| {
-        egui::WidgetInfo::selected(egui::WidgetType::Checkbox, enabled, ticked, &words)
-    });
+    response
+        .widget_info(|| egui::WidgetInfo::selected(egui::Role::CheckBox, enabled, ticked, &words));
     response
 }
 

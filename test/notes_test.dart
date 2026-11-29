@@ -1,7 +1,7 @@
 import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/l10n/app_localizations_en.dart';
 import 'package:catlog/src/notes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The notes at the top: one at a time, the rest behind it; swipe left

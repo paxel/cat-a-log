@@ -245,7 +245,7 @@ impl Desk {
                 .get(&id)
                 .copied()
                 .unwrap_or(Pos2::new(16.0, 16.0));
-            let area_id = Id::new(("card", id.as_str()));
+            let area_id = Id::unique(("card", id.as_str()));
             // The card keeps its place relative to the desk; a drag moves
             // it and the end of the drag is what gets remembered. The
             // first frame constrains by the default size, so it is told.
@@ -337,7 +337,7 @@ impl Desk {
                             .on_hover_text(t.card_height());
                         let words = t.card_height().to_string();
                         drag.widget_info(|| {
-                            egui::WidgetInfo::labeled(egui::WidgetType::Other, true, &words)
+                            egui::WidgetInfo::labeled(egui::Role::Unknown, true, &words)
                         });
                         if drag.dragged() {
                             dragged = Some((id.clone(), drag.drag_delta().y));
@@ -427,7 +427,7 @@ impl Desk {
 
     /// The layer a card is drawn on.
     fn layer(id: &str) -> egui::LayerId {
-        egui::LayerId::new(egui::Order::Middle, Id::new(("card", id)))
+        egui::LayerId::new(egui::Order::Middle, Id::unique(("card", id)))
     }
 
     /// The card on top of the pile, as egui last stacked them.
@@ -533,7 +533,7 @@ impl Desk {
         let mut stack = false;
         let mut close_all = false;
         let mut raise: Option<String> = None;
-        egui::Area::new(Id::new("desk-dock"))
+        egui::Area::new(Id::unique("desk-dock"))
             .order(egui::Order::Foreground)
             .anchor(egui::Align2::CENTER_BOTTOM, offset)
             .interactable(true)
@@ -597,12 +597,7 @@ impl Desk {
                                 );
                                 let response = response.on_hover_text(&words);
                                 response.widget_info(|| {
-                                    egui::WidgetInfo::selected(
-                                        egui::WidgetType::Button,
-                                        true,
-                                        on,
-                                        &words,
-                                    )
+                                    egui::WidgetInfo::selected(egui::Role::Button, true, on, &words)
                                 });
                                 if response.clicked() {
                                     filter = Some(if on { None } else { Some(cats) });
@@ -654,11 +649,7 @@ impl Desk {
                                     let response = response.on_hover_text(&name);
                                     let words = name.clone();
                                     response.widget_info(|| {
-                                        egui::WidgetInfo::labeled(
-                                            egui::WidgetType::Button,
-                                            true,
-                                            &words,
-                                        )
+                                        egui::WidgetInfo::labeled(egui::Role::Button, true, &words)
                                     });
                                     if response.clicked() {
                                         raise = Some(id.clone());
@@ -940,7 +931,7 @@ impl Desk {
                             .on_hover_text(&cat.name);
                         crate::textures::band_if_deceased(ui, store, &cat.id, r.rect);
                         r.widget_info(|| {
-                            egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &cat.name)
+                            egui::WidgetInfo::labeled(egui::Role::Button, true, &cat.name)
                         });
                         r
                     }
@@ -1379,7 +1370,7 @@ fn trend(ui: &mut Ui, store: &Catalog, t: &L10n, id: &str, def: &FieldDef) {
         ui.allocate_exact_size(Vec2::new(VALUE_WIDTH, 24.0), egui::Sense::hover());
     let words = t.card_trend_of(&field_def_name(t, def));
     let response = response.on_hover_text(&words);
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, &words));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, &words));
     if !ui.is_rect_visible(rect) {
         return;
     }
@@ -1432,7 +1423,7 @@ fn place(ui: &mut Ui, t: &L10n, tiles: &mut Option<crate::map::TileLoader>, raw:
         .response;
     let words = t.card_place_picture().to_string();
     let response = response.on_hover_text(&words);
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Image, true, &words));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, &words));
 }
 
 /// The tile the place sits in, drawn so that the place is the middle,

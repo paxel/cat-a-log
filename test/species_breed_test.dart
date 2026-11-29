@@ -8,7 +8,7 @@ import 'package:catlog/src/field_labels.dart';
 import 'package:catlog/src/name_date_dialog.dart';
 import 'package:catlog/src/pet_mode.dart';
 import 'package:catlog/src/screens/cat_detail_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Species presets (#94) and breeds by species (#95).

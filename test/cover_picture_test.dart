@@ -5,7 +5,7 @@ import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/cover_picture.dart';
 import 'package:catlog/src/screens/clowder_detail_screen.dart';
 import 'package:catlog/src/screens/strays_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 

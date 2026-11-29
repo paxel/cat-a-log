@@ -7,7 +7,7 @@ import 'package:catlog/src/flier_capture.dart';
 import 'package:catlog/src/flier_ocr.dart';
 import 'package:catlog/src/flier_template.dart';
 import 'package:catlog/src/geocode.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 

@@ -1088,7 +1088,7 @@ impl App {
             i.raw
                 .dropped_files
                 .iter()
-                .filter_map(|f| f.path.clone())
+                .map(|f| f.path().to_path_buf())
                 .collect()
         });
         let (bundles, pictures): (Vec<PathBuf>, Vec<PathBuf>) =
@@ -2587,7 +2587,7 @@ impl App {
             (crate::theme::PALETTE.tan, crate::theme::PALETTE.ink)
         };
         let mut dismissed = false;
-        egui::Area::new(egui::Id::new("note"))
+        egui::Area::new(egui::Id::unique("note"))
             .order(egui::Order::Foreground)
             .anchor(egui::Align2::CENTER_TOP, egui::vec2(0.0, 72.0))
             .interactable(true)
@@ -3065,7 +3065,7 @@ impl App {
         };
         let mut send = false;
         let mut restart = false;
-        egui::Modal::new(egui::Id::new("crash-screen")).show(ctx, |ui| {
+        egui::Modal::new(egui::Id::unique("crash-screen")).show(ctx, |ui| {
             ui.set_width(480.0);
             ui.heading(t.crash_title());
             ui.label(t.crash_body());
@@ -3483,14 +3483,48 @@ mod tests {
         sized_harness(app, egui::vec2(1440.0, 900.0))
     }
 
+    /// A file dropped on the window, as the native integration hands it over.
+    #[derive(Debug)]
+    struct Dropped(PathBuf);
+
+    impl egui::DroppedFile for Dropped {
+        fn path(&self) -> &std::path::Path {
+            &self.0
+        }
+
+        fn bytes(&self) -> Result<Vec<u8>, String> {
+            std::fs::read(&self.0).map_err(|e| e.to_string())
+        }
+    }
+
     fn sized_harness(app: App, size: egui::Vec2) -> Harness<'static, App> {
-        Harness::builder().with_size(size).build_ui_state(
-            |ui, app: &mut App| {
-                App::install_theme(ui.ctx());
-                app.show(ui);
-            },
-            app,
-        )
+        build_harness(Harness::builder(), app, size)
+    }
+
+    /// For a page that draws a character no installed font has (a script
+    /// not fetched yet, the arrow of the sync summary): the app shows a box,
+    /// which egui_kittest 0.37 panics on by default.
+    fn tofu_harness(app: App) -> Harness<'static, App> {
+        let builder = Harness::builder().allow_missing_glyphs();
+        build_harness(builder, app, egui::vec2(1440.0, 900.0))
+    }
+
+    fn build_harness(
+        builder: egui_kittest::HarnessBuilder<App>,
+        app: App,
+        size: egui::Vec2,
+    ) -> Harness<'static, App> {
+        builder
+            // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+            .with_accessibility_check(false)
+            .with_size(size)
+            .build_ui_state(
+                |ui, app: &mut App| {
+                    App::install_theme(ui.ctx());
+                    app.show(ui);
+                },
+                app,
+            )
     }
 
     #[test]
@@ -3559,7 +3593,7 @@ mod tests {
     #[test]
     fn the_language_setting_switches_every_string_and_remembers_it() {
         let dir = tempfile::tempdir().unwrap();
-        let mut h = harness(app(dir.path(), "en", true));
+        let mut h = tofu_harness(app(dir.path(), "en", true));
         h.run();
         // The language is picked on the Settings page, the first combo.
         h.state_mut().open_settings();
@@ -3569,6 +3603,7 @@ mod tests {
             .expect("the language combo")
             .click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label_contains("Deutsch").click_accesskit();
         h.run();
         assert_eq!(h.state().t().locale(), "de");
@@ -3586,12 +3621,14 @@ mod tests {
         h.run();
         h.get_by_label("cat(a)log").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Quit").click();
         h.run();
         assert_eq!(h.state_mut().take_request(), Request::Quit);
         assert_eq!(h.state_mut().take_request(), Request::None);
         h.get_by_label("Help").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("About & feedback").click();
         h.run();
         h.get_by_label_contains(catlog_core::VERSION);
@@ -3713,6 +3750,7 @@ mod tests {
         // The whole page, from the card's menu, and the way back to the home.
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Edit").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Page(miezi.into())));
@@ -3729,6 +3767,7 @@ mod tests {
         h.run();
         h.get_all_by_label("Actions").next().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("New cat").click_accesskit();
         h.run();
         assert!(h.state().dialog.open);
@@ -3874,6 +3913,7 @@ mod tests {
         );
         h.get_by_label("4").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("History").click_accesskit();
         h.run();
         assert!(h.state().history_of.is_some());
@@ -3898,6 +3938,7 @@ mod tests {
         // the history lies over the page, so its row comes last.
         h.get_all_by_label("4").last().unwrap().click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Remove this value").click_accesskit();
         h.run();
         assert_eq!(
@@ -3924,6 +3965,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("History").click_accesskit();
         h.run();
         h.get_by_label("Smoothed").click();
@@ -4081,6 +4123,7 @@ mod tests {
         // Seen here now: the picker again, this time a sighting.
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Seen here now").click();
         h.run_steps(3);
         assert!(h.state().picker.open);
@@ -4099,6 +4142,7 @@ mod tests {
         // Show on map lands on the Cat.
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Show on map").click();
         h.run_steps(3);
         assert_eq!(h.state().view(), View::Map);
@@ -4112,6 +4156,7 @@ mod tests {
         open_cat_page(&mut h, "cat:00000000-0000-4000-8000-000000000001");
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Move to").click();
         h.run();
         assert!(h.state().mover.open);
@@ -4133,6 +4178,7 @@ mod tests {
         );
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Move to").click();
         h.run();
         h.get_by_label("No clowder — stray / ran away").click();
@@ -4158,6 +4204,7 @@ mod tests {
         assert!(h.query_by_label("Barn").is_none(), "hidden on this device");
         h.get_by_label("View").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Show hidden").click();
         h.run();
         open_view(&mut h, "Clowders");
@@ -4283,18 +4330,12 @@ mod tests {
         h.get_by_label("1 photo(s) added to Miezi");
         // A file dropped on the page lands too; a junk file is refused
         // with its name in the notice.
-        h.input_mut().dropped_files.push(egui::DroppedFile {
-            path: Some(dropped),
-            ..Default::default()
-        });
+        h.input_mut().dropped_files.push(Arc::new(Dropped(dropped)));
         h.run();
         assert_eq!(h.state().store().images(miezi).unwrap().len(), 4);
         let junk = dir.path().join("junk.png");
         std::fs::write(&junk, b"not a picture").unwrap();
-        h.input_mut().dropped_files.push(egui::DroppedFile {
-            path: Some(junk),
-            ..Default::default()
-        });
+        h.input_mut().dropped_files.push(Arc::new(Dropped(junk)));
         h.run();
         assert_eq!(h.state().store().images(miezi).unwrap().len(), 4);
         h.get_by_label_contains("junk.png");
@@ -4323,6 +4364,7 @@ mod tests {
         // The first photo becomes the Profile Image.
         h.get_by_label("Photos 1").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Set as profile image").click_accesskit();
         h.run();
         assert_eq!(
@@ -4333,6 +4375,7 @@ mod tests {
         // new photo and the original stays.
         h.get_by_label("Photos 1").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Crop…").click_accesskit();
         h.run();
         assert!(h.state().photo_editor.open);
@@ -4349,6 +4392,7 @@ mod tests {
         // Mark: the ellipse is baked into a fourth photo.
         h.get_by_label("Photos 1").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Mark…").click_accesskit();
         h.run();
         assert_eq!(h.state().photo_editor.mode, Some(EditMode::Mark));
@@ -4362,6 +4406,7 @@ mod tests {
         // A sliver refuses with a message and the editor stays open.
         h.get_by_label("Photos 1").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Crop…").click_accesskit();
         h.run();
         h.state_mut().photo_editor.selection =
@@ -4376,6 +4421,7 @@ mod tests {
         // Delete asks once; Cancel keeps, Delete removes photo and bytes.
         h.get_by_label("Photos 4").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Delete photo").click_accesskit();
         h.run();
         assert!(h.state().confirm.open);
@@ -4384,6 +4430,7 @@ mod tests {
         assert_eq!(h.state().store().images(miezi).unwrap().len(), 4);
         h.get_by_label("Photos 4").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Delete photo").click_accesskit();
         h.run();
         h.get_by_label("Delete").click();
@@ -4394,6 +4441,7 @@ mod tests {
         // The dragged selection works through the pointer too.
         h.get_by_label("Photos 1").click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Crop…").click_accesskit();
         h.run();
         h.drag_at(egui::pos2(200.0, 200.0));
@@ -4461,6 +4509,7 @@ mod tests {
     fn open_sync_page(h: &mut Harness<'static, App>) {
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Sync…").click_accesskit();
         h.run();
     }
@@ -4473,7 +4522,7 @@ mod tests {
         let mut ada = seeded(&dir.path().join("ada"));
         let hand = shared.clone();
         ada.pick_folder = Box::new(move |_| Some(hand.clone()));
-        let mut h = harness(ada);
+        let mut h = tofu_harness(ada);
         h.run();
         open_sync_page(&mut h);
         assert_eq!(h.state().modal(), Some(Modal::Sync));
@@ -4504,7 +4553,7 @@ mod tests {
         assert!(shared.join("catlog-sync").is_dir());
 
         // Bob joins with an empty Catalog and takes everything.
-        let mut b = harness(partner(&dir.path().join("bob"), "Bob", &shared));
+        let mut b = tofu_harness(partner(&dir.path().join("bob"), "Bob", &shared));
         b.run();
         open_sync_page(&mut b);
         h.get_by_label("Choose…");
@@ -4673,10 +4722,10 @@ mod tests {
         // A bundle dropped on the window is imported from any page.
         let mut carol = harness(app(&dir.path().join("carol"), "en", true));
         carol.run();
-        carol.input_mut().dropped_files.push(egui::DroppedFile {
-            path: Some(bundle.clone()),
-            ..Default::default()
-        });
+        carol
+            .input_mut()
+            .dropped_files
+            .push(Arc::new(Dropped(bundle.clone())));
         carol.run();
         assert_eq!(carol.state().modal(), Some(Modal::Sync));
         carol.get_by_label("What arrived");
@@ -4701,6 +4750,7 @@ mod tests {
         let (entity, field) = conflicts[0].clone();
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label(format!("Conflicts ({})", conflicts.len()).as_str())
             .click_accesskit();
         h.run();
@@ -4858,6 +4908,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("History").click_accesskit();
         h.run();
         assert!(h.state().chore_history.open);
@@ -4869,6 +4920,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Pause").click_accesskit();
         h.run();
         assert!(h.state().store().chores_of(miezi, false).unwrap()[0].paused);
@@ -4877,6 +4929,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Resume").click_accesskit();
         h.run();
         assert!(!h.state().store().chores_of(miezi, false).unwrap()[0].paused);
@@ -4885,6 +4938,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Edit chore").click_accesskit();
         h.run();
         assert_eq!(h.state().chore_dialog.title, "Feed");
@@ -4918,6 +4972,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("End chore").click_accesskit();
         h.run();
         assert!(h.state().confirm.open);
@@ -5052,6 +5107,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Delete appointment").click_accesskit();
         h.run();
         assert!(
@@ -5228,6 +5284,7 @@ mod tests {
         h.run();
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Find duplicates").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Duplicates));
@@ -5274,6 +5331,7 @@ mod tests {
         open_cat_page(&mut h, "cat:00000000-0000-4000-8000-000000000001");
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Merge this cat into…").click_accesskit();
         h.run();
         assert!(h.state().merge_dialog.open);
@@ -5295,6 +5353,7 @@ mod tests {
         open_row(&mut h, "Foster Home");
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Merge this clowder into…").click_accesskit();
         h.run();
         h.get_all_by_label("Barn").last().unwrap().click();
@@ -5308,6 +5367,7 @@ mod tests {
         // Nothing left to merge into: a notice instead of a dialog.
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Merge this clowder into…").click_accesskit();
         h.run();
         assert!(!h.state().merge_dialog.open);
@@ -5340,6 +5400,7 @@ mod tests {
         h.run();
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Move to another catalog").click_accesskit();
         h.run();
         assert!(h.state().transfer_dialog.open);
@@ -5629,12 +5690,14 @@ mod tests {
         // The column chooser adds Color and drops Age, saved per Catalog.
         h.get_by_label("Columns").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_all_by_label("Color")
             .last()
             .unwrap()
             .click_accesskit();
         h.run();
-        h.get_all_by_label("Age").last().unwrap().click_accesskit();
+        h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Age")
+            .click_accesskit();
         h.run();
         let saved = h
             .state()
@@ -5708,6 +5771,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         // The bar over the marked rows offers hiding too; the row's own
         // menu is the one that just opened.
         h.get_all_by_label("Hide on this device")
@@ -6182,6 +6246,7 @@ mod tests {
         // The button under the rows reaches a Field the cat has nothing in.
         h.get_by_label_contains("Fill in a field").click_accesskit();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Remarks").click_accesskit();
         h.run();
         assert!(h.state().editor.open, "an empty Field opens the editor");
@@ -6194,6 +6259,7 @@ mod tests {
             .unwrap()
             .click_accesskit();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("History").click_accesskit();
         h.run();
         assert!(h.state().history_of.is_some());
@@ -6220,6 +6286,7 @@ mod tests {
         h.get_by_label_contains("kept back by a partner");
         h.get_by_label_contains("Fill in a field").click_accesskit();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         assert_eq!(
             h.get_all_by_label("Breed").count(),
             1,
@@ -6289,12 +6356,12 @@ mod tests {
         assert_eq!(on_card(&mut h), 2, "the table and the card");
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label_contains("Fields on the card")
             .click_accesskit();
         h.step();
-        h.get_all_by_label("Address")
-            .last()
-            .unwrap()
+        h.step(); // egui 0.37 lists a popup a frame later
+        h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Address")
             .click_accesskit();
         h.run();
         assert!(
@@ -6374,7 +6441,7 @@ mod tests {
         h.run();
         let card = h
             .ctx
-            .read_response(egui::Id::new(("card", miezi)))
+            .read_response(egui::Id::unique(("card", miezi)))
             .expect("the card is on the desk");
         let desk = h.state().desk.size();
         assert!(
@@ -6400,6 +6467,7 @@ mod tests {
         let menu = |h: &mut Harness<'static, App>, item: &str| {
             h.get_by_label("Actions").click();
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
             h.get_by_label(item).click_accesskit();
             h.run();
         };
@@ -6428,12 +6496,12 @@ mod tests {
         // The fields on the card follow the printed Card's selector.
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label_contains("Fields on the card")
             .click_accesskit();
         h.step();
-        h.get_all_by_label("Gender")
-            .last()
-            .unwrap()
+        h.step(); // egui 0.37 lists a popup a frame later
+        h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "Gender")
             .click_accesskit();
         h.run();
         assert!(
@@ -6571,6 +6639,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Edit chore").click_accesskit();
         h.run();
         assert!(h.state().chore_dialog.existing.is_some());
@@ -6677,6 +6746,7 @@ mod tests {
         // The card's menu asks for the picture and makes it the cover.
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Cover picture…").click_accesskit();
         h.run();
         let cover = h.state().store().profile_image(foster).unwrap().unwrap();
@@ -6686,16 +6756,16 @@ mod tests {
         h.state_mut().pick_files = Box::new(move |_, _, _| vec![hand.clone()]);
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Cover picture…").click_accesskit();
         h.run();
         let replaced = h.state().store().profile_image(foster).unwrap().unwrap();
         assert_ne!(replaced, cover);
         assert_eq!(h.state().store().images(foster).unwrap().len(), 1);
         // Dropped on the desk with the clowder open, a picture is the cover too.
-        h.input_mut().dropped_files.push(egui::DroppedFile {
-            path: Some(first.clone()),
-            ..Default::default()
-        });
+        h.input_mut()
+            .dropped_files
+            .push(Arc::new(Dropped(first.clone())));
         h.run();
         assert_eq!(
             h.state().store().profile_image(foster).unwrap().unwrap(),
@@ -6821,7 +6891,7 @@ mod tests {
         for id in ids {
             let card = h
                 .ctx
-                .read_response(egui::Id::new(("card", id)))
+                .read_response(egui::Id::unique(("card", id)))
                 .expect("on the desk");
             let top = h.state().desk.position(id).unwrap().y;
             bottom = bottom.max(top + card.rect.height());
@@ -6861,6 +6931,7 @@ mod tests {
         h.run();
         h.get_by_label_contains("1 marked").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Move to another catalog").click_accesskit();
         h.run();
         assert!(h.state().transfer_dialog.open, "the dialog opens");
@@ -7091,6 +7162,7 @@ mod tests {
             h.run();
             h.get_by_label("Catalog").click();
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
             h.get_by_label("Catalogs").click_accesskit();
             h.run();
             assert_eq!(h.state().modal(), Some(Modal::Catalogs), "the page opens");
@@ -7191,7 +7263,7 @@ mod tests {
         h.run();
         let tall = h
             .ctx
-            .read_response(egui::Id::new(("card", miezi)))
+            .read_response(egui::Id::unique(("card", miezi)))
             .unwrap()
             .rect
             .height();
@@ -7210,7 +7282,7 @@ mod tests {
         h.run();
         let short = h
             .ctx
-            .read_response(egui::Id::new(("card", miezi)))
+            .read_response(egui::Id::unique(("card", miezi)))
             .unwrap()
             .rect
             .height();
@@ -7232,7 +7304,7 @@ mod tests {
         h.run();
         let again = h
             .ctx
-            .read_response(egui::Id::new(("card", miezi)))
+            .read_response(egui::Id::unique(("card", miezi)))
             .unwrap()
             .rect
             .height();
@@ -7314,6 +7386,7 @@ mod tests {
         h.run();
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Copy as image").click_accesskit();
         h.run();
         assert!(h.state().notice.is_none(), "a paw, not a word");
@@ -7615,6 +7688,7 @@ mod tests {
         // And the name dialog puts its verb on the right too.
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("New clowder").click_accesskit();
         h.run();
         let create = h.get_by_label("Create").rect();
@@ -7647,6 +7721,7 @@ mod tests {
         let marked = |h: &mut Harness<'static, App>, item: &str| {
             h.get_by_label_contains("2 marked").click();
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
             h.get_by_label(item).click_accesskit();
             h.run();
         };
@@ -7710,6 +7785,7 @@ mod tests {
         h.run();
         h.get_by_label_contains("2 marked").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Move to another home").click_accesskit();
         h.run();
         assert!(h.state().mover.mixed, "they are in different homes");
@@ -7743,6 +7819,7 @@ mod tests {
         h.run();
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Open all pets").click_accesskit();
         h.run();
         let open = h.state().desk.open.clone();
@@ -7764,6 +7841,7 @@ mod tests {
         h.run();
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         assert!(
             h.get_all_by_label("Move to another home").count() >= 1,
             "the menu says what moving means"
@@ -8039,6 +8117,7 @@ mod tests {
             .expect("the cat combo")
             .click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_all_by_label("Miezi")
             .last()
             .unwrap()
@@ -8064,6 +8143,7 @@ mod tests {
         open_cat_page(&mut h, miezi);
         h.get_by_label("Actions").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Flier hangs here").click();
         h.run_steps(3);
         assert!(h.state().picker.open);
@@ -8153,6 +8233,7 @@ mod tests {
         let menu = |h: &mut Harness<'static, App>, item: &str| {
             h.get_all_by_label("Actions").last().unwrap().click();
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
             h.get_by_label(item).click_accesskit();
             h.run();
         };
@@ -8430,6 +8511,7 @@ mod tests {
         h.run();
         h.get_by_label_contains("Fill in a field").click_accesskit();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Pregnant").click_accesskit();
         h.run();
         assert!(h.state().editor.open, "the card sends it to the editor");
@@ -8448,6 +8530,7 @@ mod tests {
     fn open_catalog_menu_item(h: &mut Harness<'static, App>, label: &str) {
         h.get_by_label("Catalog").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label(label).click_accesskit();
         h.run();
     }
@@ -8686,6 +8769,7 @@ mod tests {
         open_cat_page(h, "cat:00000000-0000-4000-8000-000000000001");
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label(item).click_accesskit();
         h.run();
     }
@@ -8875,7 +8959,7 @@ mod tests {
         app.font_source = Box::new(OfflineFonts);
         let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/fresh/folder");
         app.store_mut().import_folder(&fixture, None).unwrap();
-        let mut h = harness(app);
+        let mut h = tofu_harness(app);
         h.run();
         assert!(!h.state_mut().fonts().unwrap().complete);
         assert!(h.state_mut().fonts().unwrap().rtl);
@@ -9145,6 +9229,7 @@ mod tests {
         h.run();
         h.get_by_label("cat(a)log").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Settings").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Settings));
@@ -9158,6 +9243,7 @@ mod tests {
         };
         combo(&h, 1);
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Metric (kg, cm, ml, °C)").click_accesskit();
         h.run();
         assert_eq!(
@@ -9172,9 +9258,11 @@ mod tests {
         h.run();
         combo(&h, 1);
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         if h.query_by_label("Imperial (lb, in, fl oz, °F)").is_none() {
             combo(&h, 1);
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
         }
         h.get_by_label("Imperial (lb, in, fl oz, °F)")
             .click_accesskit();
@@ -9192,9 +9280,11 @@ mod tests {
         h.run();
         combo(&h, 2);
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         if h.query_by_label("Chorus of meows").is_none() {
             combo(&h, 2);
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
         }
         h.get_by_label("Chorus of meows").click_accesskit();
         h.run();
@@ -9212,9 +9302,11 @@ mod tests {
         h.run();
         combo(&h, 2);
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         if h.query_by_label("None").is_none() {
             combo(&h, 2);
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
         }
         h.get_by_label("None").click_accesskit();
         h.run();
@@ -9239,9 +9331,11 @@ mod tests {
         h.run();
         combo(&h, 2);
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         if h.query_by_label("Own sound…").is_none() {
             combo(&h, 2);
             h.step();
+            h.step(); // egui 0.37 lists a popup a frame later
         }
         h.get_by_label("Own sound…").click_accesskit();
         h.run();
@@ -9360,6 +9454,7 @@ mod tests {
         h.run();
         h.get_by_label("Help").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Help for this page").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Help));
@@ -9369,6 +9464,7 @@ mod tests {
         // About: the links open outside.
         h.get_by_label("Help").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("About & feedback").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::About));
@@ -9502,6 +9598,7 @@ mod tests {
         h.run();
         h.get_by_label("Help").click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Achievements").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Achievements));
@@ -9516,6 +9613,7 @@ mod tests {
             .expect("the title combo")
             .click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_all_by_label("Servant (Feed)")
             .last()
             .unwrap()
@@ -9706,6 +9804,7 @@ mod tests {
         assert_eq!(h.state().desk.open.len(), 1);
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Copy as image").click_accesskit();
         h.step();
         assert_eq!(copied_image(&h).map(|size| size[0]), Some(800));
@@ -9713,6 +9812,7 @@ mod tests {
         // The document page copies the Card as chosen there.
         h.get_all_by_label("Actions").last().unwrap().click();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("Card").click_accesskit();
         h.run();
         assert_eq!(h.state().modal(), Some(Modal::Document));
@@ -9750,6 +9850,7 @@ mod tests {
             .unwrap()
             .click_secondary();
         h.step();
+        h.step(); // egui 0.37 lists a popup a frame later
         h.get_by_label("History").click_accesskit();
         h.run();
         h.get_by_label("Smoothed").click();

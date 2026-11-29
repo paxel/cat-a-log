@@ -395,7 +395,7 @@ pub fn show_dashboard(
 
 /// A count as a big pill with its icon.
 fn tile(ui: &mut Ui, icon: &str, text: &str) -> egui::Response {
-    let id = egui::Id::new(("tile", icon)).with(ui.next_auto_id());
+    let id = egui::IdSalt::new(("tile", icon));
     let rich = egui::RichText::new(text).size(18.0);
     let response = egui::Button::new((
         egui::Atom::custom(id, Vec2::splat(22.0)),
@@ -452,7 +452,7 @@ fn miniature(ui: &mut Ui, store: &Catalog, faces: &mut FaceCache, m: &Mini) -> e
         })
         .response;
     let response = inner.interact(egui::Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &m.name));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &m.name));
     response
 }
 

@@ -1,5 +1,5 @@
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n.dart';

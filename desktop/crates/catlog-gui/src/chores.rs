@@ -357,7 +357,7 @@ impl ChoreDialog {
         } else {
             t.new_chore()
         };
-        let modal = egui::Modal::new(egui::Id::new(("chore-dialog", self.id))).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique(("chore-dialog", self.id))).show(ctx, |ui| {
             ui.heading(title);
             egui::Grid::new("chore-grid").num_columns(2).show(ui, |ui| {
                 ui.label(t.chore_title_label());
@@ -502,7 +502,7 @@ impl ChoreDialog {
     fn show_picker(&mut self, ctx: &Context, store: &Catalog, t: &L10n) {
         let mut target: Option<String> = None;
         let modal =
-            egui::Modal::new(egui::Id::new(("chore-copy-target", self.id))).show(ctx, |ui| {
+            egui::Modal::new(egui::Id::unique(("chore-copy-target", self.id))).show(ctx, |ui| {
                 ui.heading(t.reminder_for());
                 let cats = store.cats(None).unwrap_or_default();
                 let homes = store.clowders().unwrap_or_default();
@@ -561,7 +561,7 @@ impl ChoreHistory {
             .ok()
             .flatten()
             .unwrap_or_default();
-        let modal = egui::Modal::new(egui::Id::new("chore-history")).show(ctx, |ui| {
+        let modal = egui::Modal::new(egui::Id::unique("chore-history")).show(ctx, |ui| {
             ui.heading(format!("{} · {}", chore.title, name));
             ui.strong(t.chore_history());
             egui::ScrollArea::vertical()

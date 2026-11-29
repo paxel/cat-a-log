@@ -11,7 +11,7 @@ import 'package:catlog/src/screens/clowder_list_screen.dart';
 import 'package:catlog/src/screens/fields_screen.dart';
 import 'package:catlog/src/screens/cat_list_screen.dart';
 import 'package:catlog/src/screens/timeline_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:catlog/src/hidden.dart';
 

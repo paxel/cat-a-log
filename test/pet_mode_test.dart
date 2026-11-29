@@ -7,7 +7,7 @@ import 'package:catlog/l10n/app_localizations_en.dart';
 import 'package:catlog/src/mode_l10n.dart';
 import 'package:catlog/src/pet_mode.dart';
 import 'package:catlog/src/screens/clowder_list_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Pet mode (#93): the words follow the catalog's choice, the choice

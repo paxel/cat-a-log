@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Splits a grouped pair code (`xxxxx_xxxxx_...`) into lines of
 /// [groupsPerLine] groups, so the whole code fits a phone screen.

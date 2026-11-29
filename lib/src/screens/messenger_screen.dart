@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:catalog_core/catalog_core.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../import_summary.dart';
@@ -43,8 +43,8 @@ class _MessengerScreenState extends State<MessengerScreen> {
 
   Future<void> _importBundle() async {
     final t = context.t;
-    final picked = await FilePicker.platform.pickFiles();
-    final path = picked?.files.single.path;
+    final picked = await FilePicker.pickFile();
+    final path = picked?.path;
     if (path == null || !mounted || !widget.store.isOpen) return;
     try {
       final imported = importWithMoment(

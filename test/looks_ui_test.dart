@@ -4,7 +4,7 @@ import 'package:catlog/src/pet_mode.dart';
 import 'package:catlog/src/screens/cat_detail_screen.dart';
 import 'package:catlog/src/screens/match_candidates_screen.dart';
 import 'package:catlog/src/widgets/looks_input.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Looks in the UI: the chip editor, the read-mode line, the pairs it

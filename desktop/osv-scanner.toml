@@ -22,3 +22,8 @@ reason = "zvariant is unmaintained, no fixed version. Comes from eframe's Linux 
 id = "RUSTSEC-2026-0372"
 ignoreUntil = 2027-02-14
 reason = "zvariant_derive is unmaintained, no fixed version. Comes from eframe's Linux accessibility bus (accesskit, atspi); leaves with an egui update."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-02-14
+reason = "chrono is unmaintained, no fixed version. Used directly for dates in catlog-core and catlog-gui, and through lopdf."

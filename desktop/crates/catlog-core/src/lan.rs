@@ -227,7 +227,7 @@ pub fn generate_identity() -> Result<Identity> {
     Ok(Identity {
         fingerprint: fingerprint_of(&cert_der),
         cert_der,
-        key_der: made.key_pair.serialize_der(),
+        key_der: made.signing_key.serialize_der(),
     })
 }
 

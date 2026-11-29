@@ -6,7 +6,7 @@ import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/notes.dart';
 import 'package:catlog/src/sync/sync_watch.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 

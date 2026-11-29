@@ -52,7 +52,7 @@ import 'package:catlog/src/screens/sync_screen.dart';
 import 'package:catlog/src/screens/timeline_screen.dart';
 import 'package:catlog/src/screens/vet_report_screen.dart';
 import 'package:catlog/src/sync/sync_watch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../flier_fixtures.dart';

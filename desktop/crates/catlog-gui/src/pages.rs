@@ -384,7 +384,7 @@ impl Pages {
                             let response = ui.add(image);
                             let label = format!("{} {}", t.photos(), i + 1);
                             response.widget_info(|| {
-                                egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &label)
+                                egui::WidgetInfo::labeled(egui::Role::Button, true, &label)
                             });
                             let is_profile = profile.as_deref() == Some(hash.as_str());
                             if is_profile {

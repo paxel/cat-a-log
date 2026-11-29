@@ -11,7 +11,7 @@ import 'package:catlog/src/screens/fields_screen.dart';
 import 'package:catlog/src/screens/moderation_screen.dart';
 import 'package:catlog/src/screens/settings_screen.dart';
 import 'package:catlog/src/units.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The screens that had no test at all. These check what a keeper can

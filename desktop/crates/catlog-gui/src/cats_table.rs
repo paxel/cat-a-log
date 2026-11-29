@@ -624,7 +624,7 @@ impl CatsTable {
                             crate::icons::check_box(ui, &mut on, "").on_hover_text(t.on_the_desk());
                         let words = t.on_the_desk().to_string();
                         response.widget_info(|| {
-                            egui::WidgetInfo::selected(egui::WidgetType::Checkbox, true, on, &words)
+                            egui::WidgetInfo::selected(egui::Role::CheckBox, true, on, &words)
                         });
                         if response.changed() {
                             set_open = Some((r.id.clone(), on));

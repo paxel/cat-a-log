@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../celebration.dart';
 import '../event_toasts.dart';

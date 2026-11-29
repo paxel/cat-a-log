@@ -9,7 +9,7 @@ import 'package:catlog/src/screens/home_shell.dart';
 import 'package:catlog/src/screens/cat_list_screen.dart';
 import 'package:catlog/src/screens/strays_screen.dart';
 import 'package:catlog/src/screens/sync_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// On a screen wide enough for two panes, a list page belongs in the

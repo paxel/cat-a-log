@@ -153,7 +153,7 @@ pub fn show_modal<R>(
         },
         ..popup
     };
-    let modal = egui::Modal::new(Id::new(("modal", id)))
+    let modal = egui::Modal::new(Id::unique(("modal", id)))
         .frame(frame)
         .backdrop_color(egui::Color32::from_black_alpha((100.0 * fade) as u8))
         .show(ctx, |ui| {
@@ -170,7 +170,7 @@ pub fn show_modal<R>(
             // An area asks for no repaint when its content shrinks; one more
             // frame lets it settle, so what is on screen is where it says.
             let size = ui.min_rect().size();
-            let key = Id::new(("modal-size", id));
+            let key = Id::unique(("modal-size", id));
             if ctx.data(|d| d.get_temp::<egui::Vec2>(key)) != Some(size) {
                 ctx.data_mut(|d| d.insert_temp(key, size));
                 ctx.request_repaint();
@@ -181,11 +181,10 @@ pub fn show_modal<R>(
             let rect =
                 egui::Rect::from_min_size(corner + egui::vec2(-20.0, 0.0), egui::Vec2::splat(20.0));
             let response = ui
-                .interact(rect, ui.id().with("close"), Sense::click())
+                .interact(rect, ui.scope_id().with("close"), Sense::click())
                 .on_hover_text(close_label);
-            response.widget_info(|| {
-                egui::WidgetInfo::labeled(egui::WidgetType::Button, true, close_label)
-            });
+            response
+                .widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, close_label));
             let color = if response.hovered() {
                 PALETTE.orange
             } else {
@@ -204,7 +203,7 @@ pub fn show_modal<R>(
 /// end of a modal's content.
 pub fn settle(ui: &Ui) {
     let size = ui.min_rect().size();
-    let key = ui.id().with("settled-size");
+    let key = ui.scope_id().with("settled-size");
     let ctx = ui.ctx();
     if ctx.data(|d| d.get_temp::<egui::Vec2>(key)) != Some(size) {
         ctx.data_mut(|d| d.insert_temp(key, size));

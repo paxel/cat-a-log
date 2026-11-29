@@ -697,7 +697,7 @@ fn week_view(
         .max_height(ui.available_height().max(240.0));
     // Opened on the hour it is, not on midnight; once, so the hand can
     // then scroll where it likes.
-    let scrolled = egui::Id::new(("agenda-week-scrolled", first));
+    let scrolled = egui::Id::unique(("agenda-week-scrolled", first));
     if ui.ctx().data(|d| d.get_temp::<bool>(scrolled)) != Some(true) {
         ui.ctx().data_mut(|d| d.insert_temp(scrolled, true));
         use chrono::Timelike;

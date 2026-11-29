@@ -10,7 +10,7 @@ import 'package:catlog/src/toys/pace.dart';
 import 'package:catlog/src/toys/pickup.dart';
 import 'package:catlog/src/toys/toy.dart';
 import 'package:catlog/src/toys/toy_sounds.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Duration ms(int n) => Duration(milliseconds: n);

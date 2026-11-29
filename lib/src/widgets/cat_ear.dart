@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The long-press affordance: a small cat ear peeking out of the top
 /// end corner. Every surface that reacts to press-and-hold wears one —

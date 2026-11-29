@@ -1,5 +1,5 @@
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../cover_picture.dart';
 import '../field_labels.dart';

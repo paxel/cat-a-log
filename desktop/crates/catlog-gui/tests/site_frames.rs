@@ -93,6 +93,8 @@ fn app(dir: &std::path::Path, lang: &str) -> App {
 
 fn harness(app: App) -> Harness<'static, App> {
     let mut h = Harness::builder()
+        // egui_kittest 0.37 fails on widgets without an accessible name; many of ours have none.
+        .with_accessibility_check(false)
         .with_size(egui::vec2(1440.0, 900.0))
         .wgpu()
         .build_ui_state(
@@ -135,7 +137,7 @@ fn shoot_with(h: &mut Harness<'static, App>, lang: &str, name: &str, pixels: usi
     let options = SnapshotOptions::default()
         .output_path(dir)
         .threshold(1.5)
-        .failed_pixel_count_threshold(pixels);
+        .max_failed_pixels(pixels);
     h.snapshot_options(name, &options);
 }
 

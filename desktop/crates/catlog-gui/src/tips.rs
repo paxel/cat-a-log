@@ -19,7 +19,7 @@ pub fn anchor(ui: &Ui, id: &str, response: &Response) {
 }
 
 fn anchor_key(id: &str) -> Id {
-    Id::new(("tip-anchor", id))
+    Id::unique(("tip-anchor", id))
 }
 
 /// The rectangle a tip points at, when its widget drew this pass or the
@@ -86,7 +86,7 @@ pub fn spotlight(
         ),
     };
     let mut answer = Answer::None;
-    egui::Area::new(Id::new("tip-bubble"))
+    egui::Area::new(Id::unique("tip-bubble"))
         .order(Order::Tooltip)
         .fixed_pos(pos)
         .pivot(pivot)

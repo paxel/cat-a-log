@@ -1,5 +1,5 @@
 import 'package:catalog_core/catalog_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Chips one sets once and rarely touches again — table columns, the
 /// fields on a card. A header names the set and counts the choice; a

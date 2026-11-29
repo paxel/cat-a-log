@@ -10,7 +10,7 @@ use egui::{Context, Id, Pos2};
 pub const DEFAULT: f32 = 0.16;
 
 fn key() -> Id {
-    Id::new("motion-duration")
+    Id::unique("motion-duration")
 }
 
 /// Sets the duration for this frame and the ones after: the default
@@ -33,7 +33,7 @@ pub fn duration(ctx: &Context) -> f32 {
 /// opened again fades again.
 pub fn fade_in(ctx: &Context, what: impl Hash + std::fmt::Debug) -> f32 {
     let duration = duration(ctx);
-    let id = Id::new(("fade", what));
+    let id = Id::unique(("fade", what));
     if duration <= 0.0 {
         return 1.0;
     }
@@ -54,7 +54,7 @@ pub fn ease_to(ctx: &Context, what: impl Hash + std::fmt::Debug, target: Pos2) -
     if duration <= 0.0 {
         return target;
     }
-    let id = Id::new(("ease", what));
+    let id = Id::unique(("ease", what));
     Pos2::new(
         ctx.animate_value_with_time(id.with("x"), target.x, duration),
         ctx.animate_value_with_time(id.with("y"), target.y, duration),
@@ -68,7 +68,7 @@ pub fn tint(ctx: &Context, what: impl Hash + std::fmt::Debug, on: bool) -> f32 {
     if duration <= 0.0 {
         return if on { 1.0 } else { 0.0 };
     }
-    ctx.animate_bool_with_time(Id::new(("tint", what)), on, duration)
+    ctx.animate_bool_with_time(Id::unique(("tint", what)), on, duration)
 }
 
 /// A green paw at the pointer for half a second: the desk's answer to a
@@ -77,13 +77,13 @@ pub fn tint(ctx: &Context, what: impl Hash + std::fmt::Debug, on: bool) -> f32 {
 pub fn paw(ctx: &Context, at: Option<egui::Pos2>) {
     let at = at.unwrap_or_else(|| ctx.content_rect().center());
     let now = ctx.input(|i| i.time);
-    ctx.data_mut(|d| d.insert_temp(Id::new("paw"), (at, now)));
+    ctx.data_mut(|d| d.insert_temp(Id::unique("paw"), (at, now)));
     ctx.request_repaint();
 }
 
 /// Draws the paw, if one was asked for in the last half second.
 pub fn show_paw(ctx: &Context) {
-    let Some((at, when)) = ctx.data(|d| d.get_temp::<(egui::Pos2, f64)>(Id::new("paw"))) else {
+    let Some((at, when)) = ctx.data(|d| d.get_temp::<(egui::Pos2, f64)>(Id::unique("paw"))) else {
         return;
     };
     let age = ctx.input(|i| i.time) - when;
@@ -93,7 +93,7 @@ pub fn show_paw(ctx: &Context) {
     let k = (age / 0.6) as f32;
     let painter = ctx.layer_painter(egui::LayerId::new(
         egui::Order::Tooltip,
-        Id::new("paw-layer"),
+        Id::unique("paw-layer"),
     ));
     let size = 34.0 * (0.7 + 0.5 * k);
     let colour = crate::theme::PALETTE.green.gamma_multiply(1.0 - k);
@@ -127,18 +127,26 @@ mod tests {
             time: Some(time),
             ..Default::default()
         };
-        let _ = ctx.run_ui(at(0.0), |ui| {
+        ctx.run_ui(at(0.0), |ui| {
             assert_eq!(fade_in(ui.ctx(), "sheet"), 0.0);
-        });
-        let _ = ctx.run_ui(at(0.01), |ui| {
+        })
+        .textures_delta
+        .clear();
+        ctx.run_ui(at(0.01), |ui| {
             let _ = fade_in(ui.ctx(), "sheet");
-        });
-        let _ = ctx.run_ui(at(0.08), |ui| {
+        })
+        .textures_delta
+        .clear();
+        ctx.run_ui(at(0.08), |ui| {
             let k = fade_in(ui.ctx(), "sheet");
             assert!(k > 0.0 && k < 1.0, "{k}");
-        });
-        let _ = ctx.run_ui(at(1.0), |ui| {
+        })
+        .textures_delta
+        .clear();
+        ctx.run_ui(at(1.0), |ui| {
             assert_eq!(fade_in(ui.ctx(), "sheet"), 1.0);
-        });
+        })
+        .textures_delta
+        .clear();
     }
 }
