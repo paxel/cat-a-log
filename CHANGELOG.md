@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ### Internal
 - Flutter 3.47.9 → 3.50.1, with Material from the new material_ui 1.11.1 ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
+- Android Gradle Plugin 9.1.0 → 9.1.1, the lowest Flutter 3.50.1 builds with ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
 - file_picker 10.3 → 13.4.1, share_plus 10.1 → 13.3.1, geolocator 13 → 14.1.2, package_info_plus 8 → 10.2.2, connectivity_plus 6.1 → 7.3.1, google_mlkit_text_recognition 0.17.1 → 1.0.3, latlong2 0.9.1 → 0.10.1, cupertino_icons 1.0.8 → 2.0.0, and the other packages to their newest compatible releases ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
 - Desktop: egui, eframe and egui_extras 0.35 → 0.37.0, egui_kittest 0.35 → 0.37.0, ed25519-dalek 2.2 → 3.0.0, rten 0.26 → 0.28.0, ocrs 0.13 → 0.14.0, rusqlite 0.42 → 0.43.0, rcgen 0.13.2 → 0.14.10, sha2 0.10 → 0.11.2, base64 0.22 → 0.23.1, getrandom 0.3 → 0.4.3, qrcode 0.14 → 0.15.0, rfd 0.17 → 0.18.0, rodio 0.22 → 0.23.0, lopdf 0.43 → 0.47.0, and the indirect crates to their newest compatible releases; the fuzz crate's lockfile likewise ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
 - Workflow actions to their newest releases, among them actions/checkout v7, actions/setup-node v7, actions/setup-java v6, upload-artifact v7, download-artifact v8, deploy-pages v5 and upload-pages-artifact v5 ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
