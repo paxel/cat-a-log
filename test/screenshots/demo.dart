@@ -10,6 +10,7 @@ import 'dart:ui' as ui;
 import 'package:catalog_core/catalog_core.dart';
 import 'package:catlog/l10n/app_localizations.dart';
 import 'package:catlog/src/fur_background.dart';
+import 'package:catlog/src/l10n.dart' show appLocalizationsDelegates;
 import 'package:catlog/src/name_proposals.dart';
 import 'package:catlog/src/screens/map_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -495,7 +496,7 @@ class Shooter {
           key: UniqueKey(),
           debugShowCheckedModeBanner: false,
           locale: Locale(lang),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
