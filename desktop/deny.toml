@@ -17,6 +17,7 @@ ignore = [
     { id = "RUSTSEC-2026-0370", reason = "zvariant, via eframe's Linux accessibility bus (accesskit_unix on zbus 5); leaves with an egui update" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names, via eframe's Linux accessibility bus (accesskit_unix on zbus 5); leaves with an egui update" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, via eframe's Linux accessibility bus (accesskit_unix on zbus 5); leaves with an egui update" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, no fixed version; dates in catlog-core and catlog-gui, and through lopdf" },
 ]
 
 [licenses]
