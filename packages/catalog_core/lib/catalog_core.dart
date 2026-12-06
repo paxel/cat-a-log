@@ -8,6 +8,7 @@ library;
 export 'src/appointments.dart';
 export 'src/chores.dart';
 export 'src/archive.dart';
+export 'src/axt/app_shares.dart';
 export 'src/axt/appointment_records.dart';
 export 'src/axt/axt_node.dart';
 export 'src/axt/axt_values.dart';
