@@ -88,6 +88,8 @@ pub type FilePicker = Box<dyn FnMut(&str, &[&str], &str) -> Vec<PathBuf>>;
 pub const IMAGE_FILES: &[&str] = &["jpg", "jpeg", "png"];
 /// What the bundle and restore dialogs show.
 pub const BUNDLE_FILES: &[&str] = &["catsync"];
+/// AXT files of other apps (cat-1043).
+pub const AXT_FILES: &[&str] = &["axt"];
 /// Asks the keeper where to save: title and suggested name in, the path out.
 pub type FileSaver = Box<dyn FnMut(&str, &str) -> Option<PathBuf>>;
 /// Asks the keeper for a folder: the dialog's title in, the folder out.
@@ -162,6 +164,10 @@ pub struct App {
     pub save_file: FileSaver,
     pub pick_folder: FolderPicker,
     pub sync_page: SyncPage,
+    /// Shares with apps (cat-1043).
+    pub shares_page: crate::app_shares_page::SharesPage,
+    /// The received AXT file waiting for the keeper's word.
+    pub axt_preview: crate::app_shares_page::AxtPreview,
     /// The in-person host, serving while its modal is open.
     pub in_person: InPerson,
     pub summary: ArrivalSummary,
@@ -363,6 +369,8 @@ impl App {
             }),
             pick_folder: Box::new(|title| rfd::FileDialog::new().set_title(title).pick_folder()),
             sync_page: SyncPage::default(),
+            shares_page: Default::default(),
+            axt_preview: Default::default(),
             in_person: InPerson::default(),
             summary: ArrivalSummary::default(),
             watch_pending: None,
@@ -804,6 +812,101 @@ impl App {
         }
     }
 
+    /// Opens a file the app was given: an AXT file by its name or its
+    /// first bytes, else a `.catsync` bundle.
+    pub fn open_file(&mut self, path: &Path) {
+        if catlog_core::axt_receive::looks_like_axt(path) {
+            self.open_axt_file(path);
+        } else {
+            self.open_bundle_file(path);
+        }
+    }
+
+    /// Reads an AXT file and shows what it brings (cat-1043).
+    pub fn open_axt_file(&mut self, path: &Path) {
+        let t = self.t;
+        let plan = std::fs::read(path)
+            .map_err(|e| catlog_core::Error::Invalid(e.to_string()))
+            .and_then(|bytes| catlog_core::axt_receive::inspect_file(&self.store, &bytes));
+        let preview = match plan {
+            Ok(preview) => preview,
+            Err(e) => {
+                self.fail(format!("{} {e}", t.not_an_axt_file()));
+                return;
+            }
+        };
+        if self.store.is_app_blocked(&preview.sender) {
+            let name = preview
+                .app_name
+                .clone()
+                .unwrap_or_else(|| preview.short_fingerprint.clone());
+            self.fail(t.axt_app_blocked(&name));
+            return;
+        }
+        match catlog_core::axt_receive::plan_receive(&mut self.store, preview) {
+            Ok(plan) => {
+                self.axt_preview = crate::app_shares_page::AxtPreview::of(plan);
+                self.modal = Some(Modal::AxtPreview);
+            }
+            Err(e) => self.fail(format!("{} {e}", t.not_an_axt_file())),
+        }
+    }
+
+    /// Takes the previewed file as the keeper chose, then shows what came.
+    fn take_axt(&mut self) {
+        let t = self.t;
+        let Some(plan) = self.axt_preview.plan.take() else {
+            return;
+        };
+        self.modal = None;
+        let before = self.store.current_seq().unwrap_or(0);
+        match catlog_core::axt_receive::apply_receive(&mut self.store, &plan, true) {
+            Ok(result) => {
+                if !result.skipped.is_empty() {
+                    self.notice = Some(t.axt_left_out(result.skipped.len() as i64));
+                }
+                let applied = self.store.entries_after(before).unwrap_or_default();
+                if applied.is_empty() {
+                    self.notice = Some(t.axt_nothing_new(&plan.app_name()));
+                } else {
+                    self.faces = FaceCache::default();
+                    self.open_summary(&applied, Default::default());
+                }
+            }
+            Err(e) => self.fail(format!("{} {e}", t.not_an_axt_file())),
+        }
+    }
+
+    /// Blocks the app of the previewed file; its files are dropped.
+    fn block_axt(&mut self) {
+        if let Some(plan) = self.axt_preview.plan.take() {
+            let _ = self.store.block_app(&plan.preview.sender, &plan.app_name());
+        }
+        self.modal = None;
+    }
+
+    /// Writes the file of `share` where the keeper says.
+    fn send_share(&mut self, share: &catlog_core::axt_shares::AppShare) {
+        let t = self.t;
+        let today = chrono::Local::now().date_naive();
+        let written = match catlog_core::axt_shares::write_share_file(&self.store, share, today) {
+            Ok(written) => written,
+            Err(e) => {
+                self.fail(t.sync_failed(&e.to_string()));
+                return;
+            }
+        };
+        let name = format!("catlog-{today}.axt");
+        let Some(path) = (self.save_file)(t.send_axt_file(), &name) else {
+            return;
+        };
+        self.shares_page.result = Some(match std::fs::write(&path, &written.file) {
+            Ok(()) if written.too_large.is_empty() => t.bundle_written(&path.to_string_lossy()),
+            Ok(()) => t.axt_photos_too_large(written.too_large.len() as i64),
+            Err(e) => t.sync_failed(&e.to_string()),
+        });
+    }
+
     /// Writes the Catalog as a `.catsync` file where the keeper says.
     fn export_bundle(&mut self) {
         let t = self.t;
@@ -1093,11 +1196,12 @@ impl App {
         });
         let (bundles, pictures): (Vec<PathBuf>, Vec<PathBuf>) =
             dropped.into_iter().partition(|p| {
-                p.extension()
-                    .is_some_and(|e| e.eq_ignore_ascii_case("catsync"))
+                p.extension().is_some_and(|e| {
+                    e.eq_ignore_ascii_case("catsync") || e.eq_ignore_ascii_case("axt")
+                })
             });
         for bundle in &bundles {
-            self.open_bundle_file(bundle);
+            self.open_file(bundle);
         }
         // Dropped pictures become a cat's photos, or a clowder's cover.
         if !pictures.is_empty() {
@@ -2845,12 +2949,28 @@ impl App {
                 SyncAction::SyncNow => {}
                 SyncAction::HostInPerson => self.start_hosting(),
                 SyncAction::ExportBundle => self.export_bundle(),
+                SyncAction::AppShares => self.modal = Some(Modal::AppShares),
                 SyncAction::ImportBundle => {
                     let picked = (self.pick_files)(t.import_bundle(), BUNDLE_FILES, t.all_files());
                     if let Some(path) = picked.first() {
                         self.open_bundle_file(path);
                     }
                 }
+            },
+            Modal::AppShares => match self.shares_page.show(ui, &self.store, &t) {
+                crate::app_shares_page::SharesAction::None => {}
+                crate::app_shares_page::SharesAction::Send(share) => self.send_share(&share),
+                crate::app_shares_page::SharesAction::OpenAxtFile => {
+                    let picked = (self.pick_files)(t.open_axt_file(), AXT_FILES, t.all_files());
+                    if let Some(path) = picked.first() {
+                        self.open_axt_file(path);
+                    }
+                }
+            },
+            Modal::AxtPreview => match self.axt_preview.show(ui, &self.store, &t) {
+                crate::app_shares_page::PreviewAction::None => {}
+                crate::app_shares_page::PreviewAction::Take => self.take_axt(),
+                crate::app_shares_page::PreviewAction::Block => self.block_axt(),
             },
             Modal::InPerson => match self.in_person.show(ui, &t) {
                 InPersonAction::None => {}
@@ -4672,6 +4792,82 @@ mod tests {
             b.state().sync_page.folder_result.as_deref(),
             Some("Couldn't reach the folder. Is the drive or cloud folder still there?")
         );
+    }
+
+    #[test]
+    fn an_app_share_travels_as_an_axt_file_and_is_taken_or_blocked() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("share.axt");
+        let bob = app(&dir.path().join("bob"), "en", true);
+        let bob_key = catlog_core::axt::open_axt_node(bob.store())
+            .unwrap()
+            .public_key()
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>();
+        let mut ada = seeded(&dir.path().join("ada"));
+        ada.store().remember_app(&bob_key, "Bob desk").unwrap();
+        let cat = ada.store().cats(None).unwrap().into_iter().next().unwrap();
+        let hand = file.clone();
+        ada.save_file = Box::new(move |_, _| Some(hand.clone()));
+        let mut h = harness(ada);
+        h.run();
+        open_sync_page(&mut h);
+        h.get_all_by_label("Shares with apps")
+            .last()
+            .unwrap()
+            .click();
+        h.run();
+        h.get_by_label("Bob desk");
+        h.get_by_label("Edit").click();
+        h.run();
+        h.get_all_by_label(&cat.name).last().unwrap().click();
+        h.run();
+        h.get_by_label("Send file").click();
+        h.run();
+        assert!(file.is_file());
+        assert_eq!(
+            h.state().store().app_share(&bob_key).unwrap().cats,
+            vec![cat.id.clone()]
+        );
+
+        let mut b = harness(bob);
+        b.run();
+        b.state_mut().open_file(&file);
+        b.run();
+        b.get_by_label_contains("never sent you a file");
+        b.get_by_label("Accept and take").click();
+        b.run();
+        let names: Vec<String> = b
+            .state()
+            .store()
+            .cats(None)
+            .unwrap()
+            .into_iter()
+            .map(|c| c.name)
+            .collect();
+        assert_eq!(names, vec![cat.name.clone()]);
+
+        let carol = app(&dir.path().join("carol"), "en", true);
+        let mut c = harness(carol);
+        c.run();
+        c.state_mut().open_file(&file);
+        c.run();
+        c.get_by_label("Block this app").click();
+        c.run();
+        c.get_by_label("Block this app").click();
+        c.run();
+        assert_eq!(c.state().store().blocked_apps().unwrap().len(), 1);
+        assert!(c.state().store().cats(None).unwrap().is_empty());
+        c.state_mut().open_file(&file);
+        c.run();
+        assert!(c.state().axt_preview.plan.is_none());
+
+        let junk = dir.path().join("junk.axt");
+        std::fs::write(&junk, b"nothing").unwrap();
+        c.state_mut().open_file(&junk);
+        c.run();
+        c.get_by_label_contains("This is not an AXT file");
     }
 
     #[test]

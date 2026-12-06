@@ -125,7 +125,7 @@ fn desktop_entry(exec: &Path) -> String {
          Terminal=false\n\
          Type=Application\n\
          Categories=Utility;\n\
-         MimeType=application/x-catsync;\n\
+         MimeType=application/x-catsync;application/vnd.axt;\n\
          StartupWMClass={APP_ID}\n\
          {MARKER}\n",
         quote_exec(&exec_str),

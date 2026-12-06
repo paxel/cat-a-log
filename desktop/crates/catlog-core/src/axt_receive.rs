@@ -616,6 +616,23 @@ fn field_of_entry(catalog: &Catalog, link: &str) -> Result<Option<String>> {
     }))
 }
 
+/// Whether the file at `path` is an AXT file: its name ends in `.axt`, or
+/// it starts like one (an Avro object container, `Obj` 1), since a copy
+/// may have lost its name.
+pub fn looks_like_axt(path: &std::path::Path) -> bool {
+    if path
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("axt"))
+    {
+        return true;
+    }
+    use std::io::Read;
+    let mut head = [0u8; 4];
+    std::fs::File::open(path)
+        .and_then(|mut f| f.read_exact(&mut head))
+        .is_ok_and(|()| &head == b"Obj\x01")
+}
+
 /// Reads an AXT file and tells what it holds, applying nothing.
 pub fn inspect_file(catalog: &Catalog, file: &[u8]) -> Result<FilePreview> {
     Ok(open_axt_node(catalog)?.inspect(file)?)
@@ -1284,6 +1301,21 @@ fn take_document(
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn axt_files_are_known_by_name_or_first_bytes() {
+        let dir = tempfile::tempdir().unwrap();
+        let named = dir.path().join("a.axt");
+        let copied = dir.path().join("incoming.catsync");
+        let zip = dir.path().join("b.catsync");
+        std::fs::write(&named, b"").unwrap();
+        std::fs::write(&copied, b"Obj\x01rest").unwrap();
+        std::fs::write(&zip, b"PK\x03\x04").unwrap();
+        assert!(looks_like_axt(&named));
+        assert!(looks_like_axt(&copied));
+        assert!(!looks_like_axt(&zip));
+        assert!(!looks_like_axt(&dir.path().join("missing")));
+    }
     use super::*;
     use crate::axt_records::axt_id_of;
     use crate::axt_shares::{AppShare, ShareKinds, write_share_file};

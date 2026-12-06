@@ -367,7 +367,7 @@ pub fn help_for(
         return t.help_strays();
     }
     match modal {
-        Some(Modal::Sync) => return t.help_remote(),
+        Some(Modal::Sync | Modal::AppShares | Modal::AxtPreview) => return t.help_remote(),
         Some(Modal::InPerson) => return t.help_in_person(),
         Some(Modal::Conflicts) => return t.help_conflicts(),
         Some(Modal::Duplicates) => return t.help_duplicates(),

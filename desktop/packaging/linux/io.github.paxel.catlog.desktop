@@ -6,7 +6,7 @@ Icon=catlog
 Terminal=false
 Type=Application
 Categories=Utility;
-MimeType=application/x-catsync;
+MimeType=application/x-catsync;application/vnd.axt;
 # The running window carries this app id (set in the desktop binary). On
 # Wayland the compositor finds this entry by its file name, which is why
 # the file is called io.github.paxel.catlog.desktop; on X11 it matches

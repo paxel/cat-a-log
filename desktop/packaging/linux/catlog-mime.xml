@@ -4,4 +4,8 @@
     <comment>cat(a)log bundle</comment>
     <glob pattern="*.catsync"/>
   </mime-type>
+  <mime-type type="application/vnd.axt">
+    <comment>AXT file</comment>
+    <glob pattern="*.axt"/>
+  </mime-type>
 </mime-info>

@@ -6,6 +6,7 @@
 
 pub mod agenda;
 pub mod app;
+pub mod app_shares_page;
 pub mod appointments;
 pub mod capture_page;
 pub mod cards;

@@ -52,6 +52,25 @@ cat > "$app/Contents/Info.plist" <<PLIST
       <key>LSHandlerRank</key><string>Owner</string>
       <key>LSItemContentTypes</key><array><string>io.github.paxel.catlog.catsync</string></array>
     </dict>
+    <dict>
+      <key>CFBundleTypeName</key><string>AXT file</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+      <key>LSItemContentTypes</key><array><string>io.github.paxel.axt</string></array>
+    </dict>
+  </array>
+  <key>UTImportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key><string>io.github.paxel.axt</string>
+      <key>UTTypeDescription</key><string>AXT file</string>
+      <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key><array><string>axt</string></array>
+        <key>public.mime-type</key><array><string>application/vnd.axt</string></array>
+      </dict>
+    </dict>
   </array>
   <key>UTExportedTypeDeclarations</key>
   <array>
