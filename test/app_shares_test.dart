@@ -125,7 +125,11 @@ void main() {
           ),
           today: DateTime(2026, 12, 7),
         );
-        return planReceive(keeper, node, await node.inspect(written.file));
+        return await planReceive(
+          keeper,
+          node,
+          await node.inspect(written.file),
+        );
       } finally {
         sender.close();
       }
