@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{ühtegi püüki} one{1 püük} other{{n} püüki}}",
   "toyMinutes": "{n, plural, =0{alla minuti} one{1 minut} other{{n} minutit}}",
   "helpPlay": "Mänguasjad sinu kassile, ilma reklaamita. Mänguasi täidab ekraani ja hoiab selle sees; iga käpp, mis selle püüab, loeb. Seadme tõstmine lõpetab mängu, samuti nurgas oleva luku hoidmine kolm sekundit. Tagasi ja pühkimised ei tee mängu ajal midagi.",
-  "helpPlayNeutral": "Mänguasjad sinu lemmikule, ilma reklaamita. Mänguasi täidab ekraani ja hoiab selle sees; iga käpp, mis selle püüab, loeb. Seadme tõstmine lõpetab mängu, samuti nurgas oleva luku hoidmine kolm sekundit. Tagasi ja pühkimised ei tee mängu ajal midagi."
+  "helpPlayNeutral": "Mänguasjad sinu lemmikule, ilma reklaamita. Mänguasi täidab ekraani ja hoiab selle sees; iga käpp, mis selle püüab, loeb. Seadme tõstmine lõpetab mängu, samuti nurgas oleva luku hoidmine kolm sekundit. Tagasi ja pühkimised ei tee mängu ajal midagi.",
+  "sharesWithApps": "Jagamine rakendustega",
+  "sharesWithAppsSub": "Saada teistele rakendustele AXT-failidena",
+  "appSharesExplainer": "Rakendus, kellega jagad, saab iga talle saadetud failiga selle, mille märkisid. Rakendus ilmub siia, kui oled avanud sellelt saadud faili.",
+  "noAppsYet": "Rakendusi veel pole. Ava kõigepealt selle rakenduse AXT-fail.",
+  "axtSharedCount": "{count, plural, =0{Midagi pole jagatud} one{1 jagatud} other{{count} jagatud}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Blokeeritud rakendused",
+  "unblockAppTitle": "Kas võtta failid rakendusest {app} jälle vastu?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Eemalda blokeering",
+  "shareWhatGoes": "Mis kaasa läheb",
+  "shareKindAppointments": "Visiidid",
+  "shareKindMeasurements": "Mõõdetud väärtused",
+  "shareKindChores": "Toimetused",
+  "shareKindFields": "Kõik muud väljad",
+  "sendAxtFile": "Saada fail",
+  "stopSharing": "Lõpeta jagamine",
+  "stopSharingTitle": "Kas lõpetada jagamine rakendusega {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Rakendus jätab endale selle, mis ta juba sai.",
+  "shareWithApp": "Jaga rakendusega",
+  "shareWithAppExplainer": "Märgi rakendused, mis saavad selle kassi igas neile saadetud failis.",
+  "shareWithAppExplainerNeutral": "Märgi rakendused, mis saavad selle lemmiklooma igas neile saadetud failis.",
+  "exportAxtFile": "AXT-fail mis tahes rakendusele",
+  "openAxtFile": "Ava AXT-fail…",
+  "notAnAxtFile": "See pole AXT-fail või on see rikutud.",
+  "axtAppBlocked": "Rakenduse {app} failid on blokeeritud.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Saatja: {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Võti {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "See rakendus pole sulle kunagi faili saatnud. Võta see vastu ainult siis, kui tead, kust see tuleb.",
+  "axtAcceptAndTake": "Nõustu ja võta",
+  "axtTake": "Võta",
+  "blockApp": "Blokeeri see rakendus",
+  "blockAppTitle": "Kas blokeerida {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Selle faile visatakse nüüdsest ära.",
+  "axtUpdates": "Uuendab: {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Uus väli {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Jäta välja",
+  "axtUnitUnknown": "Ühikut {unit} ei saa teisendada; välja jäetud.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Millisele kassile see kuulub",
+  "axtChooseCatNeutral": "Millisele lemmikloomale see kuulub",
+  "axtRemovedByApp": "{count, plural, one{1 rakenduse poolt eemaldatud} other{{count} rakenduse poolt eemaldatud}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Rakendusest {app} pole midagi uut.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 kirje välja jäetud} other{{count} kirjet välja jäetud}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 foto on faili jaoks liiga suur ja jäi siia} other{{count} fotot on faili jaoks liiga suured ja jäid siia}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{没有抓到} other{抓到{n}次}}",
   "toyMinutes": "{n, plural, =0{不到一分钟} other{{n}分钟}}",
   "helpPlay": "给猫的玩具，没有广告。玩具铺满屏幕并保持屏幕常亮；每只抓到它的爪子都会计数。拿起设备会结束游戏，按住角落的锁三秒也会。游戏进行时，返回和滑动都不起作用。",
-  "helpPlayNeutral": "给宠物的玩具，没有广告。玩具铺满屏幕并保持屏幕常亮；每只抓到它的爪子都会计数。拿起设备会结束游戏，按住角落的锁三秒也会。游戏进行时，返回和滑动都不起作用。"
+  "helpPlayNeutral": "给宠物的玩具，没有广告。玩具铺满屏幕并保持屏幕常亮；每只抓到它的爪子都会计数。拿起设备会结束游戏，按住角落的锁三秒也会。游戏进行时，返回和滑动都不起作用。",
+  "sharesWithApps": "与应用共享",
+  "sharesWithAppsSub": "以 AXT 文件发送给其他应用",
+  "appSharesExplainer": "与你共享的应用会在你发送的每个文件中收到你勾选的内容。打开过某个应用发来的文件后，它就会出现在这里。",
+  "noAppsYet": "还没有应用。请先打开该应用的 AXT 文件。",
+  "axtSharedCount": "{count, plural, =0{未共享任何内容} one{已共享 1 项} other{已共享 {count} 项}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "已屏蔽的应用",
+  "unblockAppTitle": "重新接收来自 {app} 的文件？",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "取消屏蔽",
+  "shareWhatGoes": "一起发送的内容",
+  "shareKindAppointments": "预约",
+  "shareKindMeasurements": "测量值",
+  "shareKindChores": "日常照料",
+  "shareKindFields": "其他所有字段",
+  "sendAxtFile": "发送文件",
+  "stopSharing": "停止共享",
+  "stopSharingTitle": "停止与 {app} 共享？",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "该应用会保留已收到的内容。",
+  "shareWithApp": "与应用共享",
+  "shareWithAppExplainer": "勾选在你发送的每个文件中接收这只猫的应用。",
+  "shareWithAppExplainerNeutral": "勾选在你发送的每个文件中接收这只宠物的应用。",
+  "exportAxtFile": "适用于任何应用的 AXT 文件",
+  "openAxtFile": "打开 AXT 文件…",
+  "notAnAxtFile": "这不是 AXT 文件，或文件已损坏。",
+  "axtAppBlocked": "来自 {app} 的文件已被屏蔽。",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "来自 {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "密钥 {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "这个应用从未给你发过文件。只有在你知道它的来源时才接收。",
+  "axtAcceptAndTake": "接受并接收",
+  "axtTake": "接收",
+  "blockApp": "屏蔽此应用",
+  "blockAppTitle": "屏蔽 {app}？",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "从现在起丢弃它的文件。",
+  "axtUpdates": "更新 {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "新字段 {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "不接收",
+  "axtUnitUnknown": "单位 {unit} 无法换算，未接收。",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "属于哪只猫",
+  "axtChooseCatNeutral": "属于哪只宠物",
+  "axtRemovedByApp": "{count, plural, one{应用删除了 1 项} other{应用删除了 {count} 项}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "{app} 没有新内容。",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{有 1 项未接收} other{有 {count} 项未接收}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 张照片对文件来说太大，留在了本机} other{{count} 张照片对文件来说太大，留在了本机}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../axt_files.dart';
 import '../import_summary.dart';
 import '../l10n.dart';
 import '../notes.dart';
@@ -80,6 +81,13 @@ class _MessengerScreenState extends State<MessengerScreen> {
     }
   }
 
+  Future<void> _openAxt() async {
+    final picked = await FilePicker.pickFile();
+    final path = picked?.path;
+    if (path == null || !mounted || !widget.store.isOpen) return;
+    await openAxtPath(context, widget.store, path);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.t;
@@ -114,6 +122,12 @@ class _MessengerScreenState extends State<MessengerScreen> {
             onPressed: _importBundle,
             icon: const Icon(Icons.download),
             label: Text(t.importBundle),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: _openAxt,
+            icon: const Icon(Icons.file_open_outlined),
+            label: Text(t.openAxtFile),
           ),
         ],
       ),

@@ -3813,4 +3813,189 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Jucării pentru animalul tău, fără reclame. O jucărie umple ecranul și îl ține aprins; contează fiecare labă care o prinde. Ridicarea dispozitivului încheie jocul, la fel ca ținerea lacătului din colț trei secunde. Înapoi și glisările nu fac nimic cât rulează.';
+
+  @override
+  String get sharesWithApps => 'Partajări cu aplicații';
+
+  @override
+  String get sharesWithAppsSub => 'Trimite altor aplicații ca fișiere AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'O aplicație cu care partajezi primește ce ai bifat în fiecare fișier pe care i-l trimiți. O aplicație apare aici după ce ai deschis un fișier de la ea.';
+
+  @override
+  String get noAppsYet =>
+      'Încă nicio aplicație. Deschide întâi un fișier AXT de la aplicație.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Partajate: $count',
+      one: '1 partajat',
+      zero: 'Nimic partajat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Aplicații blocate';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Primești din nou fișiere de la $app?';
+  }
+
+  @override
+  String get unblockApp => 'Deblochează';
+
+  @override
+  String get shareWhatGoes => 'Ce merge împreună';
+
+  @override
+  String get shareKindAppointments => 'Programări';
+
+  @override
+  String get shareKindMeasurements => 'Valori măsurate';
+
+  @override
+  String get shareKindChores => 'Treburi';
+
+  @override
+  String get shareKindFields => 'Toate celelalte câmpuri';
+
+  @override
+  String get sendAxtFile => 'Trimite fișierul';
+
+  @override
+  String get stopSharing => 'Oprește partajarea';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Oprești partajarea cu $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Aplicația păstrează ce a primit deja.';
+
+  @override
+  String get shareWithApp => 'Partajează cu o aplicație';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Bifează aplicațiile care primesc această pisică în fiecare fișier pe care li-l trimiți.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Bifează aplicațiile care primesc acest animal în fiecare fișier pe care li-l trimiți.';
+
+  @override
+  String get exportAxtFile => 'Fișier AXT pentru orice aplicație';
+
+  @override
+  String get openAxtFile => 'Deschide fișier AXT…';
+
+  @override
+  String get notAnAxtFile =>
+      'Acesta nu este un fișier AXT sau este deteriorat.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Fișierele de la $app sunt blocate.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'De la $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Cheia $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Această aplicație nu ți-a mai trimis niciodată un fișier. Acceptă-l doar dacă știi de unde vine.';
+
+  @override
+  String get axtAcceptAndTake => 'Acceptă și preia';
+
+  @override
+  String get axtTake => 'Preia';
+
+  @override
+  String get blockApp => 'Blochează această aplicație';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Blochezi $app?';
+  }
+
+  @override
+  String get blockAppBody => 'De acum fișierele ei sunt aruncate.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Actualizează $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Câmp nou $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Omite';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Unitatea $unit nu poate fi convertită; omis.';
+  }
+
+  @override
+  String get axtChooseCat => 'Cărei pisici îi aparține';
+
+  @override
+  String get axtChooseCatNeutral => 'Cărui animal îi aparține';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Eliminate de aplicație: $count',
+      one: '1 eliminat de aplicație',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Nimic nou de la $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elemente omise: $count',
+      one: '1 element omis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fotografii prea mari pentru fișier, rămase aici: $count',
+      one: '1 fotografie este prea mare pentru fișier și a rămas aici',
+    );
+    return '$_temp0';
+  }
 }

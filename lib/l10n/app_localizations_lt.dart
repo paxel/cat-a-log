@@ -3820,4 +3820,188 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Žaislai tavo augintiniui, be reklamų. Žaislas užpildo ekraną ir laiko jį įjungtą; skaičiuojama kiekviena letena, kuri jį pagauna. Pakėlus įrenginį žaidimas baigiasi, taip pat tris sekundes palaikius spyną kampe. Atgal ir braukimai žaidžiant nieko nedaro.';
+
+  @override
+  String get sharesWithApps => 'Bendrinimas su programėlėmis';
+
+  @override
+  String get sharesWithAppsSub => 'Siųsti kitoms programėlėms AXT failais';
+
+  @override
+  String get appSharesExplainer =>
+      'Programėlė, su kuria bendrini, gauna tai, ką pažymėjai, kiekviename jai siunčiamame faile. Programėlė čia atsiranda, kai atidarai iš jos gautą failą.';
+
+  @override
+  String get noAppsYet =>
+      'Programėlių dar nėra. Pirmiausia atidaryk tos programėlės AXT failą.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bendrinama: $count',
+      one: 'Bendrinama: 1',
+      zero: 'Nieko nebendrinama',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Užblokuotos programėlės';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Vėl priimti failus iš $app?';
+  }
+
+  @override
+  String get unblockApp => 'Atblokuoti';
+
+  @override
+  String get shareWhatGoes => 'Kas siunčiama kartu';
+
+  @override
+  String get shareKindAppointments => 'Vizitai';
+
+  @override
+  String get shareKindMeasurements => 'Išmatuotos vertės';
+
+  @override
+  String get shareKindChores => 'Darbai';
+
+  @override
+  String get shareKindFields => 'Visi kiti laukai';
+
+  @override
+  String get sendAxtFile => 'Siųsti failą';
+
+  @override
+  String get stopSharing => 'Nebebendrinti';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Nebebendrinti su $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Programėlė pasilieka tai, ką jau gavo.';
+
+  @override
+  String get shareWithApp => 'Bendrinti su programėle';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Pažymėk programėles, kurios gauna šią katę kiekviename joms siunčiamame faile.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Pažymėk programėles, kurios gauna šį augintinį kiekviename joms siunčiamame faile.';
+
+  @override
+  String get exportAxtFile => 'AXT failas bet kuriai programėlei';
+
+  @override
+  String get openAxtFile => 'Atidaryti AXT failą…';
+
+  @override
+  String get notAnAxtFile => 'Tai ne AXT failas arba jis sugadintas.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Failai iš $app užblokuoti.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Iš $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Raktas $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Ši programėlė tau dar niekada nesiuntė failo. Priimk jį tik jei žinai, iš kur jis.';
+
+  @override
+  String get axtAcceptAndTake => 'Priimti ir paimti';
+
+  @override
+  String get axtTake => 'Paimti';
+
+  @override
+  String get blockApp => 'Blokuoti šią programėlę';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Blokuoti $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Nuo šiol jos failai atmetami.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Atnaujina $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Naujas laukas $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Praleisti';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Vieneto $unit perskaičiuoti nepavyksta; praleista.';
+  }
+
+  @override
+  String get axtChooseCat => 'Kuriai katei priklauso';
+
+  @override
+  String get axtChooseCatNeutral => 'Kuriam augintiniui priklauso';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Programėlė pašalino: $count',
+      one: 'Programėlė pašalino: 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Nieko naujo iš $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Praleista: $count',
+      one: 'Praleista: 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Per didelės failui nuotraukos liko čia: $count',
+      one: '1 nuotrauka per didelė failui ir liko čia',
+    );
+    return '$_temp0';
+  }
 }

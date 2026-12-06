@@ -49,6 +49,14 @@ void main() {
     expect(store.knownApps(), {'ab': 'Old Brain Fix'});
   });
 
+  test('a blocked app is remembered until unblocked', () {
+    store.blockApp('ab', 'Spam app');
+    expect(store.isAppBlocked('ab'), isTrue);
+    expect(store.blockedApps(), {'ab': 'Spam app'});
+    store.unblockApp('ab');
+    expect(store.isAppBlocked('ab'), isFalse);
+  });
+
   test('keys are read from hexadecimal text', () {
     expect(keyBytes('00' * 32), hasLength(32));
     expect(keyBytes('zz' * 32), isNull);

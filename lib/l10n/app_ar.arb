@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{لا إمساك} one{إمساك واحد} two{إمساكان} few{{n} إمساكات} many{{n} إمساكًا} other{{n} إمساك}}",
   "toyMinutes": "{n, plural, =0{أقل من دقيقة} one{دقيقة واحدة} two{دقيقتان} few{{n} دقائق} many{{n} دقيقة} other{{n} دقيقة}}",
   "helpPlay": "ألعاب لقطتك بلا إعلانات. تملأ اللعبة الشاشة وتبقيها مضاءة؛ تُحسب كل مخلب يمسكها. رفع الجهاز ينهي اللعبة، وكذلك الضغط على القفل في الزاوية ثلاث ثوانٍ. الرجوع والسحب لا يفعلان شيئًا أثناء اللعب.",
-  "helpPlayNeutral": "ألعاب لحيوانك الأليف بلا إعلانات. تملأ اللعبة الشاشة وتبقيها مضاءة؛ تُحسب كل مخلب يمسكها. رفع الجهاز ينهي اللعبة، وكذلك الضغط على القفل في الزاوية ثلاث ثوانٍ. الرجوع والسحب لا يفعلان شيئًا أثناء اللعب."
+  "helpPlayNeutral": "ألعاب لحيوانك الأليف بلا إعلانات. تملأ اللعبة الشاشة وتبقيها مضاءة؛ تُحسب كل مخلب يمسكها. رفع الجهاز ينهي اللعبة، وكذلك الضغط على القفل في الزاوية ثلاث ثوانٍ. الرجوع والسحب لا يفعلان شيئًا أثناء اللعب.",
+  "sharesWithApps": "المشاركة مع التطبيقات",
+  "sharesWithAppsSub": "الإرسال إلى تطبيقات أخرى كملفات AXT",
+  "appSharesExplainer": "التطبيق الذي تشارك معه يتلقى ما حددته في كل ملف ترسله إليه. يظهر التطبيق هنا بمجرد أن تفتح ملفًا منه.",
+  "noAppsYet": "لا يوجد تطبيق بعد. افتح أولًا ملف AXT من التطبيق.",
+  "axtSharedCount": "{count, plural, =0{لا شيء مُشارَك} one{1 مُشارَك} other{{count} مُشارَكة}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "التطبيقات المحظورة",
+  "unblockAppTitle": "قبول الملفات من {app} مجددًا؟",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "إلغاء الحظر",
+  "shareWhatGoes": "ما يُرسَل معه",
+  "shareKindAppointments": "المواعيد",
+  "shareKindMeasurements": "القيم المقيسة",
+  "shareKindChores": "المهام",
+  "shareKindFields": "كل الحقول الأخرى",
+  "sendAxtFile": "إرسال الملف",
+  "stopSharing": "إيقاف المشاركة",
+  "stopSharingTitle": "إيقاف المشاركة مع {app}؟",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "يحتفظ التطبيق بما تلقاه بالفعل.",
+  "shareWithApp": "المشاركة مع تطبيق",
+  "shareWithAppExplainer": "حدد التطبيقات التي تتلقى هذه القطة في كل ملف ترسله إليها.",
+  "shareWithAppExplainerNeutral": "حدد التطبيقات التي تتلقى هذا الحيوان الأليف في كل ملف ترسله إليها.",
+  "exportAxtFile": "ملف AXT لأي تطبيق",
+  "openAxtFile": "فتح ملف AXT…",
+  "notAnAxtFile": "هذا ليس ملف AXT، أو أنه تالف.",
+  "axtAppBlocked": "الملفات من {app} محظورة.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "من {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "المفتاح {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "لم يرسل لك هذا التطبيق ملفًا من قبل. اقبله فقط إن كنت تعرف مصدره.",
+  "axtAcceptAndTake": "قبول وأخذ",
+  "axtTake": "أخذ",
+  "blockApp": "حظر هذا التطبيق",
+  "blockAppTitle": "حظر {app}؟",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "ستُهمل ملفاته من الآن فصاعدًا.",
+  "axtUpdates": "يحدّث {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "حقل جديد {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "استبعاد",
+  "axtUnitUnknown": "لا يمكن تحويل الوحدة {unit}؛ تم الاستبعاد.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "إلى أي قطة ينتمي",
+  "axtChooseCatNeutral": "إلى أي حيوان أليف ينتمي",
+  "axtRemovedByApp": "{count, plural, one{1 أزاله التطبيق} other{{count} أزالها التطبيق}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "لا جديد من {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{تم استبعاد عنصر واحد} other{تم استبعاد {count} عناصر}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{صورة واحدة أكبر من أن تُرسل في الملف وبقيت هنا} other{{count} صور أكبر من أن تُرسل في الملف وبقيت هنا}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

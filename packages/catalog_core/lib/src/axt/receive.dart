@@ -336,6 +336,10 @@ final Map<String, ({Dimension dimension, double Function(double) toBase})>
   '[degF]': (dimension: Dimension.temperature, toBase: (v) => (v - 32) / 1.8),
 };
 
+/// The Dimension of a unit a received Measurement may carry; null for a
+/// unit cat(a)log cannot convert.
+Dimension? receivedUnitDimension(Object? unit) => _units[unit]?.dimension;
+
 // ------------------------------------------------------------- applying
 
 /// Applies [plan]'s file as the keeper decided it, in one transaction with

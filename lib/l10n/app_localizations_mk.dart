@@ -3794,4 +3794,190 @@ class AppLocalizationsMk extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Играчки за твојот миленик, без реклами. Играчката го исполнува екранот и го држи вклучен; се брои секоја шепа што ја фаќа. Подигнувањето на уредот ја завршува играта, како и држењето на катанецот во аголот три секунди. Назад и повлекувањата не прават ништо додека трае.';
+
+  @override
+  String get sharesWithApps => 'Споделување со апликации';
+
+  @override
+  String get sharesWithAppsSub =>
+      'Испрати до други апликации како AXT датотеки';
+
+  @override
+  String get appSharesExplainer =>
+      'Апликацијата со која споделуваш го добива она што го штиклираш во секоја датотека што ѝ ја праќаш. Апликацијата се појавува тука штом ќе отвориш датотека од неа.';
+
+  @override
+  String get noAppsYet =>
+      'Сè уште нема апликација. Прво отвори AXT датотека од апликацијата.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Споделени: $count',
+      one: '1 споделено',
+      zero: 'Ништо споделено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Блокирани апликации';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Повторно да се примаат датотеки од $app?';
+  }
+
+  @override
+  String get unblockApp => 'Одблокирај';
+
+  @override
+  String get shareWhatGoes => 'Што оди со тоа';
+
+  @override
+  String get shareKindAppointments => 'Термини';
+
+  @override
+  String get shareKindMeasurements => 'Измерени вредности';
+
+  @override
+  String get shareKindChores => 'Задачи';
+
+  @override
+  String get shareKindFields => 'Сите други полиња';
+
+  @override
+  String get sendAxtFile => 'Испрати датотека';
+
+  @override
+  String get stopSharing => 'Престани со споделување';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Да престане споделувањето со $app?';
+  }
+
+  @override
+  String get stopSharingBody =>
+      'Апликацијата го задржува она што веќе го добила.';
+
+  @override
+  String get shareWithApp => 'Сподели со апликација';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Штиклирај ги апликациите што ја добиваат оваа мачка во секоја датотека што им ја праќаш.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Штиклирај ги апликациите што го добиваат ова милениче во секоја датотека што им ја праќаш.';
+
+  @override
+  String get exportAxtFile => 'AXT датотека за која било апликација';
+
+  @override
+  String get openAxtFile => 'Отвори AXT датотека…';
+
+  @override
+  String get notAnAxtFile => 'Ова не е AXT датотека или е оштетена.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Датотеките од $app се блокирани.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Од $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Клуч $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Оваа апликација никогаш досега не ти испратила датотека. Прифати ја само ако знаеш од каде доаѓа.';
+
+  @override
+  String get axtAcceptAndTake => 'Прифати и преземи';
+
+  @override
+  String get axtTake => 'Преземи';
+
+  @override
+  String get blockApp => 'Блокирај ја апликацијата';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Да се блокира $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Нејзините датотеки отсега се отфрлаат.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Ажурира $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Ново поле $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Изостави';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Единицата $unit не може да се претвори; изоставено.';
+  }
+
+  @override
+  String get axtChooseCat => 'На која мачка ѝ припаѓа';
+
+  @override
+  String get axtChooseCatNeutral => 'На кое милениче му припаѓа';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отстранети од апликацијата: $count',
+      one: '1 отстрането од апликацијата',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Ништо ново од $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Изоставени ставки: $count',
+      one: '1 ставка изоставена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Фотографии преголеми за датотеката, останаа тука: $count',
+      one: '1 фотографија е преголема за датотеката и остана тука',
+    );
+    return '$_temp0';
+  }
 }

@@ -3804,4 +3804,189 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Spielzeug für dein Haustier, ohne Werbung. Ein Spielzeug füllt den Bildschirm und hält ihn an; jede Pfote, die es fängt, zählt. Hochheben des Geräts beendet das Spiel, ebenso drei Sekunden Halten des Schlosses in der Ecke. Zurück und Wischen tun nichts, solange es läuft.';
+
+  @override
+  String get sharesWithApps => 'Teilen mit Apps';
+
+  @override
+  String get sharesWithAppsSub => 'Als AXT-Dateien an andere Apps senden';
+
+  @override
+  String get appSharesExplainer =>
+      'Eine App, mit der du teilst, bekommt in jeder Datei, die du ihr schickst, was du angehakt hast. Eine App erscheint hier, sobald du eine Datei von ihr geöffnet hast.';
+
+  @override
+  String get noAppsYet =>
+      'Noch keine App. Öffne zuerst eine AXT-Datei der App.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count geteilt',
+      one: '1 geteilt',
+      zero: 'Nichts geteilt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Blockierte Apps';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Wieder Dateien von $app annehmen?';
+  }
+
+  @override
+  String get unblockApp => 'Freigeben';
+
+  @override
+  String get shareWhatGoes => 'Was mitgeht';
+
+  @override
+  String get shareKindAppointments => 'Termine';
+
+  @override
+  String get shareKindMeasurements => 'Messwerte';
+
+  @override
+  String get shareKindChores => 'Aufgaben';
+
+  @override
+  String get shareKindFields => 'Alle anderen Felder';
+
+  @override
+  String get sendAxtFile => 'Datei senden';
+
+  @override
+  String get stopSharing => 'Nicht mehr teilen';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Nicht mehr mit $app teilen?';
+  }
+
+  @override
+  String get stopSharingBody => 'Die App behält, was sie schon bekommen hat.';
+
+  @override
+  String get shareWithApp => 'Mit einer App teilen';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Hake die Apps an, die diese Katze in jeder Datei bekommen, die du ihnen schickst.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Hake die Apps an, die dieses Haustier in jeder Datei bekommen, die du ihnen schickst.';
+
+  @override
+  String get exportAxtFile => 'AXT-Datei für jede App';
+
+  @override
+  String get openAxtFile => 'AXT-Datei öffnen…';
+
+  @override
+  String get notAnAxtFile =>
+      'Das ist keine AXT-Datei, oder sie ist beschädigt.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Dateien von $app sind blockiert.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Von $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Schlüssel $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Diese App hat dir noch nie eine Datei geschickt. Übernimm sie nur, wenn du weißt, woher sie kommt.';
+
+  @override
+  String get axtAcceptAndTake => 'Annehmen und übernehmen';
+
+  @override
+  String get axtTake => 'Übernehmen';
+
+  @override
+  String get blockApp => 'Diese App blockieren';
+
+  @override
+  String blockAppTitle(String app) {
+    return '$app blockieren?';
+  }
+
+  @override
+  String get blockAppBody => 'Ihre Dateien werden ab jetzt verworfen.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Aktualisiert $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Neues Feld $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Weglassen';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Die Einheit $unit lässt sich nicht umrechnen; weggelassen.';
+  }
+
+  @override
+  String get axtChooseCat => 'Zu welcher Katze es gehört';
+
+  @override
+  String get axtChooseCatNeutral => 'Zu welchem Haustier es gehört';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count von der App entfernt',
+      one: '1 von der App entfernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Nichts Neues von $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge weggelassen',
+      one: '1 Eintrag weggelassen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fotos sind zu groß für die Datei und bleiben hier',
+      one: '1 Foto ist zu groß für die Datei und bleibt hier',
+    );
+    return '$_temp0';
+  }
 }

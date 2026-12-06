@@ -3793,4 +3793,188 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Játékok a kedvencednek, reklámok nélkül. A játék kitölti a képernyőt és bekapcsolva tartja; minden mancs számít, amely elkapja. A készülék felemelése befejezi a játékot, ahogy a sarokban lévő lakat három másodperces nyomva tartása is. A Vissza és a húzások játék közben semmit sem csinálnak.';
+
+  @override
+  String get sharesWithApps => 'Megosztás alkalmazásokkal';
+
+  @override
+  String get sharesWithAppsSub => 'Küldés más alkalmazásoknak AXT-fájlként';
+
+  @override
+  String get appSharesExplainer =>
+      'Az az alkalmazás, amellyel megosztasz, minden neki küldött fájlban megkapja, amit bejelöltél. Egy alkalmazás akkor jelenik meg itt, ha megnyitottál tőle egy fájlt.';
+
+  @override
+  String get noAppsYet =>
+      'Még nincs alkalmazás. Először nyiss meg egy AXT-fájlt az alkalmazásból.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count megosztva',
+      one: '1 megosztva',
+      zero: 'Semmi sincs megosztva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Letiltott alkalmazások';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Újra fogadod a fájlokat innen: $app?';
+  }
+
+  @override
+  String get unblockApp => 'Tiltás feloldása';
+
+  @override
+  String get shareWhatGoes => 'Mi megy vele';
+
+  @override
+  String get shareKindAppointments => 'Időpontok';
+
+  @override
+  String get shareKindMeasurements => 'Mért értékek';
+
+  @override
+  String get shareKindChores => 'Teendők';
+
+  @override
+  String get shareKindFields => 'Minden más mező';
+
+  @override
+  String get sendAxtFile => 'Fájl küldése';
+
+  @override
+  String get stopSharing => 'Megosztás leállítása';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Leállítod a megosztást ezzel: $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Az alkalmazás megtartja, amit már megkapott.';
+
+  @override
+  String get shareWithApp => 'Megosztás alkalmazással';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Jelöld be az alkalmazásokat, amelyek ezt a macskát minden nekik küldött fájlban megkapják.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Jelöld be az alkalmazásokat, amelyek ezt a kisállatot minden nekik küldött fájlban megkapják.';
+
+  @override
+  String get exportAxtFile => 'AXT-fájl bármely alkalmazásnak';
+
+  @override
+  String get openAxtFile => 'AXT-fájl megnyitása…';
+
+  @override
+  String get notAnAxtFile => 'Ez nem AXT-fájl, vagy sérült.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'A(z) $app fájljai le vannak tiltva.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Feladó: $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Kulcs: $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Ez az alkalmazás még soha nem küldött neked fájlt. Csak akkor fogadd el, ha tudod, honnan jön.';
+
+  @override
+  String get axtAcceptAndTake => 'Elfogadás és átvétel';
+
+  @override
+  String get axtTake => 'Átvétel';
+
+  @override
+  String get blockApp => 'Alkalmazás letiltása';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Letiltod: $app?';
+  }
+
+  @override
+  String get blockAppBody => 'A fájljait mostantól eldobjuk.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Frissíti: $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Új mező: $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Kihagyás';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'A(z) $unit mértékegység nem váltható át; kihagyva.';
+  }
+
+  @override
+  String get axtChooseCat => 'Melyik macskához tartozik';
+
+  @override
+  String get axtChooseCatNeutral => 'Melyik kisállathoz tartozik';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eltávolítva az alkalmazás által',
+      one: '1 eltávolítva az alkalmazás által',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Semmi új innen: $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elem kihagyva',
+      one: '1 elem kihagyva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotó túl nagy a fájlhoz, és itt maradt',
+      one: '1 fotó túl nagy a fájlhoz, és itt maradt',
+    );
+    return '$_temp0';
+  }
 }

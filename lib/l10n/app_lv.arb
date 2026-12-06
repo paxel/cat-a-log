@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{neviena noķēruma} one{{n} noķērums} other{{n} noķērumi}}",
   "toyMinutes": "{n, plural, =0{mazāk par minūti} one{{n} minūte} other{{n} minūtes}}",
   "helpPlay": "Rotaļlietas tavam kaķim, bez reklāmām. Rotaļlieta aizpilda ekrānu un tur to ieslēgtu; skaitās katra ķepa, kas to noķer. Ierīces pacelšana beidz spēli, tāpat slēdzenes turēšana stūrī trīs sekundes. Atpakaļ un vilkšana spēles laikā neko nedara.",
-  "helpPlayNeutral": "Rotaļlietas tavam mājdzīvniekam, bez reklāmām. Rotaļlieta aizpilda ekrānu un tur to ieslēgtu; skaitās katra ķepa, kas to noķer. Ierīces pacelšana beidz spēli, tāpat slēdzenes turēšana stūrī trīs sekundes. Atpakaļ un vilkšana spēles laikā neko nedara."
+  "helpPlayNeutral": "Rotaļlietas tavam mājdzīvniekam, bez reklāmām. Rotaļlieta aizpilda ekrānu un tur to ieslēgtu; skaitās katra ķepa, kas to noķer. Ierīces pacelšana beidz spēli, tāpat slēdzenes turēšana stūrī trīs sekundes. Atpakaļ un vilkšana spēles laikā neko nedara.",
+  "sharesWithApps": "Kopīgošana ar lietotnēm",
+  "sharesWithAppsSub": "Sūtīt citām lietotnēm kā AXT failus",
+  "appSharesExplainer": "Lietotne, ar kuru kopīgo, saņem atzīmēto katrā failā, ko tai sūti. Lietotne šeit parādās, tiklīdz esi atvēris no tās saņemtu failu.",
+  "noAppsYet": "Vēl nav lietotņu. Vispirms atver šīs lietotnes AXT failu.",
+  "axtSharedCount": "{count, plural, =0{Nekas nav kopīgots} one{Kopīgots: 1} other{Kopīgots: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Bloķētās lietotnes",
+  "unblockAppTitle": "Atkal pieņemt failus no {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Atbloķēt",
+  "shareWhatGoes": "Kas tiek sūtīts līdzi",
+  "shareKindAppointments": "Vizītes",
+  "shareKindMeasurements": "Izmērītās vērtības",
+  "shareKindChores": "Darbi",
+  "shareKindFields": "Visi pārējie lauki",
+  "sendAxtFile": "Sūtīt failu",
+  "stopSharing": "Pārtraukt kopīgošanu",
+  "stopSharingTitle": "Pārtraukt kopīgošanu ar {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Lietotne patur to, ko jau saņēmusi.",
+  "shareWithApp": "Kopīgot ar lietotni",
+  "shareWithAppExplainer": "Atzīmē lietotnes, kas saņem šo kaķi katrā failā, ko tām sūti.",
+  "shareWithAppExplainerNeutral": "Atzīmē lietotnes, kas saņem šo mājdzīvnieku katrā failā, ko tām sūti.",
+  "exportAxtFile": "AXT fails jebkurai lietotnei",
+  "openAxtFile": "Atvērt AXT failu…",
+  "notAnAxtFile": "Tas nav AXT fails, vai arī tas ir bojāts.",
+  "axtAppBlocked": "Faili no {app} ir bloķēti.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "No {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Atslēga {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Šī lietotne tev nekad agrāk nav sūtījusi failu. Pieņem to tikai tad, ja zini, no kurienes tas nāk.",
+  "axtAcceptAndTake": "Pieņemt un paņemt",
+  "axtTake": "Paņemt",
+  "blockApp": "Bloķēt šo lietotni",
+  "blockAppTitle": "Bloķēt {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "No šī brīža tās faili tiek izmesti.",
+  "axtUpdates": "Atjaunina {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Jauns lauks {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Izlaist",
+  "axtUnitUnknown": "Vienību {unit} nevar pārrēķināt; izlaists.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Kuram kaķim tas pieder",
+  "axtChooseCatNeutral": "Kuram mājdzīvniekam tas pieder",
+  "axtRemovedByApp": "{count, plural, one{Lietotne noņēma: 1} other{Lietotne noņēma: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nekā jauna no {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{Izlaists: 1} other{Izlaists: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 foto ir par lielu failam un palika šeit} other{Failam par lieli foto palika šeit: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

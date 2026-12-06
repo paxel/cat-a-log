@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{nicio prindere} one{1 prindere} few{{n} prinderi} other{{n} de prinderi}}",
   "toyMinutes": "{n, plural, =0{sub un minut} one{1 minut} few{{n} minute} other{{n} de minute}}",
   "helpPlay": "Jucării pentru pisica ta, fără reclame. O jucărie umple ecranul și îl ține aprins; contează fiecare labă care o prinde. Ridicarea dispozitivului încheie jocul, la fel ca ținerea lacătului din colț trei secunde. Înapoi și glisările nu fac nimic cât rulează.",
-  "helpPlayNeutral": "Jucării pentru animalul tău, fără reclame. O jucărie umple ecranul și îl ține aprins; contează fiecare labă care o prinde. Ridicarea dispozitivului încheie jocul, la fel ca ținerea lacătului din colț trei secunde. Înapoi și glisările nu fac nimic cât rulează."
+  "helpPlayNeutral": "Jucării pentru animalul tău, fără reclame. O jucărie umple ecranul și îl ține aprins; contează fiecare labă care o prinde. Ridicarea dispozitivului încheie jocul, la fel ca ținerea lacătului din colț trei secunde. Înapoi și glisările nu fac nimic cât rulează.",
+  "sharesWithApps": "Partajări cu aplicații",
+  "sharesWithAppsSub": "Trimite altor aplicații ca fișiere AXT",
+  "appSharesExplainer": "O aplicație cu care partajezi primește ce ai bifat în fiecare fișier pe care i-l trimiți. O aplicație apare aici după ce ai deschis un fișier de la ea.",
+  "noAppsYet": "Încă nicio aplicație. Deschide întâi un fișier AXT de la aplicație.",
+  "axtSharedCount": "{count, plural, =0{Nimic partajat} one{1 partajat} other{Partajate: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Aplicații blocate",
+  "unblockAppTitle": "Primești din nou fișiere de la {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Deblochează",
+  "shareWhatGoes": "Ce merge împreună",
+  "shareKindAppointments": "Programări",
+  "shareKindMeasurements": "Valori măsurate",
+  "shareKindChores": "Treburi",
+  "shareKindFields": "Toate celelalte câmpuri",
+  "sendAxtFile": "Trimite fișierul",
+  "stopSharing": "Oprește partajarea",
+  "stopSharingTitle": "Oprești partajarea cu {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Aplicația păstrează ce a primit deja.",
+  "shareWithApp": "Partajează cu o aplicație",
+  "shareWithAppExplainer": "Bifează aplicațiile care primesc această pisică în fiecare fișier pe care li-l trimiți.",
+  "shareWithAppExplainerNeutral": "Bifează aplicațiile care primesc acest animal în fiecare fișier pe care li-l trimiți.",
+  "exportAxtFile": "Fișier AXT pentru orice aplicație",
+  "openAxtFile": "Deschide fișier AXT…",
+  "notAnAxtFile": "Acesta nu este un fișier AXT sau este deteriorat.",
+  "axtAppBlocked": "Fișierele de la {app} sunt blocate.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "De la {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Cheia {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Această aplicație nu ți-a mai trimis niciodată un fișier. Acceptă-l doar dacă știi de unde vine.",
+  "axtAcceptAndTake": "Acceptă și preia",
+  "axtTake": "Preia",
+  "blockApp": "Blochează această aplicație",
+  "blockAppTitle": "Blochezi {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "De acum fișierele ei sunt aruncate.",
+  "axtUpdates": "Actualizează {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Câmp nou {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Omite",
+  "axtUnitUnknown": "Unitatea {unit} nu poate fi convertită; omis.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Cărei pisici îi aparține",
+  "axtChooseCatNeutral": "Cărui animal îi aparține",
+  "axtRemovedByApp": "{count, plural, one{1 eliminat de aplicație} other{Eliminate de aplicație: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nimic nou de la {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 element omis} other{Elemente omise: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 fotografie este prea mare pentru fișier și a rămas aici} other{Fotografii prea mari pentru fișier, rămase aici: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

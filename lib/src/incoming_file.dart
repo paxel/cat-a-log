@@ -6,6 +6,7 @@ import 'package:catalog_core/catalog_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'axt_files.dart';
 import 'import_summary.dart';
 import 'import_target.dart';
 import 'incoming_images.dart';
@@ -83,7 +84,8 @@ void initIncomingFiles(
   }
   // Desktop: the associated file arrives as a launch argument.
   for (final arg in args) {
-    if (arg.endsWith('.catsync') && File(arg).existsSync()) {
+    final known = arg.endsWith('.catsync') || arg.endsWith('.axt');
+    if (known && File(arg).existsSync()) {
       import(arg, deleteAfter: false);
     }
   }
@@ -161,6 +163,10 @@ Future<void> _import(
     }
   }
   final store = storeOf();
+  if (fileName.endsWith('.axt') || looksLikeAxt(path)) {
+    await openAxtPath(context, store, path);
+    return;
+  }
   try {
     final imported = importWithMoment(store, path, label: fileName);
     final result = imported.result;

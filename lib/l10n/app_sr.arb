@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{ниједан улов} one{{n} улов} few{{n} улова} other{{n} улова}}",
   "toyMinutes": "{n, plural, =0{мање од минута} one{{n} минут} few{{n} минута} other{{n} минута}}",
   "helpPlay": "Играчке за твоју мачку, без реклама. Играчка испуњава екран и држи га упаљеним; броји се свака шапа која је ухвати. Подизање уређаја завршава игру, као и држање катанца у углу три секунде. Назад и превлачења не раде ништа док траје.",
-  "helpPlayNeutral": "Играчке за твог љубимца, без реклама. Играчка испуњава екран и држи га упаљеним; броји се свака шапа која је ухвати. Подизање уређаја завршава игру, као и држање катанца у углу три секунде. Назад и превлачења не раде ништа док траје."
+  "helpPlayNeutral": "Играчке за твог љубимца, без реклама. Играчка испуњава екран и држи га упаљеним; броји се свака шапа која је ухвати. Подизање уређаја завршава игру, као и држање катанца у углу три секунде. Назад и превлачења не раде ништа док траје.",
+  "sharesWithApps": "Дељење са апликацијама",
+  "sharesWithAppsSub": "Шаљи другим апликацијама као AXT датотеке",
+  "appSharesExplainer": "Апликација са којом делиш добија оно што си означио у свакој датотеци коју јој пошаљеш. Апликација се овде појави чим отвориш датотеку од ње.",
+  "noAppsYet": "Још нема апликације. Прво отвори AXT датотеку из те апликације.",
+  "axtSharedCount": "{count, plural, =0{Ништа подељено} one{1 подељена} other{Подељено: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Блокиране апликације",
+  "unblockAppTitle": "Поново примати датотеке од {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Деблокирај",
+  "shareWhatGoes": "Шта иде уз то",
+  "shareKindAppointments": "Термини",
+  "shareKindMeasurements": "Измерене вредности",
+  "shareKindChores": "Задаци",
+  "shareKindFields": "Сва остала поља",
+  "sendAxtFile": "Пошаљи датотеку",
+  "stopSharing": "Престани да делиш",
+  "stopSharingTitle": "Престати са дељењем са {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Апликација задржава оно што је већ добила.",
+  "shareWithApp": "Подели са апликацијом",
+  "shareWithAppExplainer": "Означи апликације које добијају ову мачку у свакој датотеци коју им пошаљеш.",
+  "shareWithAppExplainerNeutral": "Означи апликације које добијају овог љубимца у свакој датотеци коју им пошаљеш.",
+  "exportAxtFile": "AXT датотека за било коју апликацију",
+  "openAxtFile": "Отвори AXT датотеку…",
+  "notAnAxtFile": "Ово није AXT датотека или је оштећена.",
+  "axtAppBlocked": "Датотеке од {app} су блокиране.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Од {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Кључ {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Ова ти апликација никад раније није послала датотеку. Прихвати је само ако знаш одакле долази.",
+  "axtAcceptAndTake": "Прихвати и преузми",
+  "axtTake": "Преузми",
+  "blockApp": "Блокирај ову апликацију",
+  "blockAppTitle": "Блокирати {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Њене датотеке се од сада одбацују.",
+  "axtUpdates": "Ажурира {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Ново поље {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Изостави",
+  "axtUnitUnknown": "Јединицу {unit} није могуће претворити; изостављено.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Којој мачки припада",
+  "axtChooseCatNeutral": "Којем љубимцу припада",
+  "axtRemovedByApp": "{count, plural, one{1 уклонила апликација} other{Уклонила апликација: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Ништа ново од {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 ставка изостављена} other{Изостављене ставке: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 фотографија је превелика за датотеку и остала је овде} other{Фотографије превелике за датотеку, остале овде: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

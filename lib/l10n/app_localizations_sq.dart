@@ -3793,4 +3793,189 @@ class AppLocalizationsSq extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Lodra për kafshën tënde, pa reklama. Lodra mbush ekranin dhe e mban ndezur; numërohet çdo putër që e kap. Ngritja e pajisjes e mbyll lojën, po ashtu mbajtja e drynit në cep për tre sekonda. Prapa dhe rrëshqitjet nuk bëjnë asgjë gjatë lojës.';
+
+  @override
+  String get sharesWithApps => 'Ndarje me aplikacione';
+
+  @override
+  String get sharesWithAppsSub =>
+      'Dërgo te aplikacione të tjera si skedarë AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'Një aplikacion me të cilin ndan merr atë që ke shënuar në çdo skedar që i dërgon. Një aplikacion shfaqet këtu sapo të kesh hapur një skedar prej tij.';
+
+  @override
+  String get noAppsYet =>
+      'Ende asnjë aplikacion. Hap fillimisht një skedar AXT nga aplikacioni.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count të ndara',
+      one: '1 e ndarë',
+      zero: 'Asgjë e ndarë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Aplikacione të bllokuara';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Të pranohen sërish skedarë nga $app?';
+  }
+
+  @override
+  String get unblockApp => 'Zhblloko';
+
+  @override
+  String get shareWhatGoes => 'Çfarë shkon bashkë';
+
+  @override
+  String get shareKindAppointments => 'Takime';
+
+  @override
+  String get shareKindMeasurements => 'Vlera të matura';
+
+  @override
+  String get shareKindChores => 'Punë';
+
+  @override
+  String get shareKindFields => 'Të gjitha fushat e tjera';
+
+  @override
+  String get sendAxtFile => 'Dërgo skedarin';
+
+  @override
+  String get stopSharing => 'Ndalo ndarjen';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Të ndalet ndarja me $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Aplikacioni mban atë që ka marrë tashmë.';
+
+  @override
+  String get shareWithApp => 'Ndaj me një aplikacion';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Shëno aplikacionet që e marrin këtë mace në çdo skedar që u dërgon.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Shëno aplikacionet që e marrin këtë kafshë në çdo skedar që u dërgon.';
+
+  @override
+  String get exportAxtFile => 'Skedar AXT për çdo aplikacion';
+
+  @override
+  String get openAxtFile => 'Hap skedar AXT…';
+
+  @override
+  String get notAnAxtFile => 'Ky nuk është skedar AXT ose është i dëmtuar.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Skedarët nga $app janë të bllokuar.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Nga $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Çelësi $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Ky aplikacion nuk të ka dërguar kurrë skedar. Pranoje vetëm nëse e di nga vjen.';
+
+  @override
+  String get axtAcceptAndTake => 'Prano dhe merr';
+
+  @override
+  String get axtTake => 'Merr';
+
+  @override
+  String get blockApp => 'Blloko këtë aplikacion';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Të bllokohet $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Skedarët e tij hidhen tani e tutje.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Përditëson $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Fushë e re $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Lëre jashtë';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Njësia $unit nuk mund të konvertohet; u la jashtë.';
+  }
+
+  @override
+  String get axtChooseCat => 'Cilës mace i përket';
+
+  @override
+  String get axtChooseCatNeutral => 'Cilës kafshë i përket';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count të hequra nga aplikacioni',
+      one: '1 e hequr nga aplikacioni',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Asgjë e re nga $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elemente u lanë jashtë',
+      one: '1 element u la jashtë',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foto janë shumë të mëdha për skedarin dhe mbetën këtu',
+      one: '1 foto është shumë e madhe për skedarin dhe mbeti këtu',
+    );
+    return '$_temp0';
+  }
 }

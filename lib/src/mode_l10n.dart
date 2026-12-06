@@ -148,6 +148,9 @@ class ModeLocalizations implements AppLocalizations {
   String get alsoBan => base.alsoBan;
 
   @override
+  String get appSharesExplainer => base.appSharesExplainer;
+
+  @override
   String get appTitle => base.appTitle;
 
   @override
@@ -213,6 +216,58 @@ class ModeLocalizations implements AppLocalizations {
   String get authorsSection => base.authorsSection;
 
   @override
+  String get axtAcceptAndTake => base.axtAcceptAndTake;
+
+  @override
+  String axtAppBlocked(String app) => base.axtAppBlocked(app);
+
+  @override
+  String get axtChooseCat =>
+      pets ? base.axtChooseCatNeutral : base.axtChooseCat;
+
+  @override
+  String get axtChooseCatNeutral => base.axtChooseCatNeutral;
+
+  @override
+  String get axtFirstContact => base.axtFirstContact;
+
+  @override
+  String axtFromApp(String app) => base.axtFromApp(app);
+
+  @override
+  String axtKeyLine(String key) => base.axtKeyLine(key);
+
+  @override
+  String get axtLeaveOut => base.axtLeaveOut;
+
+  @override
+  String axtLeftOut(int count) => base.axtLeftOut(count);
+
+  @override
+  String axtNewField(String name) => base.axtNewField(name);
+
+  @override
+  String axtNothingNew(String app) => base.axtNothingNew(app);
+
+  @override
+  String axtPhotosTooLarge(int count) => base.axtPhotosTooLarge(count);
+
+  @override
+  String axtRemovedByApp(int count) => base.axtRemovedByApp(count);
+
+  @override
+  String axtSharedCount(int count) => base.axtSharedCount(count);
+
+  @override
+  String get axtTake => base.axtTake;
+
+  @override
+  String axtUnitUnknown(String unit) => base.axtUnitUnknown(unit);
+
+  @override
+  String axtUpdates(String name) => base.axtUpdates(name);
+
+  @override
   String get backLabel => base.backLabel;
 
   @override
@@ -274,6 +329,18 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get birthdateInFuture => base.birthdateInFuture;
+
+  @override
+  String get blockApp => base.blockApp;
+
+  @override
+  String get blockAppBody => base.blockAppBody;
+
+  @override
+  String blockAppTitle(String app) => base.blockAppTitle(app);
+
+  @override
+  String get blockedApps => base.blockedApps;
 
   @override
   String bornAfterDeceased(String date) => base.bornAfterDeceased(date);
@@ -960,6 +1027,9 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get existingClowderNeutral => base.existingClowderNeutral;
+
+  @override
+  String get exportAxtFile => base.exportAxtFile;
 
   @override
   String get exportIcs => base.exportIcs;
@@ -1937,6 +2007,9 @@ class ModeLocalizations implements AppLocalizations {
   String get nextPin => base.nextPin;
 
   @override
+  String get noAppsYet => base.noAppsYet;
+
+  @override
   String get noCatsHint => pets ? base.noCatsHintNeutral : base.noCatsHint;
 
   @override
@@ -2006,6 +2079,9 @@ class ModeLocalizations implements AppLocalizations {
   String get notAShareCode => base.notAShareCode;
 
   @override
+  String get notAnAxtFile => base.notAnAxtFile;
+
+  @override
   String get notSaved => base.notSaved;
 
   @override
@@ -2044,6 +2120,9 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get open => base.open;
+
+  @override
+  String get openAxtFile => base.openAxtFile;
 
   @override
   String get openSettings => base.openSettings;
@@ -2435,6 +2514,9 @@ class ModeLocalizations implements AppLocalizations {
   String get selectClowderHintNeutral => base.selectClowderHintNeutral;
 
   @override
+  String get sendAxtFile => base.sendAxtFile;
+
+  @override
   String sessionsSoFar(int count) => base.sessionsSoFar(count);
 
   @override
@@ -2456,13 +2538,38 @@ class ModeLocalizations implements AppLocalizations {
   String shareFileFailed(String error) => base.shareFileFailed(error);
 
   @override
+  String get shareKindAppointments => base.shareKindAppointments;
+
+  @override
+  String get shareKindChores => base.shareKindChores;
+
+  @override
+  String get shareKindFields => base.shareKindFields;
+
+  @override
+  String get shareKindMeasurements => base.shareKindMeasurements;
+
+  @override
   String get sharePublicly => base.sharePublicly;
 
   @override
   String shareSource(String url) => base.shareSource(url);
 
   @override
+  String get shareWhatGoes => base.shareWhatGoes;
+
+  @override
   String get shareWhitelistExplainer => base.shareWhitelistExplainer;
+
+  @override
+  String get shareWithApp => base.shareWithApp;
+
+  @override
+  String get shareWithAppExplainer =>
+      pets ? base.shareWithAppExplainerNeutral : base.shareWithAppExplainer;
+
+  @override
+  String get shareWithAppExplainerNeutral => base.shareWithAppExplainerNeutral;
 
   @override
   String sharedCatalogIs(String name) => base.sharedCatalogIs(name);
@@ -2472,6 +2579,12 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get sharedFolderExplainer => base.sharedFolderExplainer;
+
+  @override
+  String get sharesWithApps => base.sharesWithApps;
+
+  @override
+  String get sharesWithAppsSub => base.sharesWithAppsSub;
 
   @override
   String get showHiddenLabel => base.showHiddenLabel;
@@ -2795,6 +2908,15 @@ class ModeLocalizations implements AppLocalizations {
   String get stopHosting => base.stopHosting;
 
   @override
+  String get stopSharing => base.stopSharing;
+
+  @override
+  String get stopSharingBody => base.stopSharingBody;
+
+  @override
+  String stopSharingTitle(String app) => base.stopSharingTitle(app);
+
+  @override
   String get stopShowingHidden => base.stopShowingHidden;
 
   @override
@@ -3067,6 +3189,12 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get unbanAction => base.unbanAction;
+
+  @override
+  String get unblockApp => base.unblockApp;
+
+  @override
+  String unblockAppTitle(String app) => base.unblockAppTitle(app);
 
   @override
   String get undo => base.undo;

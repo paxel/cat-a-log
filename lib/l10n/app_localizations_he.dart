@@ -3796,4 +3796,187 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'צעצועים לחיית המחמד שלך, בלי פרסומות. צעצוע ממלא את המסך ומשאיר אותו דולק; כל כפה שתופסת אותו נספרת. הרמת המכשיר מסיימת את המשחק, וכך גם החזקת המנעול בפינה שלוש שניות. חזרה והחלקות לא עושות דבר בזמן המשחק.';
+
+  @override
+  String get sharesWithApps => 'שיתוף עם אפליקציות';
+
+  @override
+  String get sharesWithAppsSub => 'שליחה לאפליקציות אחרות כקובצי AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'אפליקציה שאתה משתף איתה מקבלת את מה שסימנת בכל קובץ שאתה שולח לה. אפליקציה מופיעה כאן ברגע שפתחת ממנה קובץ.';
+
+  @override
+  String get noAppsYet => 'עדיין אין אפליקציה. פתח קודם קובץ AXT מהאפליקציה.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count משותפים',
+      one: '1 משותף',
+      zero: 'שום דבר לא משותף',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'אפליקציות חסומות';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'לקבל שוב קבצים מ-$app?';
+  }
+
+  @override
+  String get unblockApp => 'ביטול חסימה';
+
+  @override
+  String get shareWhatGoes => 'מה נשלח יחד';
+
+  @override
+  String get shareKindAppointments => 'תורים';
+
+  @override
+  String get shareKindMeasurements => 'ערכים שנמדדו';
+
+  @override
+  String get shareKindChores => 'מטלות';
+
+  @override
+  String get shareKindFields => 'כל השדות האחרים';
+
+  @override
+  String get sendAxtFile => 'שליחת קובץ';
+
+  @override
+  String get stopSharing => 'הפסקת שיתוף';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'להפסיק לשתף עם $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'האפליקציה שומרת את מה שכבר קיבלה.';
+
+  @override
+  String get shareWithApp => 'שיתוף עם אפליקציה';
+
+  @override
+  String get shareWithAppExplainer =>
+      'סמן את האפליקציות שמקבלות את החתול הזה בכל קובץ שאתה שולח להן.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'סמן את האפליקציות שמקבלות את חיית המחמד הזו בכל קובץ שאתה שולח להן.';
+
+  @override
+  String get exportAxtFile => 'קובץ AXT לכל אפליקציה';
+
+  @override
+  String get openAxtFile => 'פתיחת קובץ AXT…';
+
+  @override
+  String get notAnAxtFile => 'זה לא קובץ AXT, או שהוא פגום.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'קבצים מ-$app חסומים.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'מאת $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'מפתח $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'האפליקציה הזו מעולם לא שלחה לך קובץ. קבל אותו רק אם אתה יודע מאיפה הוא מגיע.';
+
+  @override
+  String get axtAcceptAndTake => 'אישור וקבלה';
+
+  @override
+  String get axtTake => 'קבלה';
+
+  @override
+  String get blockApp => 'חסימת האפליקציה';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'לחסום את $app?';
+  }
+
+  @override
+  String get blockAppBody => 'מעכשיו הקבצים שלה נזרקים.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'מעדכן את $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'שדה חדש $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'השמטה';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'לא ניתן להמיר את היחידה $unit; הושמט.';
+  }
+
+  @override
+  String get axtChooseCat => 'לאיזה חתול זה שייך';
+
+  @override
+  String get axtChooseCatNeutral => 'לאיזו חיית מחמד זה שייך';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הוסרו על ידי האפליקציה',
+      one: '1 הוסר על ידי האפליקציה',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'אין שום דבר חדש מ-$app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים הושמטו',
+      one: 'פריט 1 הושמט',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count תמונות גדולות מדי לקובץ ונשארו כאן',
+      one: 'תמונה 1 גדולה מדי לקובץ ונשארה כאן',
+    );
+    return '$_temp0';
+  }
 }

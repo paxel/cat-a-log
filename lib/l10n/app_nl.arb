@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{geen vangst} one{1 vangst} other{{n} vangsten}}",
   "toyMinutes": "{n, plural, =0{minder dan een minuut} one{1 minuut} other{{n} minuten}}",
   "helpPlay": "Speeltjes voor je kat, zonder reclame. Een speeltje vult het scherm en houdt het aan; elke poot die het vangt telt. Het apparaat optillen beëindigt het spel, net als het slot in de hoek drie seconden vasthouden. Terug en vegen doen niets zolang het loopt.",
-  "helpPlayNeutral": "Speeltjes voor je huisdier, zonder reclame. Een speeltje vult het scherm en houdt het aan; elke poot die het vangt telt. Het apparaat optillen beëindigt het spel, net als het slot in de hoek drie seconden vasthouden. Terug en vegen doen niets zolang het loopt."
+  "helpPlayNeutral": "Speeltjes voor je huisdier, zonder reclame. Een speeltje vult het scherm en houdt het aan; elke poot die het vangt telt. Het apparaat optillen beëindigt het spel, net als het slot in de hoek drie seconden vasthouden. Terug en vegen doen niets zolang het loopt.",
+  "sharesWithApps": "Delen met apps",
+  "sharesWithAppsSub": "Als AXT-bestanden naar andere apps sturen",
+  "appSharesExplainer": "Een app waarmee je deelt krijgt wat je hebt aangevinkt in elk bestand dat je stuurt. Een app verschijnt hier zodra je een bestand van die app hebt geopend.",
+  "noAppsYet": "Nog geen app. Open eerst een AXT-bestand van de app.",
+  "axtSharedCount": "{count, plural, =0{Niets gedeeld} one{1 gedeeld} other{{count} gedeeld}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Geblokkeerde apps",
+  "unblockAppTitle": "Weer bestanden van {app} aannemen?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Deblokkeren",
+  "shareWhatGoes": "Wat er meegaat",
+  "shareKindAppointments": "Afspraken",
+  "shareKindMeasurements": "Meetwaarden",
+  "shareKindChores": "Taken",
+  "shareKindFields": "Alle andere velden",
+  "sendAxtFile": "Bestand sturen",
+  "stopSharing": "Stoppen met delen",
+  "stopSharingTitle": "Stoppen met delen met {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "De app houdt wat ze al heeft gekregen.",
+  "shareWithApp": "Delen met een app",
+  "shareWithAppExplainer": "Vink de apps aan die deze kat krijgen in elk bestand dat je ze stuurt.",
+  "shareWithAppExplainerNeutral": "Vink de apps aan die dit huisdier krijgen in elk bestand dat je ze stuurt.",
+  "exportAxtFile": "AXT-bestand voor elke app",
+  "openAxtFile": "AXT-bestand openen…",
+  "notAnAxtFile": "Dit is geen AXT-bestand, of het is beschadigd.",
+  "axtAppBlocked": "Bestanden van {app} zijn geblokkeerd.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Van {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Sleutel {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Deze app heeft je nog nooit een bestand gestuurd. Neem het alleen over als je weet waar het vandaan komt.",
+  "axtAcceptAndTake": "Accepteren en overnemen",
+  "axtTake": "Overnemen",
+  "blockApp": "Deze app blokkeren",
+  "blockAppTitle": "{app} blokkeren?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Bestanden ervan worden voortaan genegeerd.",
+  "axtUpdates": "Werkt {name} bij",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Nieuw veld {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Weglaten",
+  "axtUnitUnknown": "De eenheid {unit} kan niet worden omgerekend; weggelaten.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Bij welke kat het hoort",
+  "axtChooseCatNeutral": "Bij welk huisdier het hoort",
+  "axtRemovedByApp": "{count, plural, one{1 verwijderd door de app} other{{count} verwijderd door de app}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Niets nieuws van {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 item weggelaten} other{{count} items weggelaten}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 foto is te groot voor het bestand en blijft hier} other{{count} foto's zijn te groot voor het bestand en blijven hier}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

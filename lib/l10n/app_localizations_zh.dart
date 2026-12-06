@@ -3613,4 +3613,184 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       '给宠物的玩具，没有广告。玩具铺满屏幕并保持屏幕常亮；每只抓到它的爪子都会计数。拿起设备会结束游戏，按住角落的锁三秒也会。游戏进行时，返回和滑动都不起作用。';
+
+  @override
+  String get sharesWithApps => '与应用共享';
+
+  @override
+  String get sharesWithAppsSub => '以 AXT 文件发送给其他应用';
+
+  @override
+  String get appSharesExplainer =>
+      '与你共享的应用会在你发送的每个文件中收到你勾选的内容。打开过某个应用发来的文件后，它就会出现在这里。';
+
+  @override
+  String get noAppsYet => '还没有应用。请先打开该应用的 AXT 文件。';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已共享 $count 项',
+      one: '已共享 1 项',
+      zero: '未共享任何内容',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => '已屏蔽的应用';
+
+  @override
+  String unblockAppTitle(String app) {
+    return '重新接收来自 $app 的文件？';
+  }
+
+  @override
+  String get unblockApp => '取消屏蔽';
+
+  @override
+  String get shareWhatGoes => '一起发送的内容';
+
+  @override
+  String get shareKindAppointments => '预约';
+
+  @override
+  String get shareKindMeasurements => '测量值';
+
+  @override
+  String get shareKindChores => '日常照料';
+
+  @override
+  String get shareKindFields => '其他所有字段';
+
+  @override
+  String get sendAxtFile => '发送文件';
+
+  @override
+  String get stopSharing => '停止共享';
+
+  @override
+  String stopSharingTitle(String app) {
+    return '停止与 $app 共享？';
+  }
+
+  @override
+  String get stopSharingBody => '该应用会保留已收到的内容。';
+
+  @override
+  String get shareWithApp => '与应用共享';
+
+  @override
+  String get shareWithAppExplainer => '勾选在你发送的每个文件中接收这只猫的应用。';
+
+  @override
+  String get shareWithAppExplainerNeutral => '勾选在你发送的每个文件中接收这只宠物的应用。';
+
+  @override
+  String get exportAxtFile => '适用于任何应用的 AXT 文件';
+
+  @override
+  String get openAxtFile => '打开 AXT 文件…';
+
+  @override
+  String get notAnAxtFile => '这不是 AXT 文件，或文件已损坏。';
+
+  @override
+  String axtAppBlocked(String app) {
+    return '来自 $app 的文件已被屏蔽。';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return '来自 $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return '密钥 $key';
+  }
+
+  @override
+  String get axtFirstContact => '这个应用从未给你发过文件。只有在你知道它的来源时才接收。';
+
+  @override
+  String get axtAcceptAndTake => '接受并接收';
+
+  @override
+  String get axtTake => '接收';
+
+  @override
+  String get blockApp => '屏蔽此应用';
+
+  @override
+  String blockAppTitle(String app) {
+    return '屏蔽 $app？';
+  }
+
+  @override
+  String get blockAppBody => '从现在起丢弃它的文件。';
+
+  @override
+  String axtUpdates(String name) {
+    return '更新 $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return '新字段 $name';
+  }
+
+  @override
+  String get axtLeaveOut => '不接收';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return '单位 $unit 无法换算，未接收。';
+  }
+
+  @override
+  String get axtChooseCat => '属于哪只猫';
+
+  @override
+  String get axtChooseCatNeutral => '属于哪只宠物';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '应用删除了 $count 项',
+      one: '应用删除了 1 项',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return '$app 没有新内容。';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 项未接收',
+      one: '有 1 项未接收',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 张照片对文件来说太大，留在了本机',
+      one: '1 张照片对文件来说太大，留在了本机',
+    );
+    return '$_temp0';
+  }
 }

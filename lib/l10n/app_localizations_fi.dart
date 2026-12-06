@@ -3794,4 +3794,188 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Leluja lemmikillesi ilman mainoksia. Lelu täyttää näytön ja pitää sen päällä; jokainen tassu, joka sen nappaa, lasketaan. Laitteen nostaminen lopettaa pelin, samoin kulman lukon painaminen kolmen sekunnin ajan. Takaisin ja pyyhkäisyt eivät tee mitään pelin aikana.';
+
+  @override
+  String get sharesWithApps => 'Jaot sovellusten kanssa';
+
+  @override
+  String get sharesWithAppsSub => 'Lähetä muille sovelluksille AXT-tiedostoina';
+
+  @override
+  String get appSharesExplainer =>
+      'Sovellus, jonka kanssa jaat, saa valitsemasi asiat jokaisessa sille lähettämässäsi tiedostossa. Sovellus näkyy täällä, kun olet avannut siltä tulleen tiedoston.';
+
+  @override
+  String get noAppsYet =>
+      'Ei vielä sovelluksia. Avaa ensin sovelluksen AXT-tiedosto.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jaettu',
+      one: '1 jaettu',
+      zero: 'Ei mitään jaettu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Estetyt sovellukset';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Otetaanko tiedostoja sovelluksesta $app taas vastaan?';
+  }
+
+  @override
+  String get unblockApp => 'Poista esto';
+
+  @override
+  String get shareWhatGoes => 'Mitä mukana lähtee';
+
+  @override
+  String get shareKindAppointments => 'Ajanvaraukset';
+
+  @override
+  String get shareKindMeasurements => 'Mitatut arvot';
+
+  @override
+  String get shareKindChores => 'Askareet';
+
+  @override
+  String get shareKindFields => 'Kaikki muut kentät';
+
+  @override
+  String get sendAxtFile => 'Lähetä tiedosto';
+
+  @override
+  String get stopSharing => 'Lopeta jakaminen';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Lopetetaanko jakaminen sovelluksen $app kanssa?';
+  }
+
+  @override
+  String get stopSharingBody => 'Sovellus pitää sen, mitä se on jo saanut.';
+
+  @override
+  String get shareWithApp => 'Jaa sovellukselle';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Valitse sovellukset, jotka saavat tämän kissan jokaisessa niille lähettämässäsi tiedostossa.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Valitse sovellukset, jotka saavat tämän lemmikin jokaisessa niille lähettämässäsi tiedostossa.';
+
+  @override
+  String get exportAxtFile => 'AXT-tiedosto mille tahansa sovellukselle';
+
+  @override
+  String get openAxtFile => 'Avaa AXT-tiedosto…';
+
+  @override
+  String get notAnAxtFile => 'Tämä ei ole AXT-tiedosto, tai se on vioittunut.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Tiedostot sovelluksesta $app on estetty.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Lähettäjä $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Avain $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Tämä sovellus ei ole koskaan lähettänyt sinulle tiedostoa. Ota se vastaan vain, jos tiedät mistä se tulee.';
+
+  @override
+  String get axtAcceptAndTake => 'Hyväksy ja ota';
+
+  @override
+  String get axtTake => 'Ota';
+
+  @override
+  String get blockApp => 'Estä tämä sovellus';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Estetäänkö $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Sen tiedostot hylätään tästä lähtien.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Päivittää: $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Uusi kenttä $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Jätä pois';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Yksikköä $unit ei voi muuntaa; jätetty pois.';
+  }
+
+  @override
+  String get axtChooseCat => 'Mihin kissaan se kuuluu';
+
+  @override
+  String get axtChooseCatNeutral => 'Mihin lemmikkiin se kuuluu';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sovelluksen poistamaa',
+      one: '1 sovelluksen poistama',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Ei mitään uutta sovelluksesta $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kohtaa jätetty pois',
+      one: '1 kohta jätetty pois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kuvaa on liian suuria tiedostoon ja jäi tänne',
+      one: '1 kuva on liian suuri tiedostoon ja jäi tänne',
+    );
+    return '$_temp0';
+  }
 }

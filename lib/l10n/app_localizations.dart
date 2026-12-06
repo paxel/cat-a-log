@@ -6571,6 +6571,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Toys for your pet, without ads. A toy fills the screen and keeps it on; every paw that catches it counts. Picking the device up ends the game, and so does holding the lock in the corner for three seconds. Back and swipes do nothing while it runs.'**
   String get helpPlayNeutral;
+
+  /// No description provided for @sharesWithApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares with apps'**
+  String get sharesWithApps;
+
+  /// No description provided for @sharesWithAppsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to other apps as AXT files'**
+  String get sharesWithAppsSub;
+
+  /// No description provided for @appSharesExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'An app you share with gets what you ticked in every file you send it. An app shows up here once you opened a file from it.'**
+  String get appSharesExplainer;
+
+  /// No description provided for @noAppsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No app yet. Open an AXT file from the app first.'**
+  String get noAppsYet;
+
+  /// No description provided for @axtSharedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing shared} one{1 shared} other{{count} shared}}'**
+  String axtSharedCount(int count);
+
+  /// No description provided for @blockedApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked apps'**
+  String get blockedApps;
+
+  /// No description provided for @unblockAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take files from {app} again?'**
+  String unblockAppTitle(String app);
+
+  /// No description provided for @unblockApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockApp;
+
+  /// No description provided for @shareWhatGoes.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes along'**
+  String get shareWhatGoes;
+
+  /// No description provided for @shareKindAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get shareKindAppointments;
+
+  /// No description provided for @shareKindMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured values'**
+  String get shareKindMeasurements;
+
+  /// No description provided for @shareKindChores.
+  ///
+  /// In en, this message translates to:
+  /// **'Chores'**
+  String get shareKindChores;
+
+  /// No description provided for @shareKindFields.
+  ///
+  /// In en, this message translates to:
+  /// **'All other fields'**
+  String get shareKindFields;
+
+  /// No description provided for @sendAxtFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Send file'**
+  String get sendAxtFile;
+
+  /// No description provided for @stopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get stopSharing;
+
+  /// No description provided for @stopSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with {app}?'**
+  String stopSharingTitle(String app);
+
+  /// No description provided for @stopSharingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app keeps what it already got.'**
+  String get stopSharingBody;
+
+  /// No description provided for @shareWithApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with an app'**
+  String get shareWithApp;
+
+  /// No description provided for @shareWithAppExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the apps that get this cat in every file you send them.'**
+  String get shareWithAppExplainer;
+
+  /// No description provided for @shareWithAppExplainerNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the apps that get this pet in every file you send them.'**
+  String get shareWithAppExplainerNeutral;
+
+  /// No description provided for @exportAxtFile.
+  ///
+  /// In en, this message translates to:
+  /// **'AXT file for any app'**
+  String get exportAxtFile;
+
+  /// No description provided for @openAxtFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AXT file…'**
+  String get openAxtFile;
+
+  /// No description provided for @notAnAxtFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not an AXT file, or it is damaged.'**
+  String get notAnAxtFile;
+
+  /// No description provided for @axtAppBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Files from {app} are blocked.'**
+  String axtAppBlocked(String app);
+
+  /// No description provided for @axtFromApp.
+  ///
+  /// In en, this message translates to:
+  /// **'From {app}'**
+  String axtFromApp(String app);
+
+  /// No description provided for @axtKeyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Key {key}'**
+  String axtKeyLine(String key);
+
+  /// No description provided for @axtFirstContact.
+  ///
+  /// In en, this message translates to:
+  /// **'This app never sent you a file before. Take it only if you know where it comes from.'**
+  String get axtFirstContact;
+
+  /// No description provided for @axtAcceptAndTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept and take'**
+  String get axtAcceptAndTake;
+
+  /// No description provided for @axtTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get axtTake;
+
+  /// No description provided for @blockApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this app'**
+  String get blockApp;
+
+  /// No description provided for @blockAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {app}?'**
+  String blockAppTitle(String app);
+
+  /// No description provided for @blockAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its files are dropped from now on.'**
+  String get blockAppBody;
+
+  /// No description provided for @axtUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates {name}'**
+  String axtUpdates(String name);
+
+  /// No description provided for @axtNewField.
+  ///
+  /// In en, this message translates to:
+  /// **'New field {name}'**
+  String axtNewField(String name);
+
+  /// No description provided for @axtLeaveOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out'**
+  String get axtLeaveOut;
+
+  /// No description provided for @axtUnitUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The unit {unit} cannot be converted; left out.'**
+  String axtUnitUnknown(String unit);
+
+  /// No description provided for @axtChooseCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Which cat it belongs to'**
+  String get axtChooseCat;
+
+  /// No description provided for @axtChooseCatNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Which pet it belongs to'**
+  String get axtChooseCatNeutral;
+
+  /// No description provided for @axtRemovedByApp.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 removed by the app} other{{count} removed by the app}}'**
+  String axtRemovedByApp(int count);
+
+  /// No description provided for @axtNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new from {app}.'**
+  String axtNothingNew(String app);
+
+  /// No description provided for @axtLeftOut.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 item left out} other{{count} items left out}}'**
+  String axtLeftOut(int count);
+
+  /// No description provided for @axtPhotosTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 photo is too large for the file and stayed home} other{{count} photos are too large for the file and stayed home}}'**
+  String axtPhotosTooLarge(int count);
 }
 
 class _AppLocalizationsDelegate

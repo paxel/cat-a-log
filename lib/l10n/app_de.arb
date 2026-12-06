@@ -1270,5 +1270,145 @@
   "toyCatches": "{n, plural, =0{kein Fang} one{1 Fang} other{{n} Fänge}}",
   "toyMinutes": "{n, plural, =0{unter einer Minute} one{1 Minute} other{{n} Minuten}}",
   "helpPlay": "Spielzeug für deine Katze, ohne Werbung. Ein Spielzeug füllt den Bildschirm und hält ihn an; jede Pfote, die es fängt, zählt. Hochheben des Geräts beendet das Spiel, ebenso drei Sekunden Halten des Schlosses in der Ecke. Zurück und Wischen tun nichts, solange es läuft.",
-  "helpPlayNeutral": "Spielzeug für dein Haustier, ohne Werbung. Ein Spielzeug füllt den Bildschirm und hält ihn an; jede Pfote, die es fängt, zählt. Hochheben des Geräts beendet das Spiel, ebenso drei Sekunden Halten des Schlosses in der Ecke. Zurück und Wischen tun nichts, solange es läuft."
+  "helpPlayNeutral": "Spielzeug für dein Haustier, ohne Werbung. Ein Spielzeug füllt den Bildschirm und hält ihn an; jede Pfote, die es fängt, zählt. Hochheben des Geräts beendet das Spiel, ebenso drei Sekunden Halten des Schlosses in der Ecke. Zurück und Wischen tun nichts, solange es läuft.",
+  "sharesWithApps": "Teilen mit Apps",
+  "sharesWithAppsSub": "Als AXT-Dateien an andere Apps senden",
+  "appSharesExplainer": "Eine App, mit der du teilst, bekommt in jeder Datei, die du ihr schickst, was du angehakt hast. Eine App erscheint hier, sobald du eine Datei von ihr geöffnet hast.",
+  "noAppsYet": "Noch keine App. Öffne zuerst eine AXT-Datei der App.",
+  "axtSharedCount": "{count, plural, =0{Nichts geteilt} one{1 geteilt} other{{count} geteilt}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Blockierte Apps",
+  "unblockAppTitle": "Wieder Dateien von {app} annehmen?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Freigeben",
+  "shareWhatGoes": "Was mitgeht",
+  "shareKindAppointments": "Termine",
+  "shareKindMeasurements": "Messwerte",
+  "shareKindChores": "Aufgaben",
+  "shareKindFields": "Alle anderen Felder",
+  "sendAxtFile": "Datei senden",
+  "stopSharing": "Nicht mehr teilen",
+  "stopSharingTitle": "Nicht mehr mit {app} teilen?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Die App behält, was sie schon bekommen hat.",
+  "shareWithApp": "Mit einer App teilen",
+  "shareWithAppExplainer": "Hake die Apps an, die diese Katze in jeder Datei bekommen, die du ihnen schickst.",
+  "shareWithAppExplainerNeutral": "Hake die Apps an, die dieses Haustier in jeder Datei bekommen, die du ihnen schickst.",
+  "exportAxtFile": "AXT-Datei für jede App",
+  "openAxtFile": "AXT-Datei öffnen…",
+  "notAnAxtFile": "Das ist keine AXT-Datei, oder sie ist beschädigt.",
+  "axtAppBlocked": "Dateien von {app} sind blockiert.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Von {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Schlüssel {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Diese App hat dir noch nie eine Datei geschickt. Übernimm sie nur, wenn du weißt, woher sie kommt.",
+  "axtAcceptAndTake": "Annehmen und übernehmen",
+  "axtTake": "Übernehmen",
+  "blockApp": "Diese App blockieren",
+  "blockAppTitle": "{app} blockieren?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Ihre Dateien werden ab jetzt verworfen.",
+  "axtUpdates": "Aktualisiert {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Neues Feld {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Weglassen",
+  "axtUnitUnknown": "Die Einheit {unit} lässt sich nicht umrechnen; weggelassen.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Zu welcher Katze es gehört",
+  "axtChooseCatNeutral": "Zu welchem Haustier es gehört",
+  "axtRemovedByApp": "{count, plural, one{1 von der App entfernt} other{{count} von der App entfernt}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nichts Neues von {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 Eintrag weggelassen} other{{count} Einträge weggelassen}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 Foto ist zu groß für die Datei und bleibt hier} other{{count} Fotos sind zu groß für die Datei und bleiben hier}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

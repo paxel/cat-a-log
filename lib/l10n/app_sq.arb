@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{asnjë kapje} one{1 kapje} other{{n} kapje}}",
   "toyMinutes": "{n, plural, =0{më pak se një minutë} one{1 minutë} other{{n} minuta}}",
   "helpPlay": "Lodra për macen tënde, pa reklama. Lodra mbush ekranin dhe e mban ndezur; numërohet çdo putër që e kap. Ngritja e pajisjes e mbyll lojën, po ashtu mbajtja e drynit në cep për tre sekonda. Prapa dhe rrëshqitjet nuk bëjnë asgjë gjatë lojës.",
-  "helpPlayNeutral": "Lodra për kafshën tënde, pa reklama. Lodra mbush ekranin dhe e mban ndezur; numërohet çdo putër që e kap. Ngritja e pajisjes e mbyll lojën, po ashtu mbajtja e drynit në cep për tre sekonda. Prapa dhe rrëshqitjet nuk bëjnë asgjë gjatë lojës."
+  "helpPlayNeutral": "Lodra për kafshën tënde, pa reklama. Lodra mbush ekranin dhe e mban ndezur; numërohet çdo putër që e kap. Ngritja e pajisjes e mbyll lojën, po ashtu mbajtja e drynit në cep për tre sekonda. Prapa dhe rrëshqitjet nuk bëjnë asgjë gjatë lojës.",
+  "sharesWithApps": "Ndarje me aplikacione",
+  "sharesWithAppsSub": "Dërgo te aplikacione të tjera si skedarë AXT",
+  "appSharesExplainer": "Një aplikacion me të cilin ndan merr atë që ke shënuar në çdo skedar që i dërgon. Një aplikacion shfaqet këtu sapo të kesh hapur një skedar prej tij.",
+  "noAppsYet": "Ende asnjë aplikacion. Hap fillimisht një skedar AXT nga aplikacioni.",
+  "axtSharedCount": "{count, plural, =0{Asgjë e ndarë} one{1 e ndarë} other{{count} të ndara}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Aplikacione të bllokuara",
+  "unblockAppTitle": "Të pranohen sërish skedarë nga {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Zhblloko",
+  "shareWhatGoes": "Çfarë shkon bashkë",
+  "shareKindAppointments": "Takime",
+  "shareKindMeasurements": "Vlera të matura",
+  "shareKindChores": "Punë",
+  "shareKindFields": "Të gjitha fushat e tjera",
+  "sendAxtFile": "Dërgo skedarin",
+  "stopSharing": "Ndalo ndarjen",
+  "stopSharingTitle": "Të ndalet ndarja me {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Aplikacioni mban atë që ka marrë tashmë.",
+  "shareWithApp": "Ndaj me një aplikacion",
+  "shareWithAppExplainer": "Shëno aplikacionet që e marrin këtë mace në çdo skedar që u dërgon.",
+  "shareWithAppExplainerNeutral": "Shëno aplikacionet që e marrin këtë kafshë në çdo skedar që u dërgon.",
+  "exportAxtFile": "Skedar AXT për çdo aplikacion",
+  "openAxtFile": "Hap skedar AXT…",
+  "notAnAxtFile": "Ky nuk është skedar AXT ose është i dëmtuar.",
+  "axtAppBlocked": "Skedarët nga {app} janë të bllokuar.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Nga {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Çelësi {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Ky aplikacion nuk të ka dërguar kurrë skedar. Pranoje vetëm nëse e di nga vjen.",
+  "axtAcceptAndTake": "Prano dhe merr",
+  "axtTake": "Merr",
+  "blockApp": "Blloko këtë aplikacion",
+  "blockAppTitle": "Të bllokohet {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Skedarët e tij hidhen tani e tutje.",
+  "axtUpdates": "Përditëson {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Fushë e re {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Lëre jashtë",
+  "axtUnitUnknown": "Njësia {unit} nuk mund të konvertohet; u la jashtë.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Cilës mace i përket",
+  "axtChooseCatNeutral": "Cilës kafshë i përket",
+  "axtRemovedByApp": "{count, plural, one{1 e hequr nga aplikacioni} other{{count} të hequra nga aplikacioni}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Asgjë e re nga {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 element u la jashtë} other{{count} elemente u lanë jashtë}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 foto është shumë e madhe për skedarin dhe mbeti këtu} other{{count} foto janë shumë të mëdha për skedarin dhe mbetën këtu}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

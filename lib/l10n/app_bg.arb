@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{нито един улов} one{1 улов} other{{n} улова}}",
   "toyMinutes": "{n, plural, =0{под минута} one{1 минута} other{{n} минути}}",
   "helpPlay": "Играчки за котката ти, без реклами. Играчката запълва екрана и го държи включен; брои се всяка лапа, която я хване. Вдигането на устройството приключва играта, както и задържането на катинара в ъгъла три секунди. Назад и плъзганията не правят нищо, докато тече.",
-  "helpPlayNeutral": "Играчки за любимеца ти, без реклами. Играчката запълва екрана и го държи включен; брои се всяка лапа, която я хване. Вдигането на устройството приключва играта, както и задържането на катинара в ъгъла три секунди. Назад и плъзганията не правят нищо, докато тече."
+  "helpPlayNeutral": "Играчки за любимеца ти, без реклами. Играчката запълва екрана и го държи включен; брои се всяка лапа, която я хване. Вдигането на устройството приключва играта, както и задържането на катинара в ъгъла три секунди. Назад и плъзганията не правят нищо, докато тече.",
+  "sharesWithApps": "Споделяне с приложения",
+  "sharesWithAppsSub": "Изпращане към други приложения като AXT файлове",
+  "appSharesExplainer": "Приложение, с което споделяш, получава отметнатото от теб във всеки файл, който му изпращаш. Приложението се появява тук, щом отвориш файл от него.",
+  "noAppsYet": "Още няма приложение. Първо отвори AXT файл от приложението.",
+  "axtSharedCount": "{count, plural, =0{Нищо споделено} one{1 споделено} other{Споделени: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Блокирани приложения",
+  "unblockAppTitle": "Отново да се приемат файлове от {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Отблокирай",
+  "shareWhatGoes": "Какво се изпраща",
+  "shareKindAppointments": "Часове",
+  "shareKindMeasurements": "Измерени стойности",
+  "shareKindChores": "Задачи",
+  "shareKindFields": "Всички други полета",
+  "sendAxtFile": "Изпрати файл",
+  "stopSharing": "Спри споделянето",
+  "stopSharingTitle": "Да спре споделянето с {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Приложението запазва вече полученото.",
+  "shareWithApp": "Сподели с приложение",
+  "shareWithAppExplainer": "Отметни приложенията, които получават тази котка във всеки файл, който им изпращаш.",
+  "shareWithAppExplainerNeutral": "Отметни приложенията, които получават този любимец във всеки файл, който им изпращаш.",
+  "exportAxtFile": "AXT файл за всяко приложение",
+  "openAxtFile": "Отвори AXT файл…",
+  "notAnAxtFile": "Това не е AXT файл или е повреден.",
+  "axtAppBlocked": "Файловете от {app} са блокирани.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "От {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Ключ {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Това приложение никога не ти е пращало файл. Приеми го само ако знаеш откъде идва.",
+  "axtAcceptAndTake": "Приеми и вземи",
+  "axtTake": "Вземи",
+  "blockApp": "Блокирай това приложение",
+  "blockAppTitle": "Да се блокира {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Файловете му отсега се отхвърлят.",
+  "axtUpdates": "Обновява {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Ново поле {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Пропусни",
+  "axtUnitUnknown": "Единицата {unit} не може да се преобразува; пропуснато.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Към коя котка принадлежи",
+  "axtChooseCatNeutral": "Към кой любимец принадлежи",
+  "axtRemovedByApp": "{count, plural, one{1 премахнато от приложението} other{Премахнати от приложението: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Нищо ново от {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 елемент пропуснат} other{Пропуснати елементи: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 снимка е твърде голяма за файла и остана тук} other{Снимки, твърде големи за файла, останаха тук: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{hiç yakalama yok} one{1 yakalama} other{{n} yakalama}}",
   "toyMinutes": "{n, plural, =0{bir dakikadan az} one{1 dakika} other{{n} dakika}}",
   "helpPlay": "Kedin için reklamsız oyuncaklar. Oyuncak ekranı doldurur ve açık tutar; onu yakalayan her pati sayılır. Cihazı kaldırmak oyunu bitirir, köşedeki kilidi üç saniye basılı tutmak da öyle. Oyun sürerken geri ve kaydırmalar hiçbir şey yapmaz.",
-  "helpPlayNeutral": "Evcil hayvanın için reklamsız oyuncaklar. Oyuncak ekranı doldurur ve açık tutar; onu yakalayan her pati sayılır. Cihazı kaldırmak oyunu bitirir, köşedeki kilidi üç saniye basılı tutmak da öyle. Oyun sürerken geri ve kaydırmalar hiçbir şey yapmaz."
+  "helpPlayNeutral": "Evcil hayvanın için reklamsız oyuncaklar. Oyuncak ekranı doldurur ve açık tutar; onu yakalayan her pati sayılır. Cihazı kaldırmak oyunu bitirir, köşedeki kilidi üç saniye basılı tutmak da öyle. Oyun sürerken geri ve kaydırmalar hiçbir şey yapmaz.",
+  "sharesWithApps": "Uygulamalarla paylaşımlar",
+  "sharesWithAppsSub": "Diğer uygulamalara AXT dosyası olarak gönder",
+  "appSharesExplainer": "Paylaştığın bir uygulama, ona gönderdiğin her dosyada işaretlediklerini alır. Bir uygulama, ondan gelen bir dosyayı açtığında burada görünür.",
+  "noAppsYet": "Henüz uygulama yok. Önce uygulamadan bir AXT dosyası aç.",
+  "axtSharedCount": "{count, plural, =0{Hiçbir şey paylaşılmadı} one{1 paylaşıldı} other{{count} paylaşıldı}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Engellenen uygulamalar",
+  "unblockAppTitle": "{app} uygulamasından yine dosya alınsın mı?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Engeli kaldır",
+  "shareWhatGoes": "Neler gider",
+  "shareKindAppointments": "Randevular",
+  "shareKindMeasurements": "Ölçülen değerler",
+  "shareKindChores": "İşler",
+  "shareKindFields": "Diğer tüm alanlar",
+  "sendAxtFile": "Dosya gönder",
+  "stopSharing": "Paylaşmayı bırak",
+  "stopSharingTitle": "{app} ile paylaşım bırakılsın mı?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Uygulama aldıklarını saklar.",
+  "shareWithApp": "Bir uygulamayla paylaş",
+  "shareWithAppExplainer": "Bu kediyi gönderdiğin her dosyada alacak uygulamaları işaretle.",
+  "shareWithAppExplainerNeutral": "Bu evcil hayvanı gönderdiğin her dosyada alacak uygulamaları işaretle.",
+  "exportAxtFile": "Her uygulama için AXT dosyası",
+  "openAxtFile": "AXT dosyası aç…",
+  "notAnAxtFile": "Bu bir AXT dosyası değil ya da bozuk.",
+  "axtAppBlocked": "{app} uygulamasından gelen dosyalar engellendi.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Gönderen: {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Anahtar {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Bu uygulama sana daha önce hiç dosya göndermedi. Yalnızca nereden geldiğini biliyorsan kabul et.",
+  "axtAcceptAndTake": "Kabul et ve al",
+  "axtTake": "Al",
+  "blockApp": "Bu uygulamayı engelle",
+  "blockAppTitle": "{app} engellensin mi?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Dosyaları bundan sonra atılır.",
+  "axtUpdates": "{name} güncellenir",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Yeni alan {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Dışarıda bırak",
+  "axtUnitUnknown": "{unit} birimi dönüştürülemiyor; dışarıda bırakıldı.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Hangi kediye ait",
+  "axtChooseCatNeutral": "Hangi evcil hayvana ait",
+  "axtRemovedByApp": "{count, plural, one{Uygulama 1 tane kaldırdı} other{Uygulama {count} tane kaldırdı}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "{app} uygulamasından yeni bir şey yok.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 öğe dışarıda bırakıldı} other{{count} öğe dışarıda bırakıldı}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 fotoğraf dosya için çok büyük, burada kaldı} other{{count} fotoğraf dosya için çok büyük, burada kaldı}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

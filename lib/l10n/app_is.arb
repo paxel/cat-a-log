@@ -1264,5 +1264,145 @@
   "toyCatches": "{n, plural, =0{engin veiði} one{1 veiði} other{{n} veiðar}}",
   "toyMinutes": "{n, plural, =0{innan við mínúta} one{1 mínúta} other{{n} mínútur}}",
   "helpPlay": "Leikföng fyrir köttinn þinn, án auglýsinga. Leikfang fyllir skjáinn og heldur honum kveiktum; hver loppa sem nær því telst. Að lyfta tækinu lýkur leiknum, og eins að halda lásnum í horninu inni í þrjár sekúndur. Til baka og strok gera ekkert á meðan.",
-  "helpPlayNeutral": "Leikföng fyrir gæludýrið þitt, án auglýsinga. Leikfang fyllir skjáinn og heldur honum kveiktum; hver loppa sem nær því telst. Að lyfta tækinu lýkur leiknum, og eins að halda lásnum í horninu inni í þrjár sekúndur. Til baka og strok gera ekkert á meðan."
+  "helpPlayNeutral": "Leikföng fyrir gæludýrið þitt, án auglýsinga. Leikfang fyllir skjáinn og heldur honum kveiktum; hver loppa sem nær því telst. Að lyfta tækinu lýkur leiknum, og eins að halda lásnum í horninu inni í þrjár sekúndur. Til baka og strok gera ekkert á meðan.",
+  "sharesWithApps": "Deilt með öppum",
+  "sharesWithAppsSub": "Senda í önnur öpp sem AXT-skrár",
+  "appSharesExplainer": "App sem þú deilir með fær það sem þú hakaðir við í hverri skrá sem þú sendir því. App birtist hér um leið og þú hefur opnað skrá frá því.",
+  "noAppsYet": "Ekkert app enn. Opnaðu fyrst AXT-skrá frá appinu.",
+  "axtSharedCount": "{count, plural, =0{Engu deilt} one{1 deilt} other{{count} deilt}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Útilokuð öpp",
+  "unblockAppTitle": "Taka aftur við skrám frá {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Hætta útilokun",
+  "shareWhatGoes": "Hvað fylgir með",
+  "shareKindAppointments": "Tímar",
+  "shareKindMeasurements": "Mæld gildi",
+  "shareKindChores": "Verk",
+  "shareKindFields": "Allir aðrir reitir",
+  "sendAxtFile": "Senda skrá",
+  "stopSharing": "Hætta að deila",
+  "stopSharingTitle": "Hætta að deila með {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Appið heldur því sem það hefur þegar fengið.",
+  "shareWithApp": "Deila með appi",
+  "shareWithAppExplainer": "Hakaðu við öppin sem fá þennan kött í hverri skrá sem þú sendir þeim.",
+  "shareWithAppExplainerNeutral": "Hakaðu við öppin sem fá þetta gæludýr í hverri skrá sem þú sendir þeim.",
+  "exportAxtFile": "AXT-skrá fyrir hvaða app sem er",
+  "openAxtFile": "Opna AXT-skrá…",
+  "notAnAxtFile": "Þetta er ekki AXT-skrá, eða hún er skemmd.",
+  "axtAppBlocked": "Skrár frá {app} eru útilokaðar.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Frá {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Lykill {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Þetta app hefur aldrei sent þér skrá áður. Taktu við henni aðeins ef þú veist hvaðan hún kemur.",
+  "axtAcceptAndTake": "Samþykkja og taka",
+  "axtTake": "Taka",
+  "blockApp": "Útiloka þetta app",
+  "blockAppTitle": "Útiloka {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Skrám þess er hent héðan í frá.",
+  "axtUpdates": "Uppfærir {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Nýr reitur {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Sleppa",
+  "axtUnitUnknown": "Ekki er hægt að umreikna eininguna {unit}; sleppt.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Hvaða ketti það tilheyrir",
+  "axtChooseCatNeutral": "Hvaða gæludýri það tilheyrir",
+  "axtRemovedByApp": "{count, plural, one{1 fjarlægt af appinu} other{{count} fjarlægð af appinu}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Ekkert nýtt frá {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 atriði sleppt} other{{count} atriðum sleppt}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 mynd er of stór fyrir skrána og varð eftir} other{{count} myndir eru of stórar fyrir skrána og urðu eftir}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

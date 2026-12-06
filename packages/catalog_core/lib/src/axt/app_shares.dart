@@ -132,6 +132,7 @@ class AppShare {
 
 const _sharePrefix = 'axtshare:';
 const _appPrefix = 'axtapp:';
+const _blockPrefix = 'axtblock:';
 
 /// The App Shares and the known apps of a catalog on this device. Local:
 /// until AXT's device sets, each device is a sender of its own.
@@ -160,6 +161,20 @@ extension AppShares on CatalogStore {
 
   void rememberApp(String key, String name) =>
       setLocalSetting('$_appPrefix$key', name);
+
+  /// The apps whose files the keeper blocked, by key: their names. A
+  /// blocked app's files are dropped unread.
+  Map<String, String> blockedApps() => {
+        for (final (key, value) in localSettingsByPrefix(_blockPrefix))
+          key: value,
+      };
+
+  bool isAppBlocked(String key) => localSetting('$_blockPrefix$key') != null;
+
+  void blockApp(String key, String name) =>
+      setLocalSetting('$_blockPrefix$key', name);
+
+  void unblockApp(String key) => removeLocalSetting('$_blockPrefix$key');
 }
 
 /// The records of the Cats [cats] with the kinds [kinds] (cat-1037).

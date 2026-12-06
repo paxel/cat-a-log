@@ -3792,4 +3792,187 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Toys for your pet, without ads. A toy fills the screen and keeps it on; every paw that catches it counts. Picking the device up ends the game, and so does holding the lock in the corner for three seconds. Back and swipes do nothing while it runs.';
+
+  @override
+  String get sharesWithApps => 'Shares with apps';
+
+  @override
+  String get sharesWithAppsSub => 'Send to other apps as AXT files';
+
+  @override
+  String get appSharesExplainer =>
+      'An app you share with gets what you ticked in every file you send it. An app shows up here once you opened a file from it.';
+
+  @override
+  String get noAppsYet => 'No app yet. Open an AXT file from the app first.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shared',
+      one: '1 shared',
+      zero: 'Nothing shared',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Blocked apps';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Take files from $app again?';
+  }
+
+  @override
+  String get unblockApp => 'Unblock';
+
+  @override
+  String get shareWhatGoes => 'What goes along';
+
+  @override
+  String get shareKindAppointments => 'Appointments';
+
+  @override
+  String get shareKindMeasurements => 'Measured values';
+
+  @override
+  String get shareKindChores => 'Chores';
+
+  @override
+  String get shareKindFields => 'All other fields';
+
+  @override
+  String get sendAxtFile => 'Send file';
+
+  @override
+  String get stopSharing => 'Stop sharing';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Stop sharing with $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'The app keeps what it already got.';
+
+  @override
+  String get shareWithApp => 'Share with an app';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Tick the apps that get this cat in every file you send them.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Tick the apps that get this pet in every file you send them.';
+
+  @override
+  String get exportAxtFile => 'AXT file for any app';
+
+  @override
+  String get openAxtFile => 'Open AXT file…';
+
+  @override
+  String get notAnAxtFile => 'This is not an AXT file, or it is damaged.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Files from $app are blocked.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'From $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Key $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'This app never sent you a file before. Take it only if you know where it comes from.';
+
+  @override
+  String get axtAcceptAndTake => 'Accept and take';
+
+  @override
+  String get axtTake => 'Take';
+
+  @override
+  String get blockApp => 'Block this app';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Block $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Its files are dropped from now on.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Updates $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'New field $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Leave out';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'The unit $unit cannot be converted; left out.';
+  }
+
+  @override
+  String get axtChooseCat => 'Which cat it belongs to';
+
+  @override
+  String get axtChooseCatNeutral => 'Which pet it belongs to';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count removed by the app',
+      one: '1 removed by the app',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Nothing new from $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items left out',
+      one: '1 item left out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos are too large for the file and stayed home',
+      one: '1 photo is too large for the file and stayed home',
+    );
+    return '$_temp0';
+  }
 }
