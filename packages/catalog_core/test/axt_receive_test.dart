@@ -155,6 +155,63 @@ void main() {
     expect(keeper.images(cat), hasLength(1));
   });
 
+  test('the dry run leaves a first contact a first contact', () async {
+    final share = await shareTo(keeper, const ShareKinds());
+    final file = await fileFor(share);
+    final node = await openAxtNode(keeper);
+    await planReceive(keeper, node, await node.inspect(file));
+    expect((await node.inspect(file)).firstContact, isTrue);
+  });
+
+  test('later changes of related records arrive', () async {
+    final a = sender.createAppointment(Appointment(
+      id: '',
+      entity: mimi,
+      date: DateTime(2026, 12, 20),
+      title: 'Vaccination',
+      notes: '',
+      alert: AppointmentAlert.none,
+    ));
+    final share = await shareTo(
+        keeper, const ShareKinds(appointments: true, measurements: true));
+    await receive(await fileFor(share));
+    expect(keeper.axtKeys('catlog/taken/'), hasLength(3));
+    sender.updateAppointmentGroup(a.copyWith(title: 'Check-up'));
+    final entry = sender.fieldHistory(mimi, 'f:weight').single;
+    sender.correctEntry(entry.seq, '3300');
+    await receive(await fileFor(share));
+    final cat = keeper.cats().single.id;
+    expect(keeper.openAppointments().single.title, 'Check-up');
+    expect(keeper.current(cat, 'f:weight'), '3300');
+    expect(keeper.fieldHistory(cat, 'f:weight'), hasLength(1));
+  });
+
+  test('what the keeper removed does not come back', () async {
+    final a = sender.createAppointment(Appointment(
+      id: '',
+      entity: mimi,
+      date: DateTime(2026, 12, 20),
+      title: 'Vaccination',
+      notes: '',
+      alert: AppointmentAlert.none,
+    ));
+    final share = await shareTo(keeper, const ShareKinds(appointments: true));
+    await receive(await fileFor(share));
+    keeper.deleteAppointment(keeper.openAppointments().single);
+    sender.updateAppointmentGroup(a.copyWith(title: 'Check-up'));
+    await receive(await fileFor(share));
+    expect(keeper.openAppointments(), isEmpty);
+  });
+
+  test('a Cat the keeper wrote on stays when its Pet is withdrawn', () async {
+    final share = await shareTo(keeper, const ShareKinds());
+    await receive(await fileFor(share));
+    final cat = keeper.cats().single.id;
+    keeper.append(cat, 'f:remarks', 'Likes the window.');
+    await receive(await fileFor(share.copyWith(cats: [])));
+    expect(keeper.cats().single.id, cat);
+  });
+
   test('RRULEs become chore schedules where a chore can follow them', () {
     expect(scheduleOfRrule('FREQ=DAILY')?.repeat, ChoreRepeat.daily);
     expect(scheduleOfRrule('FREQ=DAILY;INTERVAL=3')?.every, 3);

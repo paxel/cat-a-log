@@ -223,9 +223,9 @@ String? _fieldOfEntry(CatalogStore store, String link) {
 // ----------------------------------------------------------- the values
 
 /// What the keeper holds of a received record, for the library to tell
-/// their own changes from the sender's: the value last taken, with the
-/// fields cat(a)log keeps read from the catalog. Null when the keeper
-/// deleted what it became.
+/// their own changes from the sender's: the value last taken, for a Pet
+/// with the fields cat(a)log keeps read from the catalog. Null when the
+/// keeper deleted or corrected what it became: their own wins.
 Future<Map<String, Object?>?> _currentValue(
     CatalogStore store, String sender, String id) async {
   final raw = store.axtRead(_taken(sender, id));
@@ -241,8 +241,8 @@ Future<Map<String, Object?>?> _currentValue(
   }
   if (decoded is! Map<String, Object?>) return null;
   final value = Map<String, Object?>.of(decoded);
-  if (type == AxtTypes.pet && link != null) {
-    if (store.isDeleted(link)) return null;
+  if (link == null || _gone(store, type, link)) return null;
+  if (type == AxtTypes.pet) {
     final now = await _petFields(store, link);
     // Only the fields the catalog has: the others stay as taken.
     for (final MapEntry(:key, value: v) in now.entries) {
@@ -250,6 +250,29 @@ Future<Map<String, Object?>?> _currentValue(
     }
   }
   return value;
+}
+
+/// Whether the catalog thing a record became was deleted, ended or
+/// corrected by the keeper.
+bool _gone(CatalogStore store, String type, String link) {
+  switch (type) {
+    case AxtTypes.pet:
+      return store.isDeleted(link);
+    case AxtTypes.measurement:
+      final (device, dseq) = _entryRef(link);
+      final e = store.entryById(device, dseq);
+      return e == null || e.voided;
+    case AxtTypes.appointment:
+      return _appointmentsOfGroup(store, link).isEmpty;
+    case AxtTypes.task:
+      final chore = _choreOf(store, link);
+      return chore == null || chore.ended;
+    case AxtTypes.document:
+      final at = link.indexOf('|');
+      return at < 0 ||
+          !store.images(link.substring(0, at)).contains(link.substring(at + 1));
+  }
+  return false;
 }
 
 Future<Map<String, Object?>> _petFields(CatalogStore store, String cat) async {
@@ -369,8 +392,12 @@ String? _take(CatalogStore store, ReceivePlan plan, RecordChange c,
     DateTime Function() clock) {
   final link = linkOf(store, c.sender, c.id);
   final value = c.value;
-  if (value == null) return _withdraw(store, c, link);
-  return switch (c.type) {
+  if (value == null) return _withdraw(store, plan, c, link);
+  // What the keeper removed stays removed: axt_protocol 0.2.0 reads a
+  // missing current value as unchanged, so the guard is here.
+  final type = c.type;
+  if (link != null && type != null && _gone(store, type, link)) return null;
+  return switch (type) {
     AxtTypes.pet => _takePet(store, plan, c, value, link),
     AxtTypes.measurement => _takeMeasurement(store, plan, c, value, link),
     AxtTypes.appointment => _takeAppointment(store, plan, c, value, link),
@@ -396,32 +423,37 @@ List<String> _catsOf(CatalogStore store, ReceivePlan plan, RecordChange c,
   return cats.toList();
 }
 
-String? _withdraw(CatalogStore store, RecordChange c, String? link) {
+String? _withdraw(
+    CatalogStore store, ReceivePlan plan, RecordChange c, String? link) {
   if (link == null) return null;
   store.axtDelete(_link(c.sender, c.id));
   switch (c.type) {
     case AxtTypes.pet:
-      // A Cat made from the Pet goes with it; a Cat the keeper had before
-      // the match only loses the link (the library calls this only when
-      // the keeper did not change the record).
-      if (store.axtRead(_made(c.sender, c.id)) != null) {
-        store.axtDelete(_made(c.sender, c.id));
-        store.deleteCat(link);
-      }
+      // A Cat made from the Pet goes with it, unless the keeper wrote
+      // anything on it; a Cat the keeper had before the match only loses
+      // the link.
+      final made = store.axtRead(_made(c.sender, c.id)) != null;
+      store.axtDelete(_made(c.sender, c.id));
+      final untouched = store
+          .timeline(link, includeVoided: true)
+          .every((e) => e.author == plan.author);
+      if (made && untouched && !store.isDeleted(link)) store.deleteCat(link);
     case AxtTypes.measurement:
       final (device, dseq) = _entryRef(link);
       final e = store.entryById(device, dseq);
-      if (e != null) store.removeEntry(e.seq);
+      if (e != null && !e.voided) store.removeEntry(e.seq);
     case AxtTypes.appointment:
       for (final a in _appointmentsOfGroup(store, link)) {
         store.deleteAppointment(a);
       }
     case AxtTypes.task:
       final chore = _choreOf(store, link);
-      if (chore != null) store.updateChore(chore.copyWith(ended: true));
+      if (chore != null && !chore.ended) {
+        store.updateChore(chore.copyWith(ended: true));
+      }
     case AxtTypes.document:
-      final at = link.indexOf('|');
-      if (at > 0) {
+      if (!_gone(store, AxtTypes.document, link)) {
+        final at = link.indexOf('|');
         store.deleteImage(link.substring(0, at), link.substring(at + 1));
       }
   }
@@ -511,7 +543,7 @@ String? _takeMeasurement(CatalogStore store, ReceivePlan plan, RecordChange c,
   if (link != null) {
     final (device, dseq) = _entryRef(link);
     final old = store.entryById(device, dseq);
-    if (old != null) {
+    if (old != null && !old.voided) {
       if (old.value == text && old.date == at.toUtc()) return cat;
       store.removeEntry(old.seq);
     }
