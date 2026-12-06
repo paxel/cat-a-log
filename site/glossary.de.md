@@ -108,6 +108,14 @@ Eine Änderung der Kolonie-Zugehörigkeit einer Katze, festgehalten als datierte
 **Verschieben** [Transfer]:
 Eine Katze, oder eine Kolonie mit den Katzen, die in ihr leben, aus einem Katalog in einen anderen bringen. Kein Umzug: es überschreitet Kataloge und stempelt die Einträge unter dem Gerät des Ziels neu, damit sich die zwei Kataloge über einen gemeinsamen Partner nie wieder zusammenführen. Die Oberfläche sagt "in einen anderen Katalog verschieben", weil ein Betreuer das sieht; das Modell nennt es Transfer.
 
+**AXT-Datei** [AXT file]:
+Eine Datei im offenen AXT-Format (`.axt`), die Einträge zwischen cat(a)log und einer anderen App trägt: Katzen als Pets, Termine, Messwerte, Aufgaben und Fotos. Keine Abgleich-Datei: die andere App ist kein Abgleich-Partner und sieht das Protokoll des Katalogs nie (ADR-0012).
+_Avoid_: Export (das ist eine Datei ohne Empfänger), Bündel (das ist `.catsync`)
+
+**Teilen mit einer App** [App Share]:
+Die feste Wahl eines Betreuers, was eine andere App in ihren AXT-Dateien bekommt: welche Katzen, welche Arten ihrer Einträge (Termine, Messwerte, Aufgaben, Fotos, cat(a)log-Felder) und ob private Werte mitgehen. Jede spätere Datei an diese App trägt den aktuellen Stand; eine Katze, die aus dem Teilen genommen wird, wird bei der App zurückgezogen.
+_Avoid_: Abgleich-Partner (das ist ein Gerät der Gruppe), Abonnement
+
 **Adoption** [Adoption]:
 Ein Umzug in eine Kolonie, deren Status Für-immer-Zuhause ist. Kein gespeicherter Status an der Katze; es gibt keine "adoptiert"-Markierung.
 _Avoid_: Adoptionszustand, Adoptionsdatensatz
