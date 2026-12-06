@@ -1831,7 +1831,7 @@ mod tests {
         p.receive(&second);
         let groups = p.keeper.open_appointment_groups().unwrap();
         let [group] = groups.as_slice() else {
-            panic!("one open group, got {}", groups.len());
+            panic!("expected one open appointment group");
         };
         assert_eq!(group.len(), 2);
         assert!(group.iter().all(|a| a.title == "Check-up"));
