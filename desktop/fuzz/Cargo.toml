@@ -1,6 +1,7 @@
 # Fuzz targets for every parser that reads untrusted input (cat-1023): bundle
 # files (imports and backup restores), what a peer sends over the LAN, pair
-# codes, share QR codes and key records. Run with cargo-fuzz on nightly:
+# codes, share QR codes, key records and AXT files from other apps (cat-1042).
+# Run with cargo-fuzz on nightly:
 # `cargo +nightly fuzz run <target>` from desktop/; .github/workflows/fuzz.yml
 # runs every target for a minute on each pull request and longer weekly.
 [package]
@@ -61,6 +62,13 @@ bench = false
 [[bin]]
 name = "keys"
 path = "fuzz_targets/keys.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "axt_receive"
+path = "fuzz_targets/axt_receive.rs"
 test = false
 doc = false
 bench = false

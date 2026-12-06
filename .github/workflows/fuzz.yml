@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [bundle_import, lan_request, lan_sync, pair_code, share_qr, keys]
+        target: [bundle_import, lan_request, lan_sync, pair_code, share_qr, keys, axt_receive]
     defaults:
       run:
         working-directory: desktop
