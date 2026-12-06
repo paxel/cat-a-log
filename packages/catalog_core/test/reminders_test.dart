@@ -336,5 +336,5 @@ List<int> _withFormat(List<int> zipBytes, String version) {
   }
   final v = utf8.encode(version);
   out.addFile(ArchiveFile('format', v.length, v));
-  return ZipEncoder().encode(out)!;
+  return ZipEncoder().encode(out);
 }

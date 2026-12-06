@@ -31,7 +31,7 @@ dependencies:
   audioplayers: ^6.1.0
   connectivity_plus: ^7.3.1
   device_calendar: ^4.3.3
-  timezone: ^0.9.4
+  timezone: ^0.11.2
   window_manager: ^0.4.3
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
@@ -49,6 +49,12 @@ dependencies:
   sensors_plus: ^7.1.1
   wakelock_plus: ^1.3.3
   material_ui: ^1.11.1
+# axt_protocol needs timezone 0.11; device_calendar 4.3.3 (unmaintained)
+# and flutter_local_notifications 18 cap it below 0.10/0.11 but only read
+# DateTime.timeZoneOffset, which 0.11 left as it was (cat-1029).
+dependency_overrides:
+  timezone: 0.11.2
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
