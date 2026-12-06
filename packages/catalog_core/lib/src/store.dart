@@ -1525,6 +1525,10 @@ class CatalogStore {
       final info = img.findDecoderForData(bytes)?.startDecode(bytes);
       if (info == null) return false;
       return info.width * info.height > maxImagePixels;
+    } on img.ImageException {
+      // The decoder knows the format and refuses the header itself: since
+      // image 4.13 that is how a wall of pixels is answered (cat-1029).
+      return true;
     } catch (_) {
       // Not even a readable header: nothing here to decode big.
       return false;
