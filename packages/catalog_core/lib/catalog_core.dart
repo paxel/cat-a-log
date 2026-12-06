@@ -12,6 +12,7 @@ export 'src/axt/appointment_records.dart';
 export 'src/axt/axt_node.dart';
 export 'src/axt/axt_values.dart';
 export 'src/axt/cat_records.dart';
+export 'src/axt/measurement_records.dart';
 export 'src/breeds.dart';
 export 'src/bundle.dart';
 export 'src/catalogs.dart';
