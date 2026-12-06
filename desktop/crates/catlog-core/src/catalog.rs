@@ -146,6 +146,10 @@ impl Catalog {
                label TEXT,
                at    TEXT NOT NULL
              );
+             CREATE TABLE IF NOT EXISTS axt (
+               key   TEXT PRIMARY KEY,
+               value BLOB NOT NULL
+             );
              CREATE TABLE IF NOT EXISTS voids (
                device TEXT NOT NULL,
                dseq   INTEGER NOT NULL,
