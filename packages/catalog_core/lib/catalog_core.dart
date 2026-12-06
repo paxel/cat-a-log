@@ -9,6 +9,7 @@ export 'src/appointments.dart';
 export 'src/chores.dart';
 export 'src/archive.dart';
 export 'src/axt/axt_node.dart';
+export 'src/axt/cat_records.dart';
 export 'src/breeds.dart';
 export 'src/bundle.dart';
 export 'src/catalogs.dart';

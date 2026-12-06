@@ -37,7 +37,7 @@ void main() {
 
   test('a failing transaction leaves the store and the catalog as they were',
       () async {
-    final store = CatalogStore.inMemory();
+    final store = CatalogStore.inMemory()..author = 'Anna';
     addTearDown(store.close);
     final axt = CatalogAxtStore(store);
     final before = store.cats().length;

@@ -50,7 +50,7 @@ packages:
     source: hosted
     version: "2.13.1"
   avro:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: avro
       sha256: e2d79fca0236369ff7214c8b479dbc80489c1dac89c8b7e29f877832c96024c3
