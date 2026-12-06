@@ -1,0 +1,690 @@
+import 'dart:typed_data';
+
+import 'package:avro/avro.dart';
+import 'package:axt_protocol/axt_protocol.dart';
+
+import '../appointments.dart';
+import '../chores.dart';
+import '../duplicates.dart';
+import '../fields.dart';
+import '../partial_date.dart';
+import '../savepoints.dart';
+import '../store.dart';
+import '../units.dart';
+import 'app_shares.dart';
+import 'axt_node.dart';
+import 'axt_values.dart';
+
+/// Thrown to roll a dry run back: the preview reads a file without
+/// keeping anything of it.
+class _DryRun implements Exception {
+  const _DryRun();
+}
+
+/// What a received record will become, as the preview shows it and the
+/// keeper decides it (cat-1038).
+class ReceivedRecord {
+  final RecordChange change;
+
+  /// The Cats the record's relations point at, by the Pets they hold:
+  /// Pets of this file or Pets taken from the sender before.
+  final List<String> relatedPets;
+
+  ReceivedRecord(this.change, this.relatedPets);
+
+  String get id => change.id;
+  String? get type => change.type;
+  Map<String, Object?>? get value => change.value;
+  bool get withdrawn => change.value == null;
+}
+
+/// The keeper's choice for a received Measurement: a Field, a new one, or
+/// none.
+const newFieldChoice = '+new';
+
+/// A received file read in a dry run, with the suggested matches the
+/// keeper confirms or changes before it is applied (cat-1038).
+class ReceivePlan {
+  final FilePreview preview;
+  final List<ReceivedRecord> records;
+
+  /// For each received Pet: the Cat it updates, or null for a new Cat.
+  final Map<String, String?> petChoice;
+
+  /// For each received Measurement: the Field definition it goes to,
+  /// [newFieldChoice] for a new Unit Value Field, or null to skip it.
+  final Map<String, String?> fieldChoice;
+
+  /// For each record related to no Pet: the Cat it goes to, or null to
+  /// skip it.
+  final Map<String, String?> assignChoice;
+
+  ReceivePlan(this.preview, this.records, this.petChoice, this.fieldChoice,
+      this.assignChoice);
+
+  /// The name the sender gave itself, or its short fingerprint.
+  String get appName => preview.appName ?? preview.shortFingerprint;
+
+  /// The Author of what this file writes: the app and its fingerprint.
+  String get author => '$appName · ${preview.shortFingerprint}';
+}
+
+/// What applying a file did.
+class ReceiveResult {
+  final bool accepted;
+  final List<String> touched;
+  final Moment? moment;
+
+  /// Records that could not be taken: a unit that does not convert, a
+  /// type cat(a)log keeps nowhere yet, a record left unassigned.
+  final List<String> skipped;
+
+  const ReceiveResult(this.accepted, this.touched, this.moment, this.skipped);
+}
+
+// --------------------------------------------------------------- links
+
+String _link(String sender, String id) => 'catlog/link/$sender/$id';
+String _made(String sender, String id) => 'catlog/made/$sender/$id';
+String _taken(String sender, String id) => 'catlog/taken/$sender/$id';
+
+/// The catalog thing a received record became: a Cat, an appointment
+/// group, an entry, a chore or a photo.
+String? linkOf(CatalogStore store, String sender, String id) {
+  final raw = store.axtRead(_link(sender, id));
+  return raw == null ? null : String.fromCharCodes(raw);
+}
+
+void _setLink(CatalogStore store, String sender, String id, String target) =>
+    store.axtWrite(_link(sender, id), Uint8List.fromList(target.codeUnits));
+
+// ------------------------------------------------------------- planning
+
+List<String> _relatedRecordIds(Map<String, Object?>? value) {
+  final relations = value?['relations'];
+  if (relations is! List) return const [];
+  return [
+    for (final r in relations)
+      if (r is Map<String, Object?>)
+        // The decoder gives the union's record as a plain map; a value
+        // built here carries it as a Branch.
+        if (switch (r['target']) {
+          final Branch t => t.value,
+          final Object? t => t,
+        }
+            case final Map<String, Object?> target)
+          if (target['sender'] == null && target['id'] is String)
+            target['id'] as String,
+  ];
+}
+
+/// The Cat that best matches a received Pet, or null: a Pet taken before,
+/// the same Chip ID, or the same name with nothing that disagrees.
+String? suggestCat(CatalogStore store, String sender, ReceivedRecord pet) {
+  final linked = linkOf(store, sender, pet.id);
+  if (linked != null && !store.isDeleted(linked)) return linked;
+  final value = pet.value ?? const {};
+  final chip = normalizeId(value['microchip'] as String? ?? '');
+  final name = (value['name'] as String? ?? '').trim().toLowerCase();
+  String? byName;
+  for (final cat in store.cats()) {
+    final own = store.current(cat.id, Keys.userField('chipid'));
+    if (chip.isNotEmpty && own != null && normalizeId(own) == chip) {
+      return cat.id;
+    }
+    final close = editDistance(cat.name.trim().toLowerCase(), name);
+    if (byName == null && name.isNotEmpty && close == 0) byName = cat.id;
+  }
+  return byName;
+}
+
+/// The Unit Value Field a received Measurement suggests: one of the same
+/// Dimension and name, or null.
+String? suggestField(CatalogStore store, ReceivedRecord m) {
+  final value = m.value ?? const {};
+  final unit = _units[value['unit']];
+  final quantity = (value['quantity'] as String? ?? '').trim().toLowerCase();
+  if (unit == null) return null;
+  for (final def in store.fieldDefs(scope: FieldScope.cat)) {
+    if (def.type == FieldType.unitValue &&
+        def.unitDimension == unit.dimension &&
+        def.name.trim().toLowerCase() == quantity) {
+      return def.id;
+    }
+  }
+  return null;
+}
+
+/// Reads [preview]'s file in a dry run, and suggests what each record
+/// becomes. Nothing of the file is kept.
+Future<ReceivePlan> planReceive(
+    CatalogStore store, AxtNode node, FilePreview preview) async {
+  final changes = <RecordChange>[];
+  try {
+    await store.transactionAsync(() async {
+      await node.apply(preview,
+          acceptSender: true,
+          onRecord: (c) async => changes.add(c),
+          currentValue: (sender, id) => _currentValue(store, sender, id));
+      throw const _DryRun();
+    });
+  } on _DryRun {
+    // Rolled back: the preview keeps nothing.
+  }
+  final sender = changes.firstOrNull?.sender ?? preview.sender;
+  final pets = {
+    for (final c in changes)
+      if (c.type == AxtTypes.pet) c.id,
+  };
+  final records = [
+    for (final c in changes)
+      ReceivedRecord(c, [
+        for (final id in _relatedRecordIds(c.value))
+          if (pets.contains(id) || linkOf(store, sender, id) != null) id,
+      ]),
+  ];
+  final petChoice = <String, String?>{};
+  final fieldChoice = <String, String?>{};
+  final assignChoice = <String, String?>{};
+  for (final r in records) {
+    if (r.withdrawn) continue;
+    switch (r.type) {
+      case AxtTypes.pet:
+        petChoice[r.id] = suggestCat(store, sender, r);
+      case AxtTypes.measurement:
+        final linked = linkOf(store, sender, r.id);
+        fieldChoice[r.id] = linked != null
+            ? _fieldOfEntry(store, linked)
+            : suggestField(store, r) ??
+                (_units.containsKey(r.value?['unit']) ? newFieldChoice : null);
+        if (r.relatedPets.isEmpty) assignChoice[r.id] = null;
+      case AxtTypes.appointment || AxtTypes.task || AxtTypes.document:
+        if (r.relatedPets.isEmpty && linkOf(store, sender, r.id) == null) {
+          assignChoice[r.id] = null;
+        }
+    }
+  }
+  return ReceivePlan(preview, records, petChoice, fieldChoice, assignChoice);
+}
+
+String? _fieldOfEntry(CatalogStore store, String link) {
+  final (device, dseq) = _entryRef(link);
+  final e = store.entryById(device, dseq);
+  if (e == null) return null;
+  final slug = e.field.startsWith('f:') ? e.field.substring(2) : e.field;
+  return 'fielddef:$slug';
+}
+
+(String, int) _entryRef(String link) {
+  final at = link.lastIndexOf(':');
+  return (link.substring(0, at), int.tryParse(link.substring(at + 1)) ?? -1);
+}
+
+// ----------------------------------------------------------- the values
+
+/// What the keeper holds of a received record, for the library to tell
+/// their own changes from the sender's: the value last taken, with the
+/// fields cat(a)log keeps read from the catalog. Null when the keeper
+/// deleted what it became.
+Future<Map<String, Object?>?> _currentValue(
+    CatalogStore store, String sender, String id) async {
+  final raw = store.axtRead(_taken(sender, id));
+  final link = linkOf(store, sender, id);
+  if (raw == null || raw.length < 2) return null;
+  final type = String.fromCharCodes(raw.sublist(1, 1 + raw[0]));
+  final bytes = raw.sublist(1 + raw[0]);
+  final Object? decoded;
+  try {
+    decoded = AvroCodec(writer: axtType(type).schema).decodeSingleObject(bytes);
+  } on Object {
+    return null;
+  }
+  if (decoded is! Map<String, Object?>) return null;
+  final value = Map<String, Object?>.of(decoded);
+  if (type == AxtTypes.pet && link != null) {
+    if (store.isDeleted(link)) return null;
+    final now = await _petFields(store, link);
+    // Only the fields the catalog has: the others stay as taken.
+    for (final MapEntry(:key, value: v) in now.entries) {
+      if (v != null) value[key] = v;
+    }
+  }
+  return value;
+}
+
+Future<Map<String, Object?>> _petFields(CatalogStore store, String cat) async {
+  String? f(String slug) => store.current(cat, Keys.userField(slug));
+  final birth = PartialDate.parse(f('birthdate'));
+  return {
+    'name': store.current(cat, Keys.name),
+    'species': f('species'),
+    'breed': f('breed'),
+    'sex': switch (f('gender')) {
+      'female' => 'FEMALE',
+      'male' => 'MALE',
+      'unknown' => 'UNKNOWN',
+      _ => null,
+    },
+    'neutered': switch (f('neutered')) {
+      'yes' => true,
+      'no' => false,
+      _ => null,
+    },
+    'birthday': birth == null
+        ? null
+        : {'year': birth.year, 'month': birth.month, 'day': birth.day},
+    'microchip': f('chipid'),
+    'notes': f('remarks'),
+  };
+}
+
+void _keepTaken(CatalogStore store, RecordChange c) {
+  final type = c.type;
+  final value = c.value;
+  if (type == null || value == null) {
+    store.axtDelete(_taken(c.sender, c.id));
+    return;
+  }
+  final Uint8List bytes;
+  try {
+    bytes = AvroCodec(writer: axtType(type).schema).encodeSingleObject(value);
+  } on Object {
+    return;
+  }
+  store.axtWrite(_taken(c.sender, c.id),
+      Uint8List.fromList([type.length, ...type.codeUnits, ...bytes]));
+}
+
+// -------------------------------------------------------------- units
+
+/// The UCUM units a received Measurement may carry, with the Dimension
+/// and how a value in it becomes the base amount.
+final Map<String, ({Dimension dimension, double Function(double) toBase})>
+    _units = {
+  'g': (dimension: Dimension.weight, toBase: (v) => v),
+  'kg': (dimension: Dimension.weight, toBase: (v) => v * 1000),
+  '[lb_av]': (dimension: Dimension.weight, toBase: (v) => v * 453.59237),
+  'cm': (dimension: Dimension.length, toBase: (v) => v),
+  'm': (dimension: Dimension.length, toBase: (v) => v * 100),
+  '[in_i]': (dimension: Dimension.length, toBase: (v) => v * 2.54),
+  'mL': (dimension: Dimension.volume, toBase: (v) => v),
+  'L': (dimension: Dimension.volume, toBase: (v) => v * 1000),
+  'Cel': (dimension: Dimension.temperature, toBase: (v) => v),
+  '[degF]': (dimension: Dimension.temperature, toBase: (v) => (v - 32) / 1.8),
+};
+
+// ------------------------------------------------------------- applying
+
+/// Applies [plan]'s file as the keeper decided it, in one transaction with
+/// a Moment before it (cat-1038). A first contact is applied only with
+/// [acceptSender].
+Future<ReceiveResult> applyReceive(
+  CatalogStore store,
+  AxtNode node,
+  ReceivePlan plan, {
+  required bool acceptSender,
+  DateTime Function() clock = DateTime.now,
+}) async {
+  final before = store.currentSeq();
+  final touched = <String>{};
+  final skipped = <String>[];
+  final result = await store.transactionAsync(() async {
+    final changes = <RecordChange>[];
+    final applied = await node.apply(plan.preview,
+        acceptSender: acceptSender,
+        onRecord: (c) async => changes.add(c),
+        currentValue: (sender, id) => _currentValue(store, sender, id));
+    if (!applied.accepted) return applied;
+    final sender = changes.firstOrNull?.sender ?? plan.preview.sender;
+    store.rememberApp(sender, plan.appName);
+    await store.writingAs(plan.author, () async {
+      // Pets first: the other records find their Cats through them.
+      final ordered = [
+        ...changes.where((c) => c.type == AxtTypes.pet),
+        ...changes.where((c) => c.type != AxtTypes.pet),
+      ];
+      for (final c in ordered) {
+        _keepTaken(store, c);
+        final done = _take(store, plan, c, clock);
+        if (done == null) {
+          skipped.add(c.id);
+        } else {
+          touched.add(done);
+        }
+      }
+    });
+    return applied;
+  });
+  final moment = momentFor(store,
+      before: before,
+      changed: store.currentSeq() != before,
+      cause: MomentCause.import,
+      label: plan.appName);
+  return ReceiveResult(result.accepted, touched.toList(), moment, skipped);
+}
+
+/// Takes one record into the catalog; the entity it touched, or null when
+/// it was skipped.
+String? _take(CatalogStore store, ReceivePlan plan, RecordChange c,
+    DateTime Function() clock) {
+  final link = linkOf(store, c.sender, c.id);
+  final value = c.value;
+  if (value == null) return _withdraw(store, c, link);
+  return switch (c.type) {
+    AxtTypes.pet => _takePet(store, plan, c, value, link),
+    AxtTypes.measurement => _takeMeasurement(store, plan, c, value, link),
+    AxtTypes.appointment => _takeAppointment(store, plan, c, value, link),
+    AxtTypes.task => _takeTask(store, plan, c, value, link, clock),
+    AxtTypes.document => _takeDocument(store, plan, c, value, link),
+    _ => null,
+  };
+}
+
+/// The Cats a record belongs to: its related Pets as they were taken, or
+/// the Cat the keeper assigned.
+List<String> _catsOf(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value) {
+  final cats = <String>{
+    for (final id in _relatedRecordIds(value))
+      if (linkOf(store, c.sender, id) case final cat?)
+        if (!store.isDeleted(cat)) cat,
+  };
+  if (cats.isEmpty) {
+    final assigned = plan.assignChoice[c.id];
+    if (assigned != null) cats.add(assigned);
+  }
+  return cats.toList();
+}
+
+String? _withdraw(CatalogStore store, RecordChange c, String? link) {
+  if (link == null) return null;
+  store.axtDelete(_link(c.sender, c.id));
+  switch (c.type) {
+    case AxtTypes.pet:
+      // A Cat made from the Pet goes with it; a Cat the keeper had before
+      // the match only loses the link (the library calls this only when
+      // the keeper did not change the record).
+      if (store.axtRead(_made(c.sender, c.id)) != null) {
+        store.axtDelete(_made(c.sender, c.id));
+        store.deleteCat(link);
+      }
+    case AxtTypes.measurement:
+      final (device, dseq) = _entryRef(link);
+      final e = store.entryById(device, dseq);
+      if (e != null) store.removeEntry(e.seq);
+    case AxtTypes.appointment:
+      for (final a in _appointmentsOfGroup(store, link)) {
+        store.deleteAppointment(a);
+      }
+    case AxtTypes.task:
+      final chore = _choreOf(store, link);
+      if (chore != null) store.updateChore(chore.copyWith(ended: true));
+    case AxtTypes.document:
+      final at = link.indexOf('|');
+      if (at > 0) {
+        store.deleteImage(link.substring(0, at), link.substring(at + 1));
+      }
+  }
+  return link;
+}
+
+String? _takePet(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link) {
+  final name = (value['name'] as String? ?? '').trim();
+  var cat = link ?? plan.petChoice[c.id];
+  if (cat == null || store.isDeleted(cat)) {
+    cat = store.createCat(name.isEmpty ? '?' : name,
+        species: (value['species'] as String? ?? '').isEmpty
+            ? 'cat'
+            : value['species'] as String);
+    store.axtWrite(_made(c.sender, c.id), Uint8List.fromList([1]));
+  }
+  _setLink(store, c.sender, c.id, cat);
+  void set(String field, String? v) {
+    if (v == null || v.isEmpty) return;
+    if (store.current(cat ?? '', field) == v) return;
+    store.append(cat ?? '', field, v);
+  }
+
+  final birthday = value['birthday'];
+  set(Keys.name, name);
+  set('f:species', value['species'] as String?);
+  set('f:breed', value['breed'] as String?);
+  set(
+      'f:gender',
+      switch (value['sex']) {
+        'FEMALE' => 'female',
+        'MALE' => 'male',
+        _ => null,
+      });
+  set(
+      'f:neutered',
+      switch (value['neutered']) {
+        true => 'yes',
+        false => 'no',
+        _ => null,
+      });
+  if (birthday is Map<String, Object?>) {
+    final year = birthday['year'];
+    if (year is int) {
+      set(
+          'f:birthdate',
+          PartialDate(year, birthday['month'] as int?, birthday['day'] as int?)
+              .iso);
+    }
+  }
+  set('f:chipid', value['microchip'] as String?);
+  set('f:remarks', value['notes'] as String?);
+  return cat;
+}
+
+String? _takeMeasurement(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link) {
+  final unit = _units[value['unit']];
+  final amount = value['value'];
+  final at = wallClockOf(value['measured_at']);
+  if (unit == null || amount is! num || at == null) return null;
+  final cats = _catsOf(store, plan, c, value);
+  final cat = cats.firstOrNull;
+  if (cat == null) return null;
+  var def = plan.fieldChoice[c.id];
+  if (def == newFieldChoice) {
+    final quantity = (value['quantity'] as String? ?? '').trim();
+    def = store.defineField(
+        quantity.isEmpty ? unit.dimension.name : quantity, FieldType.unitValue,
+        scope: FieldScope.cat, dimension: unit.dimension);
+    // The next Measurement of the same quantity finds the new Field.
+    for (final r in plan.records) {
+      if (plan.fieldChoice[r.id] == newFieldChoice &&
+          r.value?['quantity'] == value['quantity'] &&
+          _units[r.value?['unit']]?.dimension == unit.dimension) {
+        plan.fieldChoice[r.id] = def;
+      }
+    }
+  }
+  if (def == null) return null;
+  final match = store.fieldDefs().where((d) => d.id == def).firstOrNull;
+  if (match == null || match.unitDimension != unit.dimension) return null;
+  final base = unit.toBase(amount.toDouble());
+  final text =
+      base == base.roundToDouble() ? '${base.round()}' : base.toString();
+  if (link != null) {
+    final (device, dseq) = _entryRef(link);
+    final old = store.entryById(device, dseq);
+    if (old != null) {
+      if (old.value == text && old.date == at.toUtc()) return cat;
+      store.removeEntry(old.seq);
+    }
+  }
+  store.append(cat, match.key, text, date: at);
+  final e = store.entryBySeq(store.currentSeq());
+  if (e != null) _setLink(store, c.sender, c.id, '${e.device}:${e.dseq}');
+  return cat;
+}
+
+List<Appointment> _appointmentsOfGroup(CatalogStore store, String group) => [
+      for (final a in store.openAppointments())
+        if ((a.group ?? a.id) == group) a,
+    ];
+
+String? _takeAppointment(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link) {
+  final start = wallClockOf(value['start']);
+  if (start == null) return null;
+  final cats = _catsOf(store, plan, c, value);
+  if (cats.isEmpty) return null;
+  final allDay = value['all_day'] == true;
+  final reminders = value['reminders'];
+  final first = reminders is List ? reminders.firstOrNull : null;
+  final alert = switch (first) {
+    {'days': -1} => AppointmentAlert.dayBefore,
+    {'millis': final int ms} when ms < 0 => AppointmentAlert.hourBefore,
+    _ => AppointmentAlert.none,
+  };
+  final draft = Appointment(
+    id: '',
+    entity: cats.first,
+    date: DateTime(start.year, start.month, start.day),
+    time: allDay ? null : (hour: start.hour, minute: start.minute),
+    title: value['title'] as String? ?? '',
+    notes: value['notes'] as String? ?? '',
+    alert: alert,
+  );
+  final existing =
+      link == null ? const <Appointment>[] : _appointmentsOfGroup(store, link);
+  if (existing.firstOrNull case final a?) {
+    store.updateAppointmentGroup(a.copyWith(
+      date: draft.date,
+      time: draft.time,
+      clearTime: draft.time == null,
+      title: draft.title,
+      notes: draft.notes,
+      alert: draft.alert,
+    ));
+    final have = {for (final e in existing) e.entity};
+    final missing = [
+      for (final cat in cats)
+        if (!have.contains(cat)) cat
+    ];
+    if (missing.isNotEmpty) store.addToAppointmentGroup(a, missing);
+    return cats.first;
+  }
+  final made = store.createAppointments(draft, cats);
+  if (made.firstOrNull case final a?) {
+    _setLink(store, c.sender, c.id, a.group ?? a.id);
+  }
+  return cats.first;
+}
+
+Chore? _choreOf(CatalogStore store, String link) {
+  final at = link.indexOf('|');
+  if (at < 0) return null;
+  final cat = link.substring(0, at);
+  final id = link.substring(at + 1);
+  return store
+      .choresOf(cat, includeEnded: true)
+      .where((ch) => ch.id == id)
+      .firstOrNull;
+}
+
+const _weekdays = {
+  'MO': DateTime.monday,
+  'TU': DateTime.tuesday,
+  'WE': DateTime.wednesday,
+  'TH': DateTime.thursday,
+  'FR': DateTime.friday,
+  'SA': DateTime.saturday,
+  'SU': DateTime.sunday,
+};
+
+/// The chore schedule an RRULE asks for, or null when it asks for one a
+/// chore cannot follow (COUNT, UNTIL, BYMONTHDAY and the like).
+ChoreSchedule? scheduleOfRrule(String rule) {
+  final parts = <String, String>{};
+  for (final p in rule.split(';')) {
+    final eq = p.indexOf('=');
+    if (eq <= 0) return null;
+    parts[p.substring(0, eq).toUpperCase()] = p.substring(eq + 1);
+  }
+  final interval = int.tryParse(parts.remove('INTERVAL') ?? '1');
+  final freq = parts.remove('FREQ');
+  final byDay = parts.remove('BYDAY');
+  parts.remove('WKST');
+  if (parts.isNotEmpty || interval == null || interval < 1) return null;
+  if (byDay != null) {
+    if (freq != 'WEEKLY' || interval != 1) return null;
+    final days = <int>{};
+    for (final d in byDay.split(',')) {
+      final day = _weekdays[d];
+      if (day == null) return null;
+      days.add(day);
+    }
+    return ChoreSchedule.weekdays(days);
+  }
+  return switch (freq) {
+    'DAILY' => interval == 1
+        ? const ChoreSchedule.daily()
+        : ChoreSchedule.everyDays(interval),
+    'WEEKLY' => ChoreSchedule.every(interval, ChoreUnit.weeks),
+    'MONTHLY' => ChoreSchedule.every(interval, ChoreUnit.months),
+    'YEARLY' => ChoreSchedule.every(interval, ChoreUnit.years),
+    _ => null,
+  };
+}
+
+String? _takeTask(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link, DateTime Function() clock) {
+  final cats = _catsOf(store, plan, c, value);
+  final cat = cats.firstOrNull;
+  if (cat == null) return null;
+  final due = wallClockOf(value['due']);
+  final rule = value['repeat'];
+  final schedule = rule is String
+      ? scheduleOfRrule(rule) ?? const ChoreSchedule.once()
+      : const ChoreSchedule.once();
+  final allDay = value['due_all_day'] == true || due == null;
+  final title = value['title'] as String? ?? '';
+  final existing = link == null ? null : _choreOf(store, link);
+  if (existing != null) {
+    store.updateChore(existing.copyWith(
+      title: title,
+      schedule: schedule,
+      time: allDay ? null : (hour: due.hour, minute: due.minute),
+      clearTime: allDay,
+      due: schedule.repeat == ChoreRepeat.once ? due : null,
+      clearDue: schedule.repeat != ChoreRepeat.once || due == null,
+    ));
+    return cat;
+  }
+  final made = store.createChore(Chore(
+    id: '',
+    entity: cat,
+    title: title,
+    schedule: schedule,
+    start: due ?? clock(),
+    time: allDay ? null : (hour: due.hour, minute: due.minute),
+    due: schedule.repeat == ChoreRepeat.once ? due : null,
+  ));
+  _setLink(store, c.sender, c.id, '$cat|${made.id}');
+  return cat;
+}
+
+String? _takeDocument(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link) {
+  final type = value['media_type'] as String? ?? '';
+  final content = value['content'];
+  if (!type.startsWith('image/') || content is! Uint8List) return null;
+  final cats = _catsOf(store, plan, c, value);
+  final cat = cats.firstOrNull;
+  if (cat == null) return null;
+  if (link != null) return cat;
+  final Uint8List jpeg;
+  try {
+    jpeg = type == 'image/jpeg' ? content : CatalogStore.compressImage(content);
+  } on Object {
+    return null;
+  }
+  final hash = store.addImage(cat, jpeg);
+  _setLink(store, c.sender, c.id, '$cat|$hash');
+  return cat;
+}

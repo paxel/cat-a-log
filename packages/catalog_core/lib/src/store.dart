@@ -626,6 +626,21 @@ class CatalogStore {
     return rows.isEmpty ? null : rows.first['value'] as String;
   }
 
+  String? _writingAs;
+
+  /// Runs [body] with every entry it writes attributed to [name]: the
+  /// values a file from another app brings carry that app as their Author
+  /// (cat-1038), while this device signs them as always.
+  Future<T> writingAs<T>(String name, Future<T> Function() body) async {
+    final before = _writingAs;
+    _writingAs = name;
+    try {
+      return await body();
+    } finally {
+      _writingAs = before;
+    }
+  }
+
   set author(String? name) {
     if (name == null || name.trim().isEmpty) {
       throw ArgumentError('Author name must not be empty');
@@ -870,7 +885,7 @@ class CatalogStore {
   /// overrides it (seeding).
   void append(String entity, String field, String? value,
       {DateTime? date, String? as, bool reminder = false}) {
-    final by = as ?? author;
+    final by = as ?? _writingAs ?? author;
     if (by == null) throw StateError('No author configured');
     final now = clock().toUtc();
     final device = deviceId;
