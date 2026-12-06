@@ -185,6 +185,10 @@ class CatalogStore {
         dseq   INTEGER NOT NULL,
         PRIMARY KEY (device, dseq)
       );
+      CREATE TABLE IF NOT EXISTS axt (
+        key   TEXT PRIMARY KEY,
+        value BLOB NOT NULL
+      );
     ''');
     final store = CatalogStore._(db, blobs);
     store._ensureDeviceId();
@@ -533,6 +537,9 @@ class CatalogStore {
   /// none do — a kill halfway through a move or a merge must not leave
   /// half a cat.
   T transaction<T>(T Function() body) {
+    // Inside an open transaction (an AXT file being applied) the body
+    // joins it: that one lands or rolls back as a whole.
+    if (!_db.autocommit) return body();
     _db.execute('BEGIN');
     try {
       final result = body();
@@ -542,6 +549,55 @@ class CatalogStore {
       _db.execute('ROLLBACK');
       rethrow;
     }
+  }
+
+  /// Runs [body] as one SQLite transaction that may wait in between, as
+  /// the AXT library's do: its state and the entries a received file
+  /// writes land together or not at all (cat-1031).
+  Future<T> transactionAsync<T>(Future<T> Function() body) async {
+    if (!_db.autocommit) return body();
+    _db.execute('BEGIN');
+    try {
+      final result = await body();
+      _db.execute('COMMIT');
+      return result;
+    } catch (_) {
+      _db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
+
+  // ------------------------------------------------------------------- AXT
+
+  /// The value the AXT library keeps under [key] for this catalog, or null.
+  Uint8List? axtRead(String key) {
+    final rows = _db.select('SELECT value FROM axt WHERE key = ?', [key]);
+    return rows.isEmpty ? null : rows.first['value'] as Uint8List;
+  }
+
+  void axtWrite(String key, Uint8List value) => _db.execute(
+      'INSERT OR REPLACE INTO axt (key, value) VALUES (?, ?)', [key, value]);
+
+  void axtDelete(String key) =>
+      _db.execute('DELETE FROM axt WHERE key = ?', [key]);
+
+  /// The AXT library's keys that begin with [prefix].
+  List<String> axtKeys(String prefix) => [
+        for (final r in _db.select(
+            'SELECT key FROM axt WHERE substr(key, 1, ?) = ?',
+            [prefix.length, prefix]))
+          r['key'] as String,
+      ];
+
+  /// The seed of this catalog's AXT signing key on this device, made on
+  /// first use. Apart from [signingKey]: apps that only receive never get
+  /// the key that signs the catalog's entries (cat-1031).
+  Uint8List get axtSeed {
+    final stored = _rawSetting('axtseed');
+    if (stored != null) return fromHex(stored);
+    final key = SigningKey.generate();
+    _rawSet('axtseed', key.seedHex);
+    return key.seed;
   }
 
   bool _closed = false;
