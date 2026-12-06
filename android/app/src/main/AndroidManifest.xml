@@ -55,11 +55,19 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:scheme="content" android:mimeType="application/zip"/>
                 <data android:scheme="content" android:mimeType="application/octet-stream"/>
+                <!-- AXT files from other apps (cat-1040); the app checks
+                     the content, not the name. -->
+                <data android:scheme="content" android:mimeType="application/vnd.axt"/>
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:scheme="file" android:mimeType="*/*" android:pathPattern=".*\\.catsync"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="file" android:mimeType="*/*" android:pathPattern=".*\\.axt"/>
             </intent-filter>
             <!-- Photos and videos shared from any app (Immich, Signal,
                  browser) land on a cat of the user's choosing. -->
