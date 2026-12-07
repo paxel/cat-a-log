@@ -114,7 +114,7 @@ impl PhoneJoin {
         let owned = catalog.reopen()?;
         let node = open_node_on(catalog, OwnedAxtStore { catalog: owned })?;
         let node = Arc::new(Mutex::new(node));
-        let listener = AxtNode::listen(&node, (address, 0), true)
+        let listener = AxtNode::listen(&node, (address, 0), true, None)
             .map_err(|e| Error::Invalid(format!("AXT: {e}")))?;
         let code = listener
             .join_code()
@@ -281,7 +281,7 @@ mod tests {
         .unwrap();
         let node = Arc::new(Mutex::new(node));
         let code = QrPayload::parse(code).unwrap();
-        let connection = AxtNode::connect(&node, &code, ignore_records()).unwrap();
+        let connection = AxtNode::connect(&node, &code, ignore_records(), None).unwrap();
         thread::spawn(move || {
             let mut seen = Vec::new();
             while let Some(event) = connection.next_event_within(Duration::from_secs(20)) {

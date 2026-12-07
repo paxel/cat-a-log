@@ -109,9 +109,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "axt-protocol"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "93aa5abcc2ccf4036cebef63b2de6423f251f49a84ac02633f770eb993cd1c67"
+checksum = "d293a07f781d4270d283bf486c2db1c8e6c2975a00bd9676a0e4136cfec0d845"
 dependencies = [
  "apache-avro",
  "curve25519-dalek",
