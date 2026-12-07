@@ -2177,6 +2177,7 @@ mod tests {
                 type_name: Some(type_name.into()),
                 value: Some(value),
                 outcome: Outcome::Applied,
+                kind: axt_protocol::RecordChangeKind::Changed,
             });
         }
         let author = plan.author();

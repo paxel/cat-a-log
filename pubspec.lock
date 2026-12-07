@@ -101,18 +101,18 @@ packages:
     dependency: transitive
     description:
       name: avro
-      sha256: e2d79fca0236369ff7214c8b479dbc80489c1dac89c8b7e29f877832c96024c3
+      sha256: b4904c45fcb89a3c3548196dc31e32693045f970723c97813c739eeb50ab6ee8
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.0"
+    version: "0.4.0"
   axt_protocol:
     dependency: transitive
     description:
       name: axt_protocol
-      sha256: c3eca3638f4da8f95fddaa157170bc2d79473ac8de026641a8775edc0092b954
+      sha256: "1533e1da75e5ee51dda18a6a3a7c7dce20a773472500c36ee0be2fd17abf25a3"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.0"
+    version: "0.3.1"
   barcode:
     dependency: transitive
     description:
@@ -133,10 +133,10 @@ packages:
     dependency: "direct main"
     description:
       name: basic_utils
-      sha256: "2064b21d3c41ed7654bc82cc476fd65542e04d60059b74d5eed490a4da08fc6c"
+      sha256: "548047bef0b3b697be19fa62f46de54d99c9019a69fb7db92c69e19d87f633c7"
       url: "https://pub.dev"
     source: hosted
-    version: "5.7.0"
+    version: "5.8.2"
   bidi:
     dependency: transitive
     description:
@@ -756,14 +756,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.0"
-  js:
-    dependency: transitive
-    description:
-      name: js
-      sha256: "53385261521cc4a0c4658fd0ad07a7d14591cf8fc33abbceae306ddb974888dc"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.7.2"
   json_annotation:
     dependency: transitive
     description:
@@ -1040,10 +1032,10 @@ packages:
     dependency: transitive
     description:
       name: pointycastle
-      sha256: "4be0097fcf3fd3e8449e53730c631200ebc7b88016acecab2b0da2f0149222fe"
+      sha256: "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.1"
+    version: "4.0.0"
   posix:
     dependency: transitive
     description:

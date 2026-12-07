@@ -515,10 +515,8 @@ impl Gate {
 }
 
 fn server_config(identity: &Identity) -> Result<Arc<rustls::ServerConfig>> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
-    let config = rustls::ServerConfig::builder_with_provider(provider)
-        .with_safe_default_protocol_versions()
-        .map_err(|e| Error::Invalid(format!("tls: {e}")))?
+    // The process provider: `ring`, the only one the crate features name.
+    let config = rustls::ServerConfig::builder()
         .with_no_client_auth()
         .with_single_cert(
             vec![CertificateDer::from(identity.cert_der.clone())],
