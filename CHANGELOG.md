@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 
 ### Security
 - The desktop's SQLite is 3.54 or newer, which no longer returns stale memory when a database is opened beside a write-ahead log of another page size ([cat-1022](https://github.com/paxel/cat-a-log/issues/195)).
+- The desktop reads JSON with serde_json 1.0.157, which no longer overflows its stack on deeply nested input (RUSTSEC-2026-0650) and validates raw values (RUSTSEC-2026-0649).
 
 ### Internal
 - Flutter 3.47.9 → 3.50.1, with Material from the new material_ui 1.11.1 ([cat-1028](https://github.com/paxel/cat-a-log/issues/209)).
