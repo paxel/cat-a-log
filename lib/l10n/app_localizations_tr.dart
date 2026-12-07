@@ -3978,4 +3978,42 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Bir bilgisayarla eşle';
+
+  @override
+  String get pairWithComputerSub =>
+      'Uygulamalar bu telefonu ve bilgisayarı tek gönderen olarak görür.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Bilgisayarın $fingerprint gösterdiğini kontrol edin ve orada yanıtlayın.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon ve bilgisayar eşlendi.';
+
+  @override
+  String get devicesNotPaired => 'Telefon ve bilgisayar eşlenmedi.';
+
+  @override
+  String get notAPairingCode => 'Bu bir bilgisayarın eşleme kodu değil.';
+
+  @override
+  String get alreadyPaired => 'Bu telefon zaten eşlenmiş.';
+
+  @override
+  String get addPhone => 'Telefon ekle';
+
+  @override
+  String get addPhoneScan => 'Bu kodu telefonla tarayın:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Telefon $fingerprint gösteriyor mu?';
+  }
+
+  @override
+  String get addPhoneTake => 'Telefonu ekle';
 }

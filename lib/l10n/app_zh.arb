@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "与电脑配对",
+  "pairWithComputerSub": "之后其他应用会把这部手机和电脑视为同一个发送方。",
+  "pairCheckFingerprint": "请确认电脑显示 {fingerprint}，然后在电脑上回答。",
+  "devicesPaired": "手机和电脑已配对。",
+  "devicesNotPaired": "手机和电脑未配对。",
+  "notAPairingCode": "这不是电脑的配对码。",
+  "alreadyPaired": "这部手机已经配对。",
+  "addPhone": "添加手机",
+  "addPhoneScan": "请用手机扫描此码：",
+  "addPhoneAsk": "手机是否显示 {fingerprint}？",
+  "addPhoneTake": "添加这部手机"
 }

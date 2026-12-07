@@ -3980,4 +3980,42 @@ class AppLocalizationsMk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Спари со компјутер';
+
+  @override
+  String get pairWithComputerSub =>
+      'Апликациите тогаш го гледаат овој телефон и компјутерот како еден испраќач.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Проверете дали компјутерот покажува $fingerprint, па одговорете таму.';
+  }
+
+  @override
+  String get devicesPaired => 'Телефонот и компјутерот се спарени.';
+
+  @override
+  String get devicesNotPaired => 'Телефонот и компјутерот не се спарени.';
+
+  @override
+  String get notAPairingCode => 'Ова не е код за спарување на компјутер.';
+
+  @override
+  String get alreadyPaired => 'Овој телефон е веќе спарен.';
+
+  @override
+  String get addPhone => 'Додај телефон';
+
+  @override
+  String get addPhoneScan => 'Скенирајте го овој код со телефонот:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Дали телефонот покажува $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Додај го телефонот';
 }

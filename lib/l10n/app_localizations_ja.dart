@@ -3835,4 +3835,41 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'パソコンとペアリング';
+
+  @override
+  String get pairWithComputerSub => 'アプリからは、このスマホとパソコンが1つの送信元として見えます。';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'パソコンに $fingerprint と表示されているか確認し、パソコンで答えてください。';
+  }
+
+  @override
+  String get devicesPaired => 'スマホとパソコンをペアリングしました。';
+
+  @override
+  String get devicesNotPaired => 'スマホとパソコンはペアリングされませんでした。';
+
+  @override
+  String get notAPairingCode => 'これはパソコンのペアリングコードではありません。';
+
+  @override
+  String get alreadyPaired => 'このスマホはすでにペアリング済みです。';
+
+  @override
+  String get addPhone => 'スマホを追加';
+
+  @override
+  String get addPhoneScan => 'このコードをスマホで読み取ってください:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'スマホに $fingerprint と表示されていますか？';
+  }
+
+  @override
+  String get addPhoneTake => 'スマホを追加';
 }

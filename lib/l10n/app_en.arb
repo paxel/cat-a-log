@@ -2210,5 +2210,18 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Pair with a computer",
+  "pairWithComputerSub": "Apps then see this phone and the computer as one sender.",
+  "pairCheckFingerprint": "Check that the computer shows {fingerprint}, then answer there.",
+  "@pairCheckFingerprint": {"placeholders": {"fingerprint": {"type": "String"}}},
+  "devicesPaired": "Phone and computer are paired.",
+  "devicesNotPaired": "Phone and computer were not paired.",
+  "notAPairingCode": "This is not a computer's pairing code.",
+  "alreadyPaired": "This phone is paired already.",
+  "addPhone": "Add a phone",
+  "addPhoneScan": "Scan this code with the phone:",
+  "addPhoneAsk": "Does the phone show {fingerprint}?",
+  "@addPhoneAsk": {"placeholders": {"fingerprint": {"type": "String"}}},
+  "addPhoneTake": "Add the phone"
 }

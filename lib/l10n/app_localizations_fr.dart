@@ -3990,4 +3990,44 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Associer à un ordinateur';
+
+  @override
+  String get pairWithComputerSub =>
+      'Les apps voient alors ce téléphone et l\'ordinateur comme un seul expéditeur.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Vérifiez que l\'ordinateur affiche $fingerprint, puis répondez là-bas.';
+  }
+
+  @override
+  String get devicesPaired => 'Le téléphone et l\'ordinateur sont associés.';
+
+  @override
+  String get devicesNotPaired =>
+      'Le téléphone et l\'ordinateur n\'ont pas été associés.';
+
+  @override
+  String get notAPairingCode =>
+      'Ce n\'est pas un code d\'association d\'un ordinateur.';
+
+  @override
+  String get alreadyPaired => 'Ce téléphone est déjà associé.';
+
+  @override
+  String get addPhone => 'Ajouter un téléphone';
+
+  @override
+  String get addPhoneScan => 'Scannez ce code avec le téléphone :';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Le téléphone affiche-t-il $fingerprint ?';
+  }
+
+  @override
+  String get addPhoneTake => 'Ajouter le téléphone';
 }

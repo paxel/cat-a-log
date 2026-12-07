@@ -79,6 +79,18 @@ class ModeLocalizations implements AppLocalizations {
   String get addFlier => base.addFlier;
 
   @override
+  String get addPhone => base.addPhone;
+
+  @override
+  String addPhoneAsk(String fingerprint) => base.addPhoneAsk(fingerprint);
+
+  @override
+  String get addPhoneScan => base.addPhoneScan;
+
+  @override
+  String get addPhoneTake => base.addPhoneTake;
+
+  @override
   String get addPhoto => base.addPhoto;
 
   @override
@@ -143,6 +155,9 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get allowOnce => base.allowOnce;
+
+  @override
+  String get alreadyPaired => base.alreadyPaired;
 
   @override
   String get alsoBan => base.alsoBan;
@@ -932,6 +947,12 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String get deletedLabel => base.deletedLabel;
+
+  @override
+  String get devicesNotPaired => base.devicesNotPaired;
+
+  @override
+  String get devicesPaired => base.devicesPaired;
 
   @override
   String get dimension => base.dimension;
@@ -2076,6 +2097,9 @@ class ModeLocalizations implements AppLocalizations {
   String get notACatlogFile => base.notACatlogFile;
 
   @override
+  String get notAPairingCode => base.notAPairingCode;
+
+  @override
   String get notAShareCode => base.notAShareCode;
 
   @override
@@ -2150,6 +2174,16 @@ class ModeLocalizations implements AppLocalizations {
 
   @override
   String ownerOfCat(String name) => base.ownerOfCat(name);
+
+  @override
+  String pairCheckFingerprint(String fingerprint) =>
+      base.pairCheckFingerprint(fingerprint);
+
+  @override
+  String get pairWithComputer => base.pairWithComputer;
+
+  @override
+  String get pairWithComputerSub => base.pairWithComputerSub;
 
   @override
   String parentBornAfterKitten(String name, String date) => pets

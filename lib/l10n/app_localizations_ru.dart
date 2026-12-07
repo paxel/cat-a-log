@@ -4005,4 +4005,42 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Связать с компьютером';
+
+  @override
+  String get pairWithComputerSub =>
+      'Тогда приложения видят этот телефон и компьютер как одного отправителя.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Проверьте, что компьютер показывает $fingerprint, и ответьте там.';
+  }
+
+  @override
+  String get devicesPaired => 'Телефон и компьютер связаны.';
+
+  @override
+  String get devicesNotPaired => 'Телефон и компьютер не связаны.';
+
+  @override
+  String get notAPairingCode => 'Это не код связывания компьютера.';
+
+  @override
+  String get alreadyPaired => 'Этот телефон уже связан.';
+
+  @override
+  String get addPhone => 'Добавить телефон';
+
+  @override
+  String get addPhoneScan => 'Отсканируйте этот код телефоном:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Телефон показывает $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Добавить телефон';
 }

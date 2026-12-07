@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Seznani z računalnikom",
+  "pairWithComputerSub": "Aplikacije nato vidijo ta telefon in računalnik kot enega pošiljatelja.",
+  "pairCheckFingerprint": "Preverite, da računalnik prikazuje {fingerprint}, in odgovorite tam.",
+  "devicesPaired": "Telefon in računalnik sta seznanjena.",
+  "devicesNotPaired": "Telefon in računalnik nista bila seznanjena.",
+  "notAPairingCode": "To ni koda za seznanjanje z računalnikom.",
+  "alreadyPaired": "Ta telefon je že seznanjen.",
+  "addPhone": "Dodaj telefon",
+  "addPhoneScan": "S telefonom skenirajte to kodo:",
+  "addPhoneAsk": "Ali telefon prikazuje {fingerprint}?",
+  "addPhoneTake": "Dodaj telefon"
 }

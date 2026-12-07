@@ -600,6 +600,10 @@ class CatalogStore {
     return key.seed;
   }
 
+  /// Gives this catalog a new AXT key on this device: after a join to a
+  /// device set that was asked and not completed (cat-1047).
+  void renewAxtSeed() => _rawSet('axtseed', SigningKey.generate().seedHex);
+
   bool _closed = false;
 
   /// False once [close] ran — work that outlived its catalog (a slow

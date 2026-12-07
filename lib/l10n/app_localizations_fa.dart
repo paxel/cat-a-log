@@ -3917,4 +3917,42 @@ class AppLocalizationsFa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'جفت کردن با رایانه';
+
+  @override
+  String get pairWithComputerSub =>
+      'برنامه‌ها آنگاه این تلفن و رایانه را یک فرستنده می‌بینند.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'بررسی کنید که رایانه $fingerprint را نشان می‌دهد، سپس همان‌جا پاسخ دهید.';
+  }
+
+  @override
+  String get devicesPaired => 'تلفن و رایانه جفت شدند.';
+
+  @override
+  String get devicesNotPaired => 'تلفن و رایانه جفت نشدند.';
+
+  @override
+  String get notAPairingCode => 'این کد جفت‌سازی یک رایانه نیست.';
+
+  @override
+  String get alreadyPaired => 'این تلفن از قبل جفت شده است.';
+
+  @override
+  String get addPhone => 'افزودن تلفن';
+
+  @override
+  String get addPhoneScan => 'این کد را با تلفن اسکن کنید:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'آیا تلفن $fingerprint را نشان می‌دهد؟';
+  }
+
+  @override
+  String get addPhoneTake => 'افزودن تلفن';
 }

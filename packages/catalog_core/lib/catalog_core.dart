@@ -14,6 +14,7 @@ export 'src/axt/appointment_records.dart';
 export 'src/axt/axt_node.dart';
 export 'src/axt/axt_values.dart';
 export 'src/axt/document_records.dart';
+export 'src/axt/device_set.dart';
 export 'src/axt/cat_records.dart';
 export 'src/axt/measurement_records.dart';
 export 'src/axt/receive.dart';

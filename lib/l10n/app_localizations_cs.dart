@@ -3994,4 +3994,42 @@ class AppLocalizationsCs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Spárovat s počítačem';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplikace pak uvidí tento telefon a počítač jako jednoho odesílatele.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Zkontrolujte, že počítač ukazuje $fingerprint, a odpovězte tam.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon a počítač jsou spárované.';
+
+  @override
+  String get devicesNotPaired => 'Telefon a počítač nebyly spárovány.';
+
+  @override
+  String get notAPairingCode => 'Toto není párovací kód počítače.';
+
+  @override
+  String get alreadyPaired => 'Tento telefon je už spárovaný.';
+
+  @override
+  String get addPhone => 'Přidat telefon';
+
+  @override
+  String get addPhoneScan => 'Naskenujte tento kód telefonem:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Ukazuje telefon $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Přidat telefon';
 }

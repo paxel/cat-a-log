@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Ippara ma' kompjuter",
+  "pairWithComputerSub": "L-apps imbagħad jaraw dan it-telefown u l-kompjuter bħala mittent wieħed.",
+  "pairCheckFingerprint": "Iċċekkja li l-kompjuter juri {fingerprint}, imbagħad wieġeb hemmhekk.",
+  "devicesPaired": "It-telefown u l-kompjuter huma pparati.",
+  "devicesNotPaired": "It-telefown u l-kompjuter ma ġewx ipparati.",
+  "notAPairingCode": "Dan mhux kodiċi ta' tqabbil ta' kompjuter.",
+  "alreadyPaired": "Dan it-telefown diġà pparat.",
+  "addPhone": "Żid telefown",
+  "addPhoneScan": "Skennja dan il-kodiċi bit-telefown:",
+  "addPhoneAsk": "It-telefown juri {fingerprint}?",
+  "addPhoneTake": "Żid it-telefown"
 }

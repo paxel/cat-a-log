@@ -3982,4 +3982,42 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Koppelen met een computer';
+
+  @override
+  String get pairWithComputerSub =>
+      'Apps zien deze telefoon en de computer dan als één afzender.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Controleer dat de computer $fingerprint toont en antwoord daar.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefoon en computer zijn gekoppeld.';
+
+  @override
+  String get devicesNotPaired => 'Telefoon en computer zijn niet gekoppeld.';
+
+  @override
+  String get notAPairingCode => 'Dit is geen koppelcode van een computer.';
+
+  @override
+  String get alreadyPaired => 'Deze telefoon is al gekoppeld.';
+
+  @override
+  String get addPhone => 'Telefoon toevoegen';
+
+  @override
+  String get addPhoneScan => 'Scan deze code met de telefoon:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Toont de telefoon $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Telefoon toevoegen';
 }

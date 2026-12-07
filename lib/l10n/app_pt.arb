@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Emparelhar com um computador",
+  "pairWithComputerSub": "As apps passam a ver este telemóvel e o computador como um só remetente.",
+  "pairCheckFingerprint": "Confirme que o computador mostra {fingerprint} e responda lá.",
+  "devicesPaired": "Telemóvel e computador estão emparelhados.",
+  "devicesNotPaired": "Telemóvel e computador não foram emparelhados.",
+  "notAPairingCode": "Isto não é um código de emparelhamento de um computador.",
+  "alreadyPaired": "Este telemóvel já está emparelhado.",
+  "addPhone": "Adicionar um telemóvel",
+  "addPhoneScan": "Leia este código com o telemóvel:",
+  "addPhoneAsk": "O telemóvel mostra {fingerprint}?",
+  "addPhoneTake": "Adicionar o telemóvel"
 }

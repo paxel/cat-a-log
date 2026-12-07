@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "צימוד למחשב",
+  "pairWithComputerSub": "אפליקציות יראו אז את הטלפון הזה ואת המחשב כשולח אחד.",
+  "pairCheckFingerprint": "בדקו שהמחשב מציג {fingerprint}, ואז ענו שם.",
+  "devicesPaired": "הטלפון והמחשב צומדו.",
+  "devicesNotPaired": "הטלפון והמחשב לא צומדו.",
+  "notAPairingCode": "זה לא קוד צימוד של מחשב.",
+  "alreadyPaired": "הטלפון הזה כבר מצומד.",
+  "addPhone": "הוספת טלפון",
+  "addPhoneScan": "סרקו את הקוד הזה בטלפון:",
+  "addPhoneAsk": "האם הטלפון מציג {fingerprint}?",
+  "addPhoneTake": "הוספת הטלפון"
 }

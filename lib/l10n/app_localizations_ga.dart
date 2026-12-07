@@ -4046,4 +4046,42 @@ class AppLocalizationsGa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Péireáil le ríomhaire';
+
+  @override
+  String get pairWithComputerSub =>
+      'Feiceann aipeanna an fón seo agus an ríomhaire mar sheoltóir amháin ansin.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Seiceáil go dtaispeánann an ríomhaire $fingerprint, ansin freagair ansin.';
+  }
+
+  @override
+  String get devicesPaired => 'Tá an fón agus an ríomhaire péireáilte.';
+
+  @override
+  String get devicesNotPaired => 'Níor péireáladh an fón agus an ríomhaire.';
+
+  @override
+  String get notAPairingCode => 'Ní cód péireála ríomhaire é seo.';
+
+  @override
+  String get alreadyPaired => 'Tá an fón seo péireáilte cheana.';
+
+  @override
+  String get addPhone => 'Cuir fón leis';
+
+  @override
+  String get addPhoneScan => 'Scan an cód seo leis an bhfón:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'An dtaispeánann an fón $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Cuir an fón leis';
 }

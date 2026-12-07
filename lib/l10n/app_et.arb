@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Seo arvutiga",
+  "pairWithComputerSub": "Rakendused näevad siis seda telefoni ja arvutit ühe saatjana.",
+  "pairCheckFingerprint": "Kontrolli, et arvuti näitab {fingerprint}, ja vasta seal.",
+  "devicesPaired": "Telefon ja arvuti on seotud.",
+  "devicesNotPaired": "Telefoni ja arvutit ei seotud.",
+  "notAPairingCode": "See pole arvuti sidumiskood.",
+  "alreadyPaired": "See telefon on juba seotud.",
+  "addPhone": "Lisa telefon",
+  "addPhoneScan": "Skanni see kood telefoniga:",
+  "addPhoneAsk": "Kas telefon näitab {fingerprint}?",
+  "addPhoneTake": "Lisa telefon"
 }

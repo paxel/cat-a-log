@@ -3994,4 +3994,42 @@ class AppLocalizationsMt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Ippara ma\' kompjuter';
+
+  @override
+  String get pairWithComputerSub =>
+      'L-apps imbagħad jaraw dan it-telefown u l-kompjuter bħala mittent wieħed.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Iċċekkja li l-kompjuter juri $fingerprint, imbagħad wieġeb hemmhekk.';
+  }
+
+  @override
+  String get devicesPaired => 'It-telefown u l-kompjuter huma pparati.';
+
+  @override
+  String get devicesNotPaired => 'It-telefown u l-kompjuter ma ġewx ipparati.';
+
+  @override
+  String get notAPairingCode => 'Dan mhux kodiċi ta\' tqabbil ta\' kompjuter.';
+
+  @override
+  String get alreadyPaired => 'Dan it-telefown diġà pparat.';
+
+  @override
+  String get addPhone => 'Żid telefown';
+
+  @override
+  String get addPhoneScan => 'Skennja dan il-kodiċi bit-telefown:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'It-telefown juri $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Żid it-telefown';
 }

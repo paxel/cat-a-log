@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Sparuj z komputerem",
+  "pairWithComputerSub": "Aplikacje będą wtedy widzieć ten telefon i komputer jako jednego nadawcę.",
+  "pairCheckFingerprint": "Sprawdź, czy komputer pokazuje {fingerprint}, i odpowiedz tam.",
+  "devicesPaired": "Telefon i komputer są sparowane.",
+  "devicesNotPaired": "Telefon i komputer nie zostały sparowane.",
+  "notAPairingCode": "To nie jest kod parowania komputera.",
+  "alreadyPaired": "Ten telefon jest już sparowany.",
+  "addPhone": "Dodaj telefon",
+  "addPhoneScan": "Zeskanuj ten kod telefonem:",
+  "addPhoneAsk": "Czy telefon pokazuje {fingerprint}?",
+  "addPhoneTake": "Dodaj telefon"
 }

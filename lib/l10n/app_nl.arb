@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Koppelen met een computer",
+  "pairWithComputerSub": "Apps zien deze telefoon en de computer dan als één afzender.",
+  "pairCheckFingerprint": "Controleer dat de computer {fingerprint} toont en antwoord daar.",
+  "devicesPaired": "Telefoon en computer zijn gekoppeld.",
+  "devicesNotPaired": "Telefoon en computer zijn niet gekoppeld.",
+  "notAPairingCode": "Dit is geen koppelcode van een computer.",
+  "alreadyPaired": "Deze telefoon is al gekoppeld.",
+  "addPhone": "Telefoon toevoegen",
+  "addPhoneScan": "Scan deze code met de telefoon:",
+  "addPhoneAsk": "Toont de telefoon {fingerprint}?",
+  "addPhoneTake": "Telefoon toevoegen"
 }

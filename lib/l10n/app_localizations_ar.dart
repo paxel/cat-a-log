@@ -4026,4 +4026,42 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'الاقتران بحاسوب';
+
+  @override
+  String get pairWithComputerSub =>
+      'ستعدّ التطبيقات هذا الهاتف والحاسوب مُرسِلًا واحدًا.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'تحقّق من أن الحاسوب يعرض $fingerprint، ثم أجب هناك.';
+  }
+
+  @override
+  String get devicesPaired => 'تم اقتران الهاتف والحاسوب.';
+
+  @override
+  String get devicesNotPaired => 'لم يتم اقتران الهاتف والحاسوب.';
+
+  @override
+  String get notAPairingCode => 'هذا ليس رمز اقتران حاسوب.';
+
+  @override
+  String get alreadyPaired => 'هذا الهاتف مقترن بالفعل.';
+
+  @override
+  String get addPhone => 'إضافة هاتف';
+
+  @override
+  String get addPhoneScan => 'امسح هذا الرمز بالهاتف:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'هل يعرض الهاتف $fingerprint؟';
+  }
+
+  @override
+  String get addPhoneTake => 'إضافة الهاتف';
 }

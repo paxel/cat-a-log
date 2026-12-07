@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Упари са рачунаром",
+  "pairWithComputerSub": "Апликације тада виде овај телефон и рачунар као једног пошиљаоца.",
+  "pairCheckFingerprint": "Проверите да ли рачунар приказује {fingerprint}, па одговорите тамо.",
+  "devicesPaired": "Телефон и рачунар су упарени.",
+  "devicesNotPaired": "Телефон и рачунар нису упарени.",
+  "notAPairingCode": "Ово није код за упаривање рачунара.",
+  "alreadyPaired": "Овај телефон је већ упарен.",
+  "addPhone": "Додај телефон",
+  "addPhoneScan": "Скенирајте овај код телефоном:",
+  "addPhoneAsk": "Да ли телефон приказује {fingerprint}?",
+  "addPhoneTake": "Додај телефон"
 }

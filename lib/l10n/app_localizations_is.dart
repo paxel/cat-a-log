@@ -3980,4 +3980,42 @@ class AppLocalizationsIs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Para við tölvu';
+
+  @override
+  String get pairWithComputerSub =>
+      'Forrit sjá þá þennan síma og tölvuna sem einn sendanda.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Athugaðu að tölvan sýni $fingerprint og svaraðu þar.';
+  }
+
+  @override
+  String get devicesPaired => 'Sími og tölva eru pöruð.';
+
+  @override
+  String get devicesNotPaired => 'Sími og tölva voru ekki pöruð.';
+
+  @override
+  String get notAPairingCode => 'Þetta er ekki pörunarkóði tölvu.';
+
+  @override
+  String get alreadyPaired => 'Þessi sími er þegar paraður.';
+
+  @override
+  String get addPhone => 'Bæta við síma';
+
+  @override
+  String get addPhoneScan => 'Skannaðu þennan kóða með símanum:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Sýnir síminn $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Bæta símanum við';
 }

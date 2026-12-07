@@ -1,15 +1,20 @@
 //! Shares with apps and the preview of a received AXT file on the desk
 //! (cat-1043), the same model, wording and choices as the phone's.
 
+use std::net::IpAddr;
+use std::time::Duration;
+
 use catlog_core::Catalog;
 use catlog_core::axt_protocol::Value;
 use catlog_core::axt_receive::{
     NEW_FIELD_CHOICE, ReceivePlan, ReceivedRecord, received_unit_dimension,
 };
+use catlog_core::axt_set::{JoinStep, PhoneJoin};
 use catlog_core::axt_shares::AppShare;
 use catlog_core::fields::{FieldScope, FieldType};
 use egui::{RichText, Ui};
 
+use crate::codes;
 use crate::l10n::L10n;
 use crate::labels::field_def_name;
 use crate::theme::PALETTE;
@@ -37,6 +42,19 @@ pub struct SharesPage {
     confirm: Option<Confirm>,
     /// What the last file written said.
     pub result: Option<String>,
+    /// A phone being added to the desk's AXT device set (cat-1047).
+    pub pairing: Option<PhoneJoin>,
+    /// The fingerprint of the phone that asks, until the keeper answers.
+    asking: Option<String>,
+    /// The keeper answered; the phone's end is awaited.
+    answered: bool,
+    /// The address to listen on instead of the LAN one; tests use the
+    /// loopback.
+    pub bind: Option<IpAddr>,
+    /// How often the phone's steps are looked for while pairing. A delay
+    /// under the harness's frame time counts as immediate there, so tests
+    /// set it long and step the frames themselves.
+    pub poll_every: Option<Duration>,
 }
 
 fn danger(ui: &mut Ui, text: &str) -> bool {
@@ -55,6 +73,7 @@ impl SharesPage {
         if let Some(result) = &self.result {
             ui.label(result);
         }
+        self.show_pairing(ui, store, t);
         ui.add_space(8.0);
         let blocked = store.blocked_apps().unwrap_or_default();
         let mut apps = store.known_apps().unwrap_or_default();
@@ -109,6 +128,88 @@ impl SharesPage {
             }
         }
         action
+    }
+
+    /// Stops listening for a phone.
+    pub fn stop_pairing(&mut self) {
+        self.pairing = None;
+        self.asking = None;
+        self.answered = false;
+    }
+
+    /// Adding a phone: the button, then the join code until a phone
+    /// asks, then the keeper's question with the phone's fingerprint.
+    fn show_pairing(&mut self, ui: &mut Ui, store: &Catalog, t: &L10n) {
+        ui.add_space(8.0);
+        let Some(pairing) = &self.pairing else {
+            if ui.button(t.add_phone()).clicked() {
+                let address = self
+                    .bind
+                    .or_else(|| catlog_core::lan::lan_address().map(IpAddr::V4));
+                match address {
+                    Some(address) => match PhoneJoin::start(store, address) {
+                        Ok(pairing) => {
+                            self.result = None;
+                            self.pairing = Some(pairing);
+                        }
+                        Err(e) => self.result = Some(e.to_string()),
+                    },
+                    None => self.result = Some(t.connect_to_wifi_first().to_owned()),
+                }
+            }
+            return;
+        };
+        ui.ctx()
+            .request_repaint_after(self.poll_every.unwrap_or(Duration::from_millis(100)));
+        match pairing.next_step() {
+            Some(JoinStep::Asking(fingerprint)) => self.asking = Some(fingerprint),
+            Some(JoinStep::Paired) => {
+                self.result = Some(t.devices_paired().to_owned());
+                self.stop_pairing();
+                return;
+            }
+            Some(JoinStep::NotPaired(_)) => {
+                self.result = Some(t.devices_not_paired().to_owned());
+                self.stop_pairing();
+                return;
+            }
+            None => {}
+        }
+        ui.strong(t.add_phone());
+        if let Some(fingerprint) = self.asking.clone() {
+            ui.label(RichText::new(t.add_phone_ask(&fingerprint)).size(18.0));
+            ui.horizontal(|ui| {
+                if ui.button(t.add_phone_take()).clicked() {
+                    pairing.answer(true);
+                    self.asking = None;
+                    self.answered = true;
+                }
+                if ui.button(t.cancel()).clicked() {
+                    pairing.answer(false);
+                    self.asking = None;
+                    self.answered = true;
+                }
+            });
+            return;
+        }
+        if self.answered {
+            ui.spinner();
+            return;
+        }
+        ui.label(t.add_phone_scan());
+        ui.label(
+            RichText::new(format!(
+                "{} › {} › {}",
+                t.sync(),
+                t.shares_with_apps(),
+                t.pair_with_computer()
+            ))
+            .weak(),
+        );
+        codes::qr(ui, pairing.code(), 220.0);
+        if ui.button(t.cancel()).clicked() {
+            self.stop_pairing();
+        }
     }
 
     /// The share being edited: cats, what goes along, private, and its

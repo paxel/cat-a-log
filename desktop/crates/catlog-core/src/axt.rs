@@ -62,7 +62,7 @@ impl Catalog {
 
     /// A 32-byte seed of this device, made on first use and kept in the
     /// never-synced settings under `key`.
-    fn axt_seed_of(&self, key: &str) -> Result<[u8; 32]> {
+    pub(crate) fn axt_seed_of(&self, key: &str) -> Result<[u8; 32]> {
         let stored: Option<String> = self
             .db()
             .query_row(
@@ -219,6 +219,11 @@ pub fn catlog_manifest() -> Value {
 /// Opens the AXT node of `catalog` on this device: its own AXT key, its
 /// state in the Catalog's database, and the example types as readers.
 pub fn open_axt_node(catalog: &Catalog) -> Result<AxtNode<CatalogAxtStore<'_>>> {
+    open_node_on(catalog, CatalogAxtStore { catalog })
+}
+
+/// The node of `catalog`'s key, its state kept in `store`.
+pub(crate) fn open_node_on<S: Store>(catalog: &Catalog, store: S) -> Result<AxtNode<S>> {
     let mut config = NodeConfig::new(catlog_manifest());
     config.readers = types::ALL
         .iter()
@@ -227,7 +232,7 @@ pub fn open_axt_node(catalog: &Catalog) -> Result<AxtNode<CatalogAxtStore<'_>>> 
     // AXT files are signed, not sealed; the encryption key is kept
     // anyway, so a later sealed message has a key of this device to open.
     Ok(AxtNode::open(
-        CatalogAxtStore { catalog },
+        store,
         SigningSeed::new(catalog.axt_seed()?),
         EncryptionSeed::new(catalog.axt_seed_of("axtencseed")?),
         config,

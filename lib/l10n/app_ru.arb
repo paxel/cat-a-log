@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Связать с компьютером",
+  "pairWithComputerSub": "Тогда приложения видят этот телефон и компьютер как одного отправителя.",
+  "pairCheckFingerprint": "Проверьте, что компьютер показывает {fingerprint}, и ответьте там.",
+  "devicesPaired": "Телефон и компьютер связаны.",
+  "devicesNotPaired": "Телефон и компьютер не связаны.",
+  "notAPairingCode": "Это не код связывания компьютера.",
+  "alreadyPaired": "Этот телефон уже связан.",
+  "addPhone": "Добавить телефон",
+  "addPhoneScan": "Отсканируйте этот код телефоном:",
+  "addPhoneAsk": "Телефон показывает {fingerprint}?",
+  "addPhoneTake": "Добавить телефон"
 }

@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Para ihop med en dator",
+  "pairWithComputerSub": "Appar ser då den här telefonen och datorn som en avsändare.",
+  "pairCheckFingerprint": "Kontrollera att datorn visar {fingerprint} och svara där.",
+  "devicesPaired": "Telefon och dator är ihopparade.",
+  "devicesNotPaired": "Telefon och dator parades inte ihop.",
+  "notAPairingCode": "Det här är ingen parkopplingskod från en dator.",
+  "alreadyPaired": "Den här telefonen är redan ihopparad.",
+  "addPhone": "Lägg till en telefon",
+  "addPhoneScan": "Skanna den här koden med telefonen:",
+  "addPhoneAsk": "Visar telefonen {fingerprint}?",
+  "addPhoneTake": "Lägg till telefonen"
 }

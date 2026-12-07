@@ -3975,4 +3975,43 @@ class AppLocalizationsSv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Para ihop med en dator';
+
+  @override
+  String get pairWithComputerSub =>
+      'Appar ser då den här telefonen och datorn som en avsändare.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Kontrollera att datorn visar $fingerprint och svara där.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon och dator är ihopparade.';
+
+  @override
+  String get devicesNotPaired => 'Telefon och dator parades inte ihop.';
+
+  @override
+  String get notAPairingCode =>
+      'Det här är ingen parkopplingskod från en dator.';
+
+  @override
+  String get alreadyPaired => 'Den här telefonen är redan ihopparad.';
+
+  @override
+  String get addPhone => 'Lägg till en telefon';
+
+  @override
+  String get addPhoneScan => 'Skanna den här koden med telefonen:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Visar telefonen $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Lägg till telefonen';
 }

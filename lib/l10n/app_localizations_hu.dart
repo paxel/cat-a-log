@@ -3977,4 +3977,42 @@ class AppLocalizationsHu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Párosítás számítógéppel';
+
+  @override
+  String get pairWithComputerSub =>
+      'Az appok ezután ezt a telefont és a számítógépet egy feladónak látják.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Ellenőrizd, hogy a számítógép $fingerprint kódot mutat, és ott válaszolj.';
+  }
+
+  @override
+  String get devicesPaired => 'A telefon és a számítógép párosítva.';
+
+  @override
+  String get devicesNotPaired => 'A telefon és a számítógép nincs párosítva.';
+
+  @override
+  String get notAPairingCode => 'Ez nem egy számítógép párosítókódja.';
+
+  @override
+  String get alreadyPaired => 'Ez a telefon már párosítva van.';
+
+  @override
+  String get addPhone => 'Telefon hozzáadása';
+
+  @override
+  String get addPhoneScan => 'Olvasd be ezt a kódot a telefonnal:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'A telefon $fingerprint kódot mutat?';
+  }
+
+  @override
+  String get addPhoneTake => 'Telefon hozzáadása';
 }

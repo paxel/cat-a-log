@@ -6823,6 +6823,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{1 photo is too large for the file and stayed home} other{{count} photos are too large for the file and stayed home}}'**
   String axtPhotosTooLarge(int count);
+
+  /// No description provided for @pairWithComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair with a computer'**
+  String get pairWithComputer;
+
+  /// No description provided for @pairWithComputerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps then see this phone and the computer as one sender.'**
+  String get pairWithComputerSub;
+
+  /// No description provided for @pairCheckFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that the computer shows {fingerprint}, then answer there.'**
+  String pairCheckFingerprint(String fingerprint);
+
+  /// No description provided for @devicesPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and computer are paired.'**
+  String get devicesPaired;
+
+  /// No description provided for @devicesNotPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and computer were not paired.'**
+  String get devicesNotPaired;
+
+  /// No description provided for @notAPairingCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a computer\'s pairing code.'**
+  String get notAPairingCode;
+
+  /// No description provided for @alreadyPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is paired already.'**
+  String get alreadyPaired;
+
+  /// No description provided for @addPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone'**
+  String get addPhone;
+
+  /// No description provided for @addPhoneScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code with the phone:'**
+  String get addPhoneScan;
+
+  /// No description provided for @addPhoneAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the phone show {fingerprint}?'**
+  String addPhoneAsk(String fingerprint);
+
+  /// No description provided for @addPhoneTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the phone'**
+  String get addPhoneTake;
 }
 
 class _AppLocalizationsDelegate

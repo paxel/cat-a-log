@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "جفت کردن با رایانه",
+  "pairWithComputerSub": "برنامه‌ها آنگاه این تلفن و رایانه را یک فرستنده می‌بینند.",
+  "pairCheckFingerprint": "بررسی کنید که رایانه {fingerprint} را نشان می‌دهد، سپس همان‌جا پاسخ دهید.",
+  "devicesPaired": "تلفن و رایانه جفت شدند.",
+  "devicesNotPaired": "تلفن و رایانه جفت نشدند.",
+  "notAPairingCode": "این کد جفت‌سازی یک رایانه نیست.",
+  "alreadyPaired": "این تلفن از قبل جفت شده است.",
+  "addPhone": "افزودن تلفن",
+  "addPhoneScan": "این کد را با تلفن اسکن کنید:",
+  "addPhoneAsk": "آیا تلفن {fingerprint} را نشان می‌دهد؟",
+  "addPhoneTake": "افزودن تلفن"
 }

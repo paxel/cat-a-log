@@ -3989,4 +3989,43 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Vincular con un ordenador';
+
+  @override
+  String get pairWithComputerSub =>
+      'Las apps verán este teléfono y el ordenador como un solo remitente.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Comprueba que el ordenador muestra $fingerprint y responde allí.';
+  }
+
+  @override
+  String get devicesPaired => 'El teléfono y el ordenador están vinculados.';
+
+  @override
+  String get devicesNotPaired => 'El teléfono y el ordenador no se vincularon.';
+
+  @override
+  String get notAPairingCode =>
+      'Esto no es un código de vinculación de un ordenador.';
+
+  @override
+  String get alreadyPaired => 'Este teléfono ya está vinculado.';
+
+  @override
+  String get addPhone => 'Añadir un teléfono';
+
+  @override
+  String get addPhoneScan => 'Escanea este código con el teléfono:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return '¿Muestra el teléfono $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Añadir el teléfono';
 }

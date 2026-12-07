@@ -4007,4 +4007,42 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Поєднати з комп\'ютером';
+
+  @override
+  String get pairWithComputerSub =>
+      'Тоді застосунки бачать цей телефон і комп\'ютер як одного відправника.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Перевірте, що комп\'ютер показує $fingerprint, і дайте відповідь там.';
+  }
+
+  @override
+  String get devicesPaired => 'Телефон і комп\'ютер поєднано.';
+
+  @override
+  String get devicesNotPaired => 'Телефон і комп\'ютер не поєднано.';
+
+  @override
+  String get notAPairingCode => 'Це не код поєднання комп\'ютера.';
+
+  @override
+  String get alreadyPaired => 'Цей телефон уже поєднано.';
+
+  @override
+  String get addPhone => 'Додати телефон';
+
+  @override
+  String get addPhoneScan => 'Відскануйте цей код телефоном:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Телефон показує $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Додати телефон';
 }

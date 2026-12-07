@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Поєднати з комп'ютером",
+  "pairWithComputerSub": "Тоді застосунки бачать цей телефон і комп'ютер як одного відправника.",
+  "pairCheckFingerprint": "Перевірте, що комп'ютер показує {fingerprint}, і дайте відповідь там.",
+  "devicesPaired": "Телефон і комп'ютер поєднано.",
+  "devicesNotPaired": "Телефон і комп'ютер не поєднано.",
+  "notAPairingCode": "Це не код поєднання комп'ютера.",
+  "alreadyPaired": "Цей телефон уже поєднано.",
+  "addPhone": "Додати телефон",
+  "addPhoneScan": "Відскануйте цей код телефоном:",
+  "addPhoneAsk": "Телефон показує {fingerprint}?",
+  "addPhoneTake": "Додати телефон"
 }

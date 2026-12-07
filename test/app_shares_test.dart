@@ -84,6 +84,18 @@ void main() {
     expect(find.textContaining('No app yet'), findsOneWidget);
   });
 
+  testWidgets('the page offers to pair with a computer (cat-1047)', (
+    tester,
+  ) async {
+    final store = newStore();
+    await pump(tester, AppSharesScreen(store: store));
+    expect(find.text('Pair with a computer'), findsOneWidget);
+    expect(
+      find.text('Apps then see this phone and the computer as one sender.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a cat is ticked into an app share from its page', (
     tester,
   ) async {

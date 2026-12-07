@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "パソコンとペアリング",
+  "pairWithComputerSub": "アプリからは、このスマホとパソコンが1つの送信元として見えます。",
+  "pairCheckFingerprint": "パソコンに {fingerprint} と表示されているか確認し、パソコンで答えてください。",
+  "devicesPaired": "スマホとパソコンをペアリングしました。",
+  "devicesNotPaired": "スマホとパソコンはペアリングされませんでした。",
+  "notAPairingCode": "これはパソコンのペアリングコードではありません。",
+  "alreadyPaired": "このスマホはすでにペアリング済みです。",
+  "addPhone": "スマホを追加",
+  "addPhoneScan": "このコードをスマホで読み取ってください:",
+  "addPhoneAsk": "スマホに {fingerprint} と表示されていますか？",
+  "addPhoneTake": "スマホを追加"
 }

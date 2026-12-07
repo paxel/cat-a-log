@@ -3978,4 +3978,42 @@ class AppLocalizationsSq extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Çifto me një kompjuter';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplikacionet e shohin atëherë këtë telefon dhe kompjuterin si një dërgues.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Kontrollo që kompjuteri tregon $fingerprint, pastaj përgjigju atje.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefoni dhe kompjuteri janë çiftuar.';
+
+  @override
+  String get devicesNotPaired => 'Telefoni dhe kompjuteri nuk u çiftuan.';
+
+  @override
+  String get notAPairingCode => 'Ky nuk është kod çiftimi i një kompjuteri.';
+
+  @override
+  String get alreadyPaired => 'Ky telefon është çiftuar tashmë.';
+
+  @override
+  String get addPhone => 'Shto një telefon';
+
+  @override
+  String get addPhoneScan => 'Skano këtë kod me telefonin:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'A tregon telefoni $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Shto telefonin';
 }

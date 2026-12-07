@@ -3998,4 +3998,43 @@ class AppLocalizationsRo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Asociază cu un computer';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplicațiile văd atunci acest telefon și computerul ca un singur expeditor.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Verifică dacă computerul arată $fingerprint, apoi răspunde acolo.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefonul și computerul sunt asociate.';
+
+  @override
+  String get devicesNotPaired => 'Telefonul și computerul nu au fost asociate.';
+
+  @override
+  String get notAPairingCode =>
+      'Acesta nu este un cod de asociere al unui computer.';
+
+  @override
+  String get alreadyPaired => 'Acest telefon este deja asociat.';
+
+  @override
+  String get addPhone => 'Adaugă un telefon';
+
+  @override
+  String get addPhoneScan => 'Scanează acest cod cu telefonul:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Telefonul arată $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Adaugă telefonul';
 }

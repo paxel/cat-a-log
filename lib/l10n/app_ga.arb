@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Péireáil le ríomhaire",
+  "pairWithComputerSub": "Feiceann aipeanna an fón seo agus an ríomhaire mar sheoltóir amháin ansin.",
+  "pairCheckFingerprint": "Seiceáil go dtaispeánann an ríomhaire {fingerprint}, ansin freagair ansin.",
+  "devicesPaired": "Tá an fón agus an ríomhaire péireáilte.",
+  "devicesNotPaired": "Níor péireáladh an fón agus an ríomhaire.",
+  "notAPairingCode": "Ní cód péireála ríomhaire é seo.",
+  "alreadyPaired": "Tá an fón seo péireáilte cheana.",
+  "addPhone": "Cuir fón leis",
+  "addPhoneScan": "Scan an cód seo leis an bhfón:",
+  "addPhoneAsk": "An dtaispeánann an fón {fingerprint}?",
+  "addPhoneTake": "Cuir an fón leis"
 }

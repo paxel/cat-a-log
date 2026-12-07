@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Çifto me një kompjuter",
+  "pairWithComputerSub": "Aplikacionet e shohin atëherë këtë telefon dhe kompjuterin si një dërgues.",
+  "pairCheckFingerprint": "Kontrollo që kompjuteri tregon {fingerprint}, pastaj përgjigju atje.",
+  "devicesPaired": "Telefoni dhe kompjuteri janë çiftuar.",
+  "devicesNotPaired": "Telefoni dhe kompjuteri nuk u çiftuan.",
+  "notAPairingCode": "Ky nuk është kod çiftimi i një kompjuteri.",
+  "alreadyPaired": "Ky telefon është çiftuar tashmë.",
+  "addPhone": "Shto një telefon",
+  "addPhoneScan": "Skano këtë kod me telefonin:",
+  "addPhoneAsk": "A tregon telefoni {fingerprint}?",
+  "addPhoneTake": "Shto telefonin"
 }

@@ -3975,4 +3975,42 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Pair with a computer';
+
+  @override
+  String get pairWithComputerSub =>
+      'Apps then see this phone and the computer as one sender.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Check that the computer shows $fingerprint, then answer there.';
+  }
+
+  @override
+  String get devicesPaired => 'Phone and computer are paired.';
+
+  @override
+  String get devicesNotPaired => 'Phone and computer were not paired.';
+
+  @override
+  String get notAPairingCode => 'This is not a computer\'s pairing code.';
+
+  @override
+  String get alreadyPaired => 'This phone is paired already.';
+
+  @override
+  String get addPhone => 'Add a phone';
+
+  @override
+  String get addPhoneScan => 'Scan this code with the phone:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Does the phone show $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Add the phone';
 }

@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Yhdistä tietokoneeseen",
+  "pairWithComputerSub": "Sovellukset näkevät tämän puhelimen ja tietokoneen silloin yhtenä lähettäjänä.",
+  "pairCheckFingerprint": "Tarkista, että tietokone näyttää {fingerprint}, ja vastaa siellä.",
+  "devicesPaired": "Puhelin ja tietokone on yhdistetty.",
+  "devicesNotPaired": "Puhelinta ja tietokonetta ei yhdistetty.",
+  "notAPairingCode": "Tämä ei ole tietokoneen yhdistämiskoodi.",
+  "alreadyPaired": "Tämä puhelin on jo yhdistetty.",
+  "addPhone": "Lisää puhelin",
+  "addPhoneScan": "Skannaa tämä koodi puhelimella:",
+  "addPhoneAsk": "Näyttääkö puhelin {fingerprint}?",
+  "addPhoneTake": "Lisää puhelin"
 }

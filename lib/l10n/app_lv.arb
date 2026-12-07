@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Savienot pārī ar datoru",
+  "pairWithComputerSub": "Tad lietotnes redz šo tālruni un datoru kā vienu sūtītāju.",
+  "pairCheckFingerprint": "Pārbaudi, vai dators rāda {fingerprint}, un atbildi tur.",
+  "devicesPaired": "Tālrunis un dators ir savienoti pārī.",
+  "devicesNotPaired": "Tālrunis un dators netika savienoti pārī.",
+  "notAPairingCode": "Šis nav datora savienošanas kods.",
+  "alreadyPaired": "Šis tālrunis jau ir savienots pārī.",
+  "addPhone": "Pievienot tālruni",
+  "addPhoneScan": "Skenē šo kodu ar tālruni:",
+  "addPhoneAsk": "Vai tālrunis rāda {fingerprint}?",
+  "addPhoneTake": "Pievienot tālruni"
 }

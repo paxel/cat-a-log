@@ -100,6 +100,18 @@ impl Catalog {
         Self::init(db, images)
     }
 
+    /// This Catalog opened again on a connection of its own, for work on
+    /// another thread; an error for one in memory.
+    pub fn reopen(&self) -> Result<Catalog> {
+        let dir = self
+            .db
+            .path()
+            .filter(|path| !path.is_empty())
+            .and_then(|path| Path::new(path).parent())
+            .ok_or_else(|| Error::Invalid("a Catalog in memory cannot be opened again".into()))?;
+        Catalog::open(dir)
+    }
+
     /// A throwaway Catalog in memory, photos in a temporary directory
     /// that lives as long as the process (tests).
     pub fn in_memory(images: &Path) -> Result<Catalog> {

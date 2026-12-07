@@ -3793,4 +3793,41 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => '与电脑配对';
+
+  @override
+  String get pairWithComputerSub => '之后其他应用会把这部手机和电脑视为同一个发送方。';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return '请确认电脑显示 $fingerprint，然后在电脑上回答。';
+  }
+
+  @override
+  String get devicesPaired => '手机和电脑已配对。';
+
+  @override
+  String get devicesNotPaired => '手机和电脑未配对。';
+
+  @override
+  String get notAPairingCode => '这不是电脑的配对码。';
+
+  @override
+  String get alreadyPaired => '这部手机已经配对。';
+
+  @override
+  String get addPhone => '添加手机';
+
+  @override
+  String get addPhoneScan => '请用手机扫描此码：';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return '手机是否显示 $fingerprint？';
+  }
+
+  @override
+  String get addPhoneTake => '添加这部手机';
 }

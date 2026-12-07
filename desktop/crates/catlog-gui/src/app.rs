@@ -2840,6 +2840,10 @@ impl App {
 
     /// The modal over the desk, when one is open.
     fn show_modal(&mut self, ctx: &Context) {
+        // Adding a phone listens only while the Shares page is open.
+        if self.modal != Some(Modal::AppShares) {
+            self.shares_page.stop_pairing();
+        }
         let Some(modal) = self.modal.clone() else {
             return;
         };
@@ -4792,6 +4796,43 @@ mod tests {
             b.state().sync_page.folder_result.as_deref(),
             Some("Couldn't reach the folder. Is the drive or cloud folder still there?")
         );
+    }
+
+    #[test]
+    fn the_desk_shows_a_join_code_for_a_phone_until_stopped() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut ada = app(&dir.path().join("ada"), "en", true);
+        ada.shares_page.bind = Some(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST));
+        ada.shares_page.poll_every = Some(Duration::from_secs(5));
+        let mut h = harness(ada);
+        h.run();
+        open_sync_page(&mut h);
+        h.get_all_by_label("Shares with apps")
+            .last()
+            .unwrap()
+            .click();
+        h.run();
+        h.get_by_label("Add a phone").click();
+        h.step();
+        h.step();
+        h.get_by_label("Scan this code with the phone:");
+        let code = h
+            .state()
+            .shares_page
+            .pairing
+            .as_ref()
+            .unwrap()
+            .code()
+            .to_owned();
+        assert!(
+            catlog_core::axt_protocol::QrPayload::parse(&code)
+                .unwrap()
+                .join
+        );
+        h.get_by_label("Cancel").click();
+        h.step();
+        h.step();
+        assert!(h.state().shares_page.pairing.is_none());
     }
 
     #[test]

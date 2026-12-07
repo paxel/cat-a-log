@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Susieti su kompiuteriu",
+  "pairWithComputerSub": "Tada programos mato šį telefoną ir kompiuterį kaip vieną siuntėją.",
+  "pairCheckFingerprint": "Patikrinkite, ar kompiuteris rodo {fingerprint}, ir atsakykite ten.",
+  "devicesPaired": "Telefonas ir kompiuteris susieti.",
+  "devicesNotPaired": "Telefonas ir kompiuteris nebuvo susieti.",
+  "notAPairingCode": "Tai ne kompiuterio susiejimo kodas.",
+  "alreadyPaired": "Šis telefonas jau susietas.",
+  "addPhone": "Pridėti telefoną",
+  "addPhoneScan": "Nuskaitykite šį kodą telefonu:",
+  "addPhoneAsk": "Ar telefonas rodo {fingerprint}?",
+  "addPhoneTake": "Pridėti telefoną"
 }

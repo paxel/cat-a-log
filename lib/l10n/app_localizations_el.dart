@@ -3990,4 +3990,43 @@ class AppLocalizationsEl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Σύζευξη με υπολογιστή';
+
+  @override
+  String get pairWithComputerSub =>
+      'Οι εφαρμογές βλέπουν τότε αυτό το τηλέφωνο και τον υπολογιστή ως έναν αποστολέα.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Ελέγξτε ότι ο υπολογιστής δείχνει $fingerprint και απαντήστε εκεί.';
+  }
+
+  @override
+  String get devicesPaired => 'Το τηλέφωνο και ο υπολογιστής συζεύχθηκαν.';
+
+  @override
+  String get devicesNotPaired =>
+      'Το τηλέφωνο και ο υπολογιστής δεν συζεύχθηκαν.';
+
+  @override
+  String get notAPairingCode => 'Αυτός δεν είναι κωδικός σύζευξης υπολογιστή.';
+
+  @override
+  String get alreadyPaired => 'Αυτό το τηλέφωνο έχει ήδη συζευχθεί.';
+
+  @override
+  String get addPhone => 'Προσθήκη τηλεφώνου';
+
+  @override
+  String get addPhoneScan => 'Σαρώστε αυτόν τον κωδικό με το τηλέφωνο:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Δείχνει το τηλέφωνο $fingerprint;';
+  }
+
+  @override
+  String get addPhoneTake => 'Προσθήκη του τηλεφώνου';
 }

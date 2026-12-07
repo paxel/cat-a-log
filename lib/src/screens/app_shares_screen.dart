@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../axt_files.dart';
 import '../l10n.dart';
 import '../layout.dart';
+import '../notes.dart';
+import 'scan_screen.dart';
 
 /// "Shares with apps" (cat-1039): the apps of other people this catalog
 /// sends AXT files to, and the apps whose files are blocked. An app shows
@@ -53,6 +55,60 @@ class _AppSharesScreenState extends State<AppSharesScreen> {
     setState(() {});
   }
 
+  /// Pairs this phone with cat(a)log on a computer (cat-1047): scans the
+  /// computer's join code, shows this phone's fingerprint while the
+  /// computer's keeper compares it, and says how it ended.
+  Future<void> _pairWithComputer() async {
+    final t = context.t;
+    final text = await Navigator.of(context)
+        .push<String>(MaterialPageRoute(builder: (_) => const ScanScreen()));
+    if (text == null || !mounted) return;
+    if (!await isAxtJoinCode(text)) {
+      noteFailed(t.notAPairingCode);
+      return;
+    }
+    final fingerprint = await axtOwnFingerprint(store);
+    if (!mounted) return;
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final waiting = showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: Text(t.pairWithComputer),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(t.pairCheckFingerprint(fingerprint)),
+            const SizedBox(height: 16),
+            const LinearProgressIndicator(),
+          ],
+        ),
+      ),
+    );
+    AxtJoinOutcome? outcome;
+    Object? error;
+    try {
+      outcome = await joinAxtSet(store, text);
+    } on Object catch (e) {
+      error = e;
+    }
+    navigator.pop();
+    await waiting;
+    switch (outcome) {
+      case AxtJoinOutcome.joined:
+        noteDone(t.devicesPaired);
+      case AxtJoinOutcome.rejected:
+        noteFailed(t.devicesNotPaired);
+      case AxtJoinOutcome.unreachable:
+        noteFailed(t.syncUnreachable);
+      case null:
+        noteFailed(
+          error is StateError ? t.alreadyPaired : t.devicesNotPaired,
+          detail: '$error',
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.t;
@@ -99,6 +155,13 @@ class _AppSharesScreenState extends State<AppSharesScreen> {
                 onTap: () => _unblock(key, name),
               ),
           ],
+          const Divider(height: 32),
+          ListTile(
+            leading: const Icon(Icons.computer),
+            title: Text(t.pairWithComputer),
+            subtitle: Text(t.pairWithComputerSub),
+            onTap: _pairWithComputer,
+          ),
         ],
       ),
     );

@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Par med en computer",
+  "pairWithComputerSub": "Apps ser så denne telefon og computeren som én afsender.",
+  "pairCheckFingerprint": "Tjek at computeren viser {fingerprint}, og svar der.",
+  "devicesPaired": "Telefon og computer er parret.",
+  "devicesNotPaired": "Telefon og computer blev ikke parret.",
+  "notAPairingCode": "Det er ikke en parringskode fra en computer.",
+  "alreadyPaired": "Denne telefon er allerede parret.",
+  "addPhone": "Tilføj en telefon",
+  "addPhoneScan": "Scan denne kode med telefonen:",
+  "addPhoneAsk": "Viser telefonen {fingerprint}?",
+  "addPhoneTake": "Tilføj telefonen"
 }

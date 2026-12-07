@@ -16,6 +16,7 @@ pub mod axt;
 pub use axt_protocol;
 pub mod axt_receive;
 pub mod axt_records;
+pub mod axt_set;
 pub mod axt_shares;
 pub mod backup;
 mod bundle;

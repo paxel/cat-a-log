@@ -3979,4 +3979,42 @@ class AppLocalizationsHe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'צימוד למחשב';
+
+  @override
+  String get pairWithComputerSub =>
+      'אפליקציות יראו אז את הטלפון הזה ואת המחשב כשולח אחד.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'בדקו שהמחשב מציג $fingerprint, ואז ענו שם.';
+  }
+
+  @override
+  String get devicesPaired => 'הטלפון והמחשב צומדו.';
+
+  @override
+  String get devicesNotPaired => 'הטלפון והמחשב לא צומדו.';
+
+  @override
+  String get notAPairingCode => 'זה לא קוד צימוד של מחשב.';
+
+  @override
+  String get alreadyPaired => 'הטלפון הזה כבר מצומד.';
+
+  @override
+  String get addPhone => 'הוספת טלפון';
+
+  @override
+  String get addPhoneScan => 'סרקו את הקוד הזה בטלפון:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'האם הטלפון מציג $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'הוספת הטלפון';
 }

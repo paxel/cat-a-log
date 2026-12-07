@@ -1410,5 +1410,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Mit einem Computer koppeln",
+  "pairWithComputerSub": "Apps sehen dann dieses Telefon und den Computer als einen Absender.",
+  "pairCheckFingerprint": "Prüfe, dass der Computer {fingerprint} zeigt, und antworte dort.",
+  "devicesPaired": "Telefon und Computer sind gekoppelt.",
+  "devicesNotPaired": "Telefon und Computer wurden nicht gekoppelt.",
+  "notAPairingCode": "Das ist kein Kopplungscode eines Computers.",
+  "alreadyPaired": "Dieses Telefon ist schon gekoppelt.",
+  "addPhone": "Telefon hinzufügen",
+  "addPhoneScan": "Scanne diesen Code mit dem Telefon:",
+  "addPhoneAsk": "Zeigt das Telefon {fingerprint}?",
+  "addPhoneTake": "Telefon hinzufügen"
 }

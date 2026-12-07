@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Associa a un computer",
+  "pairWithComputerSub": "Le app vedranno questo telefono e il computer come un unico mittente.",
+  "pairCheckFingerprint": "Controlla che il computer mostri {fingerprint}, poi rispondi lì.",
+  "devicesPaired": "Telefono e computer sono associati.",
+  "devicesNotPaired": "Telefono e computer non sono stati associati.",
+  "notAPairingCode": "Questo non è un codice di associazione di un computer.",
+  "alreadyPaired": "Questo telefono è già associato.",
+  "addPhone": "Aggiungi un telefono",
+  "addPhoneScan": "Scansiona questo codice con il telefono:",
+  "addPhoneAsk": "Il telefono mostra {fingerprint}?",
+  "addPhoneTake": "Aggiungi il telefono"
 }

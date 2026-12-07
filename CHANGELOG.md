@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [S
 ### Added
 - Every file of a release carries signed build provenance: `gh attestation verify <file> --repo paxel/cat-a-log` shows it was built by this repository's release workflow from the tagged commit ([cat-1021](https://github.com/paxel/cat-a-log/issues/194)).
 - Shares with apps, on the phone and the desktop: send cats to other apps as AXT files, standing per app with ticks for appointments, values, chores, photos and the other fields; open an AXT file from another app with a preview of what it brings, accept or block the app, and undo what it changed; `.axt` files open in cat(a)log ([cat-1039](https://github.com/paxel/cat-a-log/issues/223), [cat-1043](https://github.com/paxel/cat-a-log/issues/227)).
+- Pair the phone with the desktop under Shares with apps: the desktop shows a code, the phone scans it, and other apps then see one sender for both ([cat-1047](https://github.com/paxel/cat-a-log/issues/231)).
 - A security policy (`SECURITY.md`): vulnerabilities are reported privately through GitHub's private vulnerability reporting ([cat-1024](https://github.com/paxel/cat-a-log/issues/197)).
 
 ### Security

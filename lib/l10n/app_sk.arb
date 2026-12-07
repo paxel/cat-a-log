@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Spárovať s počítačom",
+  "pairWithComputerSub": "Aplikácie potom uvidia tento telefón a počítač ako jedného odosielateľa.",
+  "pairCheckFingerprint": "Skontrolujte, že počítač ukazuje {fingerprint}, a odpovedzte tam.",
+  "devicesPaired": "Telefón a počítač sú spárované.",
+  "devicesNotPaired": "Telefón a počítač neboli spárované.",
+  "notAPairingCode": "Toto nie je párovací kód počítača.",
+  "alreadyPaired": "Tento telefón je už spárovaný.",
+  "addPhone": "Pridať telefón",
+  "addPhoneScan": "Naskenujte tento kód telefónom:",
+  "addPhoneAsk": "Ukazuje telefón {fingerprint}?",
+  "addPhoneTake": "Pridať telefón"
 }

@@ -3976,4 +3976,42 @@ class AppLocalizationsBg extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Сдвояване с компютър';
+
+  @override
+  String get pairWithComputerSub =>
+      'Тогава приложенията виждат този телефон и компютъра като един подател.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Проверете, че компютърът показва $fingerprint, и отговорете там.';
+  }
+
+  @override
+  String get devicesPaired => 'Телефонът и компютърът са сдвоени.';
+
+  @override
+  String get devicesNotPaired => 'Телефонът и компютърът не бяха сдвоени.';
+
+  @override
+  String get notAPairingCode => 'Това не е код за сдвояване на компютър.';
+
+  @override
+  String get alreadyPaired => 'Този телефон вече е сдвоен.';
+
+  @override
+  String get addPhone => 'Добавяне на телефон';
+
+  @override
+  String get addPhoneScan => 'Сканирайте този код с телефона:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Показва ли телефонът $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Добавяне на телефона';
 }

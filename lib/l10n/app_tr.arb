@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Bir bilgisayarla eşle",
+  "pairWithComputerSub": "Uygulamalar bu telefonu ve bilgisayarı tek gönderen olarak görür.",
+  "pairCheckFingerprint": "Bilgisayarın {fingerprint} gösterdiğini kontrol edin ve orada yanıtlayın.",
+  "devicesPaired": "Telefon ve bilgisayar eşlendi.",
+  "devicesNotPaired": "Telefon ve bilgisayar eşlenmedi.",
+  "notAPairingCode": "Bu bir bilgisayarın eşleme kodu değil.",
+  "alreadyPaired": "Bu telefon zaten eşlenmiş.",
+  "addPhone": "Telefon ekle",
+  "addPhoneScan": "Bu kodu telefonla tarayın:",
+  "addPhoneAsk": "Telefon {fingerprint} gösteriyor mu?",
+  "addPhoneTake": "Telefonu ekle"
 }

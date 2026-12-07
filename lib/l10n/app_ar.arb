@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "الاقتران بحاسوب",
+  "pairWithComputerSub": "ستعدّ التطبيقات هذا الهاتف والحاسوب مُرسِلًا واحدًا.",
+  "pairCheckFingerprint": "تحقّق من أن الحاسوب يعرض {fingerprint}، ثم أجب هناك.",
+  "devicesPaired": "تم اقتران الهاتف والحاسوب.",
+  "devicesNotPaired": "لم يتم اقتران الهاتف والحاسوب.",
+  "notAPairingCode": "هذا ليس رمز اقتران حاسوب.",
+  "alreadyPaired": "هذا الهاتف مقترن بالفعل.",
+  "addPhone": "إضافة هاتف",
+  "addPhoneScan": "امسح هذا الرمز بالهاتف:",
+  "addPhoneAsk": "هل يعرض الهاتف {fingerprint}؟",
+  "addPhoneTake": "إضافة الهاتف"
 }

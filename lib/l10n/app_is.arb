@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Para við tölvu",
+  "pairWithComputerSub": "Forrit sjá þá þennan síma og tölvuna sem einn sendanda.",
+  "pairCheckFingerprint": "Athugaðu að tölvan sýni {fingerprint} og svaraðu þar.",
+  "devicesPaired": "Sími og tölva eru pöruð.",
+  "devicesNotPaired": "Sími og tölva voru ekki pöruð.",
+  "notAPairingCode": "Þetta er ekki pörunarkóði tölvu.",
+  "alreadyPaired": "Þessi sími er þegar paraður.",
+  "addPhone": "Bæta við síma",
+  "addPhoneScan": "Skannaðu þennan kóða með símanum:",
+  "addPhoneAsk": "Sýnir síminn {fingerprint}?",
+  "addPhoneTake": "Bæta símanum við"
 }

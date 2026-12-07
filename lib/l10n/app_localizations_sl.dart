@@ -4013,4 +4013,42 @@ class AppLocalizationsSl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Seznani z računalnikom';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplikacije nato vidijo ta telefon in računalnik kot enega pošiljatelja.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Preverite, da računalnik prikazuje $fingerprint, in odgovorite tam.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon in računalnik sta seznanjena.';
+
+  @override
+  String get devicesNotPaired => 'Telefon in računalnik nista bila seznanjena.';
+
+  @override
+  String get notAPairingCode => 'To ni koda za seznanjanje z računalnikom.';
+
+  @override
+  String get alreadyPaired => 'Ta telefon je že seznanjen.';
+
+  @override
+  String get addPhone => 'Dodaj telefon';
+
+  @override
+  String get addPhoneScan => 'S telefonom skenirajte to kodo:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Ali telefon prikazuje $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Dodaj telefon';
 }

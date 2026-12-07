@@ -3995,4 +3995,42 @@ class AppLocalizationsLv extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Savienot pārī ar datoru';
+
+  @override
+  String get pairWithComputerSub =>
+      'Tad lietotnes redz šo tālruni un datoru kā vienu sūtītāju.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Pārbaudi, vai dators rāda $fingerprint, un atbildi tur.';
+  }
+
+  @override
+  String get devicesPaired => 'Tālrunis un dators ir savienoti pārī.';
+
+  @override
+  String get devicesNotPaired => 'Tālrunis un dators netika savienoti pārī.';
+
+  @override
+  String get notAPairingCode => 'Šis nav datora savienošanas kods.';
+
+  @override
+  String get alreadyPaired => 'Šis tālrunis jau ir savienots pārī.';
+
+  @override
+  String get addPhone => 'Pievienot tālruni';
+
+  @override
+  String get addPhoneScan => 'Skenē šo kodu ar tālruni:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Vai tālrunis rāda $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Pievienot tālruni';
 }

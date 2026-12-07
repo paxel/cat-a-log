@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Asociază cu un computer",
+  "pairWithComputerSub": "Aplicațiile văd atunci acest telefon și computerul ca un singur expeditor.",
+  "pairCheckFingerprint": "Verifică dacă computerul arată {fingerprint}, apoi răspunde acolo.",
+  "devicesPaired": "Telefonul și computerul sunt asociate.",
+  "devicesNotPaired": "Telefonul și computerul nu au fost asociate.",
+  "notAPairingCode": "Acesta nu este un cod de asociere al unui computer.",
+  "alreadyPaired": "Acest telefon este deja asociat.",
+  "addPhone": "Adaugă un telefon",
+  "addPhoneScan": "Scanează acest cod cu telefonul:",
+  "addPhoneAsk": "Telefonul arată {fingerprint}?",
+  "addPhoneTake": "Adaugă telefonul"
 }

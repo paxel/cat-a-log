@@ -3981,4 +3981,44 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Emparelhar com um computador';
+
+  @override
+  String get pairWithComputerSub =>
+      'As apps passam a ver este telemóvel e o computador como um só remetente.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Confirme que o computador mostra $fingerprint e responda lá.';
+  }
+
+  @override
+  String get devicesPaired => 'Telemóvel e computador estão emparelhados.';
+
+  @override
+  String get devicesNotPaired =>
+      'Telemóvel e computador não foram emparelhados.';
+
+  @override
+  String get notAPairingCode =>
+      'Isto não é um código de emparelhamento de um computador.';
+
+  @override
+  String get alreadyPaired => 'Este telemóvel já está emparelhado.';
+
+  @override
+  String get addPhone => 'Adicionar um telemóvel';
+
+  @override
+  String get addPhoneScan => 'Leia este código com o telemóvel:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'O telemóvel mostra $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Adicionar o telemóvel';
 }

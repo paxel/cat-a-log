@@ -4004,4 +4004,42 @@ class AppLocalizationsLt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Susieti su kompiuteriu';
+
+  @override
+  String get pairWithComputerSub =>
+      'Tada programos mato šį telefoną ir kompiuterį kaip vieną siuntėją.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Patikrinkite, ar kompiuteris rodo $fingerprint, ir atsakykite ten.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefonas ir kompiuteris susieti.';
+
+  @override
+  String get devicesNotPaired => 'Telefonas ir kompiuteris nebuvo susieti.';
+
+  @override
+  String get notAPairingCode => 'Tai ne kompiuterio susiejimo kodas.';
+
+  @override
+  String get alreadyPaired => 'Šis telefonas jau susietas.';
+
+  @override
+  String get addPhone => 'Pridėti telefoną';
+
+  @override
+  String get addPhoneScan => 'Nuskaitykite šį kodą telefonu:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Ar telefonas rodo $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Pridėti telefoną';
 }

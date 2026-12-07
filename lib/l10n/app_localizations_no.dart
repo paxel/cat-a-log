@@ -3973,4 +3973,44 @@ class AppLocalizationsNo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Koble til en datamaskin';
+
+  @override
+  String get pairWithComputerSub =>
+      'Apper ser da denne telefonen og datamaskinen som én avsender.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Sjekk at datamaskinen viser $fingerprint, og svar der.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon og datamaskin er koblet sammen.';
+
+  @override
+  String get devicesNotPaired =>
+      'Telefon og datamaskin ble ikke koblet sammen.';
+
+  @override
+  String get notAPairingCode =>
+      'Dette er ikke en tilkoblingskode fra en datamaskin.';
+
+  @override
+  String get alreadyPaired => 'Denne telefonen er allerede koblet til.';
+
+  @override
+  String get addPhone => 'Legg til en telefon';
+
+  @override
+  String get addPhoneScan => 'Skann denne koden med telefonen:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Viser telefonen $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Legg til telefonen';
 }

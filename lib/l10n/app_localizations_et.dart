@@ -3976,4 +3976,42 @@ class AppLocalizationsEt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Seo arvutiga';
+
+  @override
+  String get pairWithComputerSub =>
+      'Rakendused näevad siis seda telefoni ja arvutit ühe saatjana.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Kontrolli, et arvuti näitab $fingerprint, ja vasta seal.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon ja arvuti on seotud.';
+
+  @override
+  String get devicesNotPaired => 'Telefoni ja arvutit ei seotud.';
+
+  @override
+  String get notAPairingCode => 'See pole arvuti sidumiskood.';
+
+  @override
+  String get alreadyPaired => 'See telefon on juba seotud.';
+
+  @override
+  String get addPhone => 'Lisa telefon';
+
+  @override
+  String get addPhoneScan => 'Skanni see kood telefoniga:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Kas telefon näitab $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Lisa telefon';
 }

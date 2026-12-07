@@ -1404,5 +1404,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "pairWithComputer": "Vincular con un ordenador",
+  "pairWithComputerSub": "Las apps verán este teléfono y el ordenador como un solo remitente.",
+  "pairCheckFingerprint": "Comprueba que el ordenador muestra {fingerprint} y responde allí.",
+  "devicesPaired": "El teléfono y el ordenador están vinculados.",
+  "devicesNotPaired": "El teléfono y el ordenador no se vincularon.",
+  "notAPairingCode": "Esto no es un código de vinculación de un ordenador.",
+  "alreadyPaired": "Este teléfono ya está vinculado.",
+  "addPhone": "Añadir un teléfono",
+  "addPhoneScan": "Escanea este código con el teléfono:",
+  "addPhoneAsk": "¿Muestra el teléfono {fingerprint}?",
+  "addPhoneTake": "Añadir el teléfono"
 }

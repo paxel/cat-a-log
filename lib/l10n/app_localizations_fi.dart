@@ -3978,4 +3978,42 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Yhdistä tietokoneeseen';
+
+  @override
+  String get pairWithComputerSub =>
+      'Sovellukset näkevät tämän puhelimen ja tietokoneen silloin yhtenä lähettäjänä.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Tarkista, että tietokone näyttää $fingerprint, ja vastaa siellä.';
+  }
+
+  @override
+  String get devicesPaired => 'Puhelin ja tietokone on yhdistetty.';
+
+  @override
+  String get devicesNotPaired => 'Puhelinta ja tietokonetta ei yhdistetty.';
+
+  @override
+  String get notAPairingCode => 'Tämä ei ole tietokoneen yhdistämiskoodi.';
+
+  @override
+  String get alreadyPaired => 'Tämä puhelin on jo yhdistetty.';
+
+  @override
+  String get addPhone => 'Lisää puhelin';
+
+  @override
+  String get addPhoneScan => 'Skannaa tämä koodi puhelimella:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Näyttääkö puhelin $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Lisää puhelin';
 }

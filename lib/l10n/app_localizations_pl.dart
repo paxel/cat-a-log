@@ -4005,4 +4005,42 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get pairWithComputer => 'Sparuj z komputerem';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplikacje będą wtedy widzieć ten telefon i komputer jako jednego nadawcę.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Sprawdź, czy komputer pokazuje $fingerprint, i odpowiedz tam.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon i komputer są sparowane.';
+
+  @override
+  String get devicesNotPaired => 'Telefon i komputer nie zostały sparowane.';
+
+  @override
+  String get notAPairingCode => 'To nie jest kod parowania komputera.';
+
+  @override
+  String get alreadyPaired => 'Ten telefon jest już sparowany.';
+
+  @override
+  String get addPhone => 'Dodaj telefon';
+
+  @override
+  String get addPhoneScan => 'Zeskanuj ten kod telefonem:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Czy telefon pokazuje $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Dodaj telefon';
 }
