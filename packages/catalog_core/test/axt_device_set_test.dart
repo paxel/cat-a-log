@@ -42,7 +42,7 @@ void main() {
     return (listener, await listener.code.text());
   }
 
-  Future<String> senderOf(CatalogStore store) async {
+  Future<Uint8List> fileOf(CatalogStore store) async {
     final cat = store.createCat('Mimi');
     final written = await writeExportFile(
       store,
@@ -52,9 +52,20 @@ void main() {
       includePrivate: false,
       today: DateTime(2026, 12, 7),
     );
-    final reader = newStore();
-    final preview = await (await openAxtNode(reader)).inspect(written.file);
-    return preview.sender;
+    return written.file;
+  }
+
+  /// Whether an app that took a file of [first] meets [second] as a
+  /// sender it knows.
+  Future<bool> knownAfter(CatalogStore first, CatalogStore second) async {
+    final reader = await openAxtNode(newStore());
+    await reader.apply(
+      await reader.inspect(await fileOf(first)),
+      acceptSender: true,
+      onRecord: (_) async {},
+      currentValue: (_, __) async => null,
+    );
+    return !(await reader.inspect(await fileOf(second))).firstContact;
   }
 
   test('a phone that joins the desk sends as the desk', () async {
@@ -66,7 +77,7 @@ void main() {
 
     expect(await joinAxtSet(phone, code), AxtJoinOutcome.joined);
     expect(phone.axtSeed, seed);
-    expect(await senderOf(phone), await senderOf(desk));
+    expect(await knownAfter(desk, phone), isTrue);
   });
 
   test('a declined join gives the phone a new key', () async {
@@ -77,7 +88,7 @@ void main() {
 
     expect(await joinAxtSet(phone, code), AxtJoinOutcome.rejected);
     expect(phone.axtSeed, isNot(seed));
-    expect(await senderOf(phone), isNot(await senderOf(desk)));
+    expect(await knownAfter(desk, phone), isFalse);
   });
 
   test('a desk that is not reached leaves the key alone', () async {
