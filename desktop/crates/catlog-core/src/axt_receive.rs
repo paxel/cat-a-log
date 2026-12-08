@@ -15,10 +15,10 @@ use std::collections::BTreeMap;
 
 use axt_protocol::examples::PetSex;
 use axt_protocol::{FilePreview, RecordChange, Value};
-use chrono::{Local, NaiveDateTime, TimeDelta, TimeZone, Timelike};
+use chrono::{Local, NaiveDate, NaiveDateTime, TimeDelta, TimeZone, Timelike};
 
 use crate::axt::{open_axt_node, types};
-use crate::axt_records::{axt_date_of, int_field, new_uuid, wall_clock_of, weekday_of};
+use crate::axt_records::{axt_date_of, int_field, local_of, new_uuid, wall_clock_of, weekday_of};
 use crate::chores::Hhmm;
 use crate::fields::{FieldScope, FieldType, IdDisplay};
 use crate::moments::cause;
@@ -832,10 +832,12 @@ pub fn apply_receive(
                     None => skipped.push(ch.id.clone()),
                 }
             }
-            // Parents last: a Mother may come after her kittens in the file.
+            // Parents and stays last: a Mother may come after her kittens
+            // in the file, and the Places after the Pets.
             for ch in &changes {
                 if ch.type_name.as_deref() == Some(types::PET) {
                     take_parents(c, ch)?;
+                    take_stays(c, ch)?;
                 }
             }
             Ok(())
@@ -1198,6 +1200,65 @@ fn take_person(c: &mut Catalog, ch: &RecordChange, value: &Value) -> Result<Opti
         first_of(value, "emails", "address").as_deref(),
     )?;
     Ok(Some(clowder))
+}
+
+/// A received day as an entry date: 00:00 of it on this device's clock.
+fn received_day(value: Option<&Value>) -> Option<(NaiveDate, String)> {
+    let day = wall_clock_of(value?)?.date();
+    Some((day, utc_of(day.and_hms_opt(0, 0, 0)?)?))
+}
+
+/// The stays of a received Pet, from its relations of kind
+/// `axt.located_at` to Places taken from the same app, become Moves of its
+/// Cat on their days; a Move the Cat already has on that day is not made
+/// twice (cat-1046).
+fn take_stays(c: &mut Catalog, ch: &RecordChange) -> Result<()> {
+    let (Some(value), Some(cat)) = (&ch.value, link_of(c, &ch.sender, &ch.id)?) else {
+        return Ok(());
+    };
+    if c.is_deleted(&cat)? {
+        return Ok(());
+    }
+    let mut stays = Vec::new();
+    for (relation, id) in own_relations(value, Some("axt.located_at")) {
+        let Some(clowder) = link_of(c, &ch.sender, &id)? else {
+            continue;
+        };
+        if c.is_deleted(&clowder)? {
+            continue;
+        }
+        let Some(start) = received_day(relation.field("start")) else {
+            continue;
+        };
+        stays.push((clowder, start, received_day(relation.field("end"))));
+    }
+    stays.sort_by_key(|s| s.1.0);
+    let has = |c: &Catalog, clowder: Option<&str>, day: NaiveDate| -> Result<bool> {
+        for e in c.field_history(&cat, keys::CLOWDER, false)? {
+            let value = match &e.value {
+                Some(v) => Some(c.resolve_entity(v)?),
+                None => None,
+            };
+            if local_of(&e.date).map(|t| t.date()) == Some(day) && value.as_deref() == clowder {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    };
+    for (i, (clowder, (start, start_iso), end)) in stays.iter().enumerate() {
+        if !has(c, Some(clowder), *start)? {
+            c.append_at(&cat, keys::CLOWDER, Some(clowder), Some(start_iso), false)?;
+        }
+        // A stay that ended without another one beginning that day left
+        // the Cat with no Clowder.
+        if let Some((end, end_iso)) = end {
+            let next = stays.get(i + 1).map(|n| n.1.0);
+            if next != Some(*end) && !has(c, None, *end)? {
+                c.append_at(&cat, keys::CLOWDER, None, Some(end_iso), false)?;
+            }
+        }
+    }
+    Ok(())
 }
 
 /// The Mother and Father of a received Pet, from its relations of kind
@@ -1736,6 +1797,92 @@ mod tests {
             p.keeper.current(&own, "f:responsible").unwrap().as_deref(),
             Some("Max Weber")
         );
+    }
+
+    #[test]
+    fn received_stays_become_the_moves_of_the_cat_once() {
+        let mut p = pair();
+        let foster = format!("clowder:{}", new_uuid().unwrap());
+        let forever = format!("clowder:{}", new_uuid().unwrap());
+        p.sender.create_clowder(&foster, "Foster home").unwrap();
+        p.sender.create_clowder(&forever, "Forever home").unwrap();
+        let mimi = p.mimi.clone();
+        p.sender
+            .append_at(
+                &mimi,
+                "clowder",
+                Some(&foster),
+                Some(&local_iso(2026, 3, 1)),
+                false,
+            )
+            .unwrap();
+        p.sender
+            .append_at(
+                &mimi,
+                "clowder",
+                Some(&forever),
+                Some(&local_iso(2026, 6, 15)),
+                false,
+            )
+            .unwrap();
+        let file = p.file(&p.share(ShareKinds::default()));
+        p.receive(&file);
+        let cat = p.only_cat();
+        let homes: BTreeMap<String, String> = p
+            .keeper
+            .clowders()
+            .unwrap()
+            .into_iter()
+            .map(|c| (c.name, c.id))
+            .collect();
+        assert_eq!(
+            p.keeper.current(&cat, "clowder").unwrap(),
+            homes.get("Forever home").cloned()
+        );
+        let moves = |k: &Catalog| {
+            let mut m: Vec<_> = k
+                .field_history(&cat, "clowder", false)
+                .unwrap()
+                .into_iter()
+                .map(|e| (e.value, local_of(&e.date).map(|t| t.date())))
+                .collect();
+            m.reverse();
+            m
+        };
+        assert_eq!(
+            moves(&p.keeper),
+            [
+                (homes.get("Foster home").cloned(), Some(day(2026, 3, 1))),
+                (homes.get("Forever home").cloned(), Some(day(2026, 6, 15))),
+            ]
+        );
+        let file = p.file(&p.share(ShareKinds::default()));
+        p.receive(&file);
+        assert_eq!(moves(&p.keeper).len(), 2);
+    }
+
+    #[test]
+    fn a_stay_that_ended_with_no_new_home_makes_the_cat_a_stray() {
+        let mut p = pair();
+        let foster = format!("clowder:{}", new_uuid().unwrap());
+        p.sender.create_clowder(&foster, "Foster home").unwrap();
+        let mimi = p.mimi.clone();
+        p.sender
+            .append_at(
+                &mimi,
+                "clowder",
+                Some(&foster),
+                Some(&local_iso(2026, 3, 1)),
+                false,
+            )
+            .unwrap();
+        p.sender
+            .append_at(&mimi, "clowder", None, Some(&local_iso(2026, 9, 1)), false)
+            .unwrap();
+        let file = p.file(&p.share(ShareKinds::default()));
+        p.receive(&file);
+        let cat = p.only_cat();
+        assert_eq!(p.keeper.current(&cat, "clowder").unwrap(), None);
     }
 
     #[test]

@@ -393,6 +393,36 @@ pub fn stays_of(catalog: &Catalog, cat: &str) -> Result<Vec<Stay>> {
     Ok(kept)
 }
 
+/// The start of the keeper's calendar day of an entry's date.
+fn day_of(date: &str) -> Option<AxtDateTime> {
+    local_of(date)
+        .and_then(|t| t.date().and_hms_opt(0, 0, 0))
+        .map(floating_date_time)
+}
+
+/// The relations of kind `axt.located_at` from the Pet of `cat` to the
+/// Places of its Clowders, one per stay (cat-1046).
+pub fn located_at_relations(catalog: &Catalog, cat: &str) -> Result<Vec<AxtRelation>> {
+    let mut relations = Vec::new();
+    for s in stays_of(catalog, cat)? {
+        relations.push(AxtRelation {
+            id: axt_id_of(&format!("relation:stay:{cat}:{}", s.key)),
+            kind: "axt.located_at".into(),
+            target: AxtRelationTarget::RelationRecordTarget(AxtRelationRecordTarget {
+                id: axt_id_of(&s.clowder),
+                sender: None,
+                r#type: types::PLACE.into(),
+                text: catalog.current(&s.clowder, keys::NAME)?.unwrap_or_default(),
+            }),
+            note: String::new(),
+            start: day_of(&s.start),
+            end: s.end.as_deref().and_then(day_of),
+            attributes: BTreeMap::new(),
+        });
+    }
+    Ok(relations)
+}
+
 /// The Places of the Clowders the Cats `cats` lived in, with their
 /// responsible persons (cat-1044).
 pub fn place_records(
@@ -628,7 +658,10 @@ pub fn pet_value(
         birthday: birth.map(axt_date_of),
         microchip: field("chipid")?.unwrap_or_default(),
         notes: field("remarks")?.unwrap_or_default(),
-        relations: parent_relations(catalog, cat, include_private)?,
+        relations: parent_relations(catalog, cat, include_private)?
+            .into_iter()
+            .chain(located_at_relations(catalog, cat)?)
+            .collect(),
         extensions: if with_fields {
             vec![cat_fields_extension(catalog, cat, include_private)?]
         } else {
@@ -1164,6 +1197,32 @@ pub(crate) mod tests {
                 (types::PLACE, axt_id_of(&forever)),
                 (types::PERSON, person_id_of(&forever)),
             ]
+        );
+    }
+
+    #[test]
+    fn each_stay_is_one_located_at_relation_from_move_in_to_move_out() {
+        let (_d, mut c) = catalog();
+        let foster = home(&mut c, "Foster home");
+        let forever = home(&mut c, "Forever home");
+        let mimi = cat(&mut c, "Mimi");
+        c.move_cat(&mimi, Some(&foster)).unwrap();
+        c.move_cat(&mimi, Some(&forever)).unwrap();
+        let relations = located_at_relations(&c, &mimi).unwrap();
+        assert_eq!(relations.len(), 2);
+        assert!(relations.iter().all(|r| r.kind == "axt.located_at"));
+        let AxtRelationTarget::RelationRecordTarget(target) = &relations[0].target else {
+            panic!("a record target");
+        };
+        assert_eq!(target.id, axt_id_of(&foster));
+        assert_eq!(target.r#type, types::PLACE);
+        assert!(relations[0].start.is_some() && relations[0].end.is_some());
+        assert!(relations[1].end.is_none());
+        let start = relations[0].start.as_ref().unwrap();
+        assert_eq!((start.hour, start.minute), (0, 0));
+        assert_eq!(
+            pet_value(&c, &mimi, false, false).unwrap().relations.len(),
+            2
         );
     }
 
