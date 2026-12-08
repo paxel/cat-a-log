@@ -22,6 +22,7 @@ frames: reused
 Added
 • Shares with apps: send cats to other apps as AXT files
 • Choose per app what goes along: appointments, values, chores, photos
+• Clowders, mother and father, and where a cat lived go along
 • Open an AXT file from another app, see what it brings, take it or block the app
 • Undo what a file brought, in one tap
 • Pair the phone with cat(a)log on a computer, so apps see one sender
@@ -32,6 +33,7 @@ Added
 Neu
 • Teilen mit Apps: Katzen als AXT-Dateien an andere Apps senden
 • Pro App wählen, was mitgeht: Termine, Messwerte, Aufgaben, Fotos
+• Kolonien, Mutter und Vater, und wo eine Katze lebte, gehen mit
 • AXT-Datei einer anderen App öffnen, sehen, was sie bringt, übernehmen oder die App blockieren
 • Rückgängig machen, was eine Datei brachte, mit einem Tipp
 • Telefon mit cat(a)log auf einem Computer koppeln, damit Apps einen Absender sehen
@@ -41,18 +43,18 @@ Neu
 
 <!-- block id=appstore_whatsnew_en limit=4000 lang=en title="What's New, English" where="Version information" -->
 ```
-Shares with apps, a new page under Sync, sends cats to other apps as AXT files, an open format other pet and vet apps can read. Every app you share with keeps its own choice: which cats, and whether appointments, measured values, chores, photos and all other fields go along; private data only when you switch it on. Send file writes the file and hands it on. On a cat's page, Share with an app ticks the cat into a share, or writes an AXT file for any app.
+Shares with apps, a new page under Sync, sends cats to other apps as AXT files, an open format other pet and vet apps can read. Every app you share with keeps its own choice: which cats, and whether appointments, measured values, chores, photos and all other fields go along; private data only when you switch it on. The clowders a cat lived in go along with their responsible person, and so do its mother and father and each of its moves. Send file writes the file and hands it on. On a cat's page, Share with an app ticks the cat into a share, or writes an AXT file for any app.
 
-An AXT file from another app opens in cat(a)log, from a messenger, a mail or Files. Before anything is taken, a preview shows what it brings: each cat in it becomes a new cat or updates one you pick, each value goes to a field you pick or is left out. A file from an app that never sent you one asks you to accept the app first; Block this app keeps its files out, and Shares with apps lets it back in. Afterwards Undo takes back everything the file brought, and a cat the app later withdraws leaves your catalog again, unless someone wrote on it in the meantime.
+An AXT file from another app opens in cat(a)log, from a messenger, a mail or Files. Before anything is taken, a preview shows what it brings: each cat in it becomes a new cat or updates one you pick, each value goes to a field you pick or is left out, each clowder becomes a new clowder or updates one you pick. A file from an app that never sent you one asks you to accept the app first; Block this app keeps its files out, and Shares with apps lets it back in. Afterwards Undo takes back everything the file brought, and a cat the app later withdraws leaves your catalog again, unless someone wrote on it in the meantime.
 
 Pair with a computer, at the end of Shares with apps, scans the code cat(a)log shows on a computer. Once the number the phone shows is confirmed there, other apps see the phone and the computer as one sender.
 ```
 
 <!-- block id=appstore_whatsnew_de limit=4000 lang=de title="Neue Funktionen, Deutsch" where="Version information" -->
 ```
-Teilen mit Apps, eine neue Seite unter Sync, schickt Katzen als AXT-Dateien an andere Apps, ein offenes Format, das andere Tier- und Tierarzt-Apps lesen können. Jede App, mit der du teilst, behält ihre eigene Wahl: welche Katzen, und ob Termine, Messwerte, Aufgaben, Fotos und alle anderen Felder mitgehen; private Daten nur, wenn du es einschaltest. Datei senden schreibt die Datei und reicht sie weiter. Auf der Seite einer Katze hakt Mit einer App teilen die Katze in eine Freigabe ein oder schreibt eine AXT-Datei für jede App.
+Teilen mit Apps, eine neue Seite unter Sync, schickt Katzen als AXT-Dateien an andere Apps, ein offenes Format, das andere Tier- und Tierarzt-Apps lesen können. Jede App, mit der du teilst, behält ihre eigene Wahl: welche Katzen, und ob Termine, Messwerte, Aufgaben, Fotos und alle anderen Felder mitgehen; private Daten nur, wenn du es einschaltest. Die Kolonien, in denen eine Katze lebte, gehen mit ihrer verantwortlichen Person mit, ebenso ihre Mutter und ihr Vater und jeder ihrer Umzüge. Datei senden schreibt die Datei und reicht sie weiter. Auf der Seite einer Katze hakt Mit einer App teilen die Katze in eine Freigabe ein oder schreibt eine AXT-Datei für jede App.
 
-Eine AXT-Datei einer anderen App öffnet sich in cat(a)log, aus einem Messenger, einer Mail oder Dateien. Bevor etwas übernommen wird, zeigt eine Vorschau, was sie bringt: jede Katze darin wird eine neue Katze oder aktualisiert eine, die du wählst, jeder Wert geht in ein Feld, das du wählst, oder wird weggelassen. Eine Datei von einer App, die dir noch nie eine geschickt hat, fragt erst, ob du die App annimmst; Diese App blockieren hält ihre Dateien fern, und Teilen mit Apps lässt sie wieder herein. Danach nimmt Rückgängig alles zurück, was die Datei brachte, und eine Katze, die die App später zurückzieht, verlässt deinen Katalog wieder, außer jemand hat seitdem etwas eingetragen.
+Eine AXT-Datei einer anderen App öffnet sich in cat(a)log, aus einem Messenger, einer Mail oder Dateien. Bevor etwas übernommen wird, zeigt eine Vorschau, was sie bringt: jede Katze darin wird eine neue Katze oder aktualisiert eine, die du wählst, jeder Wert geht in ein Feld, das du wählst, oder wird weggelassen, jede Kolonie wird eine neue Kolonie oder aktualisiert eine, die du wählst. Eine Datei von einer App, die dir noch nie eine geschickt hat, fragt erst, ob du die App annimmst; Diese App blockieren hält ihre Dateien fern, und Teilen mit Apps lässt sie wieder herein. Danach nimmt Rückgängig alles zurück, was die Datei brachte, und eine Katze, die die App später zurückzieht, verlässt deinen Katalog wieder, außer jemand hat seitdem etwas eingetragen.
 
 Mit einem Computer koppeln, am Ende von Teilen mit Apps, scannt den Code, den cat(a)log auf einem Computer zeigt. Sobald dort die Zahl bestätigt ist, die das Telefon zeigt, sehen andere Apps Telefon und Computer als einen Absender.
 ```
@@ -67,6 +69,7 @@ What to test
 • Open that file from the messenger or Files on a second phone: check the preview offers a new cat or one of yours, Accept and take, then Undo in the summary.
 • Open a file from the same sender again after changing the cat on the first phone; check only the change arrives.
 • Block the app from the preview, then unblock it under Shares with apps.
+• Send a kitten with its mother, from a clowder with a responsible person, that moved once; check the receiving phone gets the clowder, the person, the mother and both moves.
 • On the desk app open Shares with apps and Add a phone; on the phone tap Pair with a computer, scan the code, compare the numbers, then Add the phone on the desk.
 
 Known
