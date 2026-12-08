@@ -188,6 +188,40 @@ pub fn relation_to_pet(catalog: &Catalog, holder: &str, cat: &str) -> Result<Axt
     })
 }
 
+/// The relations of kind `axt.parent` from the Pet of `cat` to the Pets of
+/// its Mother and Father, with their `role` (cat-1045).
+pub fn parent_relations(
+    catalog: &Catalog,
+    cat: &str,
+    include_private: bool,
+) -> Result<Vec<AxtRelation>> {
+    let mut relations = Vec::new();
+    for role in ["mother", "father"] {
+        let Some(parent) = shared(catalog, cat, &keys::user_field(role), include_private)? else {
+            continue;
+        };
+        let parent = catalog.resolve_entity(&parent)?;
+        if catalog.is_deleted(&parent)? {
+            continue;
+        }
+        relations.push(AxtRelation {
+            id: axt_id_of(&format!("relation:parent:{cat}:{role}")),
+            kind: "axt.parent".into(),
+            target: AxtRelationTarget::RelationRecordTarget(AxtRelationRecordTarget {
+                id: axt_id_of(&parent),
+                sender: None,
+                r#type: types::PET.into(),
+                text: catalog.current(&parent, keys::NAME)?.unwrap_or_default(),
+            }),
+            note: String::new(),
+            start: None,
+            end: None,
+            attributes: BTreeMap::from([("role".to_owned(), role.to_owned())]),
+        });
+    }
+    Ok(relations)
+}
+
 /// The ids in order, each once, resolved to their canonical entity.
 fn canonical_ids(catalog: &Catalog, ids: &[String]) -> Result<Vec<String>> {
     let mut out: Vec<String> = Vec::new();
@@ -204,8 +238,8 @@ fn canonical_ids(catalog: &Catalog, ids: &[String]) -> Result<Vec<String>> {
 
 /// The Cat Fields that go into [`CAT_FIELDS_TYPE`]: every Field of Cats
 /// that the Pet does not hold itself, apart from Unit Values (they
-/// travel as Measurements) and links to other Cats (they wait for AXT's
-/// relation kinds, cat-1045).
+/// travel as Measurements) and links to other Cats (Mother and Father
+/// go as relations, cat-1045).
 pub fn extension_fields(catalog: &Catalog) -> Result<Vec<FieldDef>> {
     Ok(catalog
         .field_defs(Some(FieldScope::Cat))?
@@ -390,7 +424,7 @@ pub fn pet_value(
         birthday: birth.map(axt_date_of),
         microchip: field("chipid")?.unwrap_or_default(),
         notes: field("remarks")?.unwrap_or_default(),
-        relations: Vec::new(),
+        relations: parent_relations(catalog, cat, include_private)?,
         extensions: if with_fields {
             vec![cat_fields_extension(catalog, cat, include_private)?]
         } else {
@@ -835,6 +869,38 @@ pub(crate) mod tests {
             pet_value(&c, &mimi, true, false).unwrap().microchip,
             "276098106543210"
         );
+    }
+
+    #[test]
+    fn mother_and_father_go_as_parent_relations_with_their_role() {
+        let (_d, mut c) = catalog();
+        let mama = cat(&mut c, "Mama");
+        let papa = cat(&mut c, "Papa");
+        let kitten = cat(&mut c, "Kitten");
+        c.append(&kitten, "f:mother", Some(&mama)).unwrap();
+        c.append(&kitten, "f:father", Some(&papa)).unwrap();
+        let relations = pet_value(&c, &kitten, false, false).unwrap().relations;
+        assert_eq!(relations.len(), 2);
+        let roles: Vec<_> = relations
+            .iter()
+            .map(|r| (r.kind.as_str(), r.attributes.get("role").cloned()))
+            .collect();
+        assert_eq!(
+            roles,
+            [
+                ("axt.parent", Some("mother".to_owned())),
+                ("axt.parent", Some("father".to_owned()))
+            ]
+        );
+        let AxtRelationTarget::RelationRecordTarget(target) = &relations[0].target else {
+            panic!("a record target");
+        };
+        assert_eq!(target.id, axt_id_of(&mama));
+        assert_eq!(target.text, "Mama");
+
+        c.set_field_private(&kitten, "f:mother", true).unwrap();
+        assert_eq!(parent_relations(&c, &kitten, false).unwrap().len(), 1);
+        assert_eq!(parent_relations(&c, &kitten, true).unwrap().len(), 2);
     }
 
     #[test]

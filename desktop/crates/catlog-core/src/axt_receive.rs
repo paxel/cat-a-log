@@ -153,11 +153,21 @@ fn is_true(value: &Value, name: &str) -> bool {
 /// `value` point at. The decoder gives a relation's target as the
 /// union's branch; a value built by hand may give the plain record.
 pub fn related_record_ids(value: &Value) -> Vec<String> {
+    own_relations(value, None)
+        .into_iter()
+        .map(|(_, id)| id)
+        .collect()
+}
+
+/// The relations of `value`, of `kind` when given, whose target is a
+/// record of the same sender, each with that record's id.
+fn own_relations<'a>(value: &'a Value, kind: Option<&str>) -> Vec<(&'a Value, String)> {
     let Some(Value::Array(relations)) = value.field("relations") else {
         return Vec::new();
     };
     relations
         .iter()
+        .filter(|r| kind.is_none_or(|k| text_of(r, "kind") == Some(k)))
         .filter_map(|r| {
             let target = match r.field("target")? {
                 Value::Union { branch, value, .. } if branch == "axt.RelationRecordTarget" => {
@@ -169,7 +179,7 @@ pub fn related_record_ids(value: &Value) -> Vec<String> {
             if !matches!(target.field("sender"), None | Some(Value::Null)) {
                 return None;
             }
-            text_of(target, "id").map(String::from)
+            text_of(target, "id").map(|id| (r, id.to_owned()))
         })
         .collect()
 }
@@ -775,6 +785,12 @@ pub fn apply_receive(
                     None => skipped.push(ch.id.clone()),
                 }
             }
+            // Parents last: a Mother may come after her kittens in the file.
+            for ch in &changes {
+                if ch.type_name.as_deref() == Some(types::PET) {
+                    take_parents(c, ch)?;
+                }
+            }
             Ok(())
         })?;
         Ok(true)
@@ -989,6 +1005,41 @@ fn take_pet(
         }
     }
     Ok(cat)
+}
+
+/// The Mother and Father of a received Pet, from its relations of kind
+/// `axt.parent` whose role is `mother` or `father` and whose Pet was taken
+/// from the same app (cat-1045).
+fn take_parents(c: &mut Catalog, ch: &RecordChange) -> Result<()> {
+    let (Some(value), Some(cat)) = (&ch.value, link_of(c, &ch.sender, &ch.id)?) else {
+        return Ok(());
+    };
+    if c.is_deleted(&cat)? {
+        return Ok(());
+    }
+    for (relation, id) in own_relations(value, Some("axt.parent")) {
+        let role = match relation.field("attributes") {
+            Some(Value::Map(a)) => match a.get("role") {
+                Some(Value::String(r)) => r.as_str(),
+                _ => continue,
+            },
+            _ => continue,
+        };
+        if role != "mother" && role != "father" {
+            continue;
+        }
+        let Some(parent) = link_of(c, &ch.sender, &id)? else {
+            continue;
+        };
+        if parent == cat || c.is_deleted(&parent)? {
+            continue;
+        }
+        let field = keys::user_field(role);
+        if c.current(&cat, &field)?.as_deref() != Some(parent.as_str()) {
+            c.append(&cat, &field, Some(&parent))?;
+        }
+    }
+    Ok(())
 }
 
 fn take_measurement(
@@ -1422,6 +1473,52 @@ mod tests {
             measurements: true,
             ..ShareKinds::default()
         }
+    }
+
+    #[test]
+    fn a_kitten_gets_its_mother_and_father_of_the_same_file() {
+        let mut p = pair();
+        let mama = format!("cat:{}", new_uuid().unwrap());
+        let papa = format!("cat:{}", new_uuid().unwrap());
+        p.sender.create_cat(&mama, "Mama", None, "cat").unwrap();
+        p.sender.create_cat(&papa, "Papa", None, "cat").unwrap();
+        p.sender.append(&p.mimi, "f:mother", Some(&mama)).unwrap();
+        p.sender.append(&p.mimi, "f:father", Some(&papa)).unwrap();
+        let mut share = p.share(ShareKinds::default());
+        // The kitten comes first: its parents are taken after it.
+        share.cats = vec![p.mimi.clone(), mama, papa];
+        let file = p.file(&share);
+        p.receive(&file);
+        let named = |name: &str| {
+            p.keeper
+                .cats(None)
+                .unwrap()
+                .into_iter()
+                .find(|c| c.name == name)
+                .unwrap()
+                .id
+        };
+        let kitten = named("Mimi");
+        assert_eq!(
+            p.keeper.current(&kitten, "f:mother").unwrap(),
+            Some(named("Mama"))
+        );
+        assert_eq!(
+            p.keeper.current(&kitten, "f:father").unwrap(),
+            Some(named("Papa"))
+        );
+    }
+
+    #[test]
+    fn a_parent_that_never_came_is_left_out() {
+        let mut p = pair();
+        let mama = format!("cat:{}", new_uuid().unwrap());
+        p.sender.create_cat(&mama, "Mama", None, "cat").unwrap();
+        p.sender.append(&p.mimi, "f:mother", Some(&mama)).unwrap();
+        let file = p.file(&p.share(ShareKinds::default()));
+        p.receive(&file);
+        let kitten = p.only_cat();
+        assert_eq!(p.keeper.current(&kitten, "f:mother").unwrap(), None);
     }
 
     #[test]
