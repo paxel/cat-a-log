@@ -116,11 +116,18 @@ void main() {
     expect(find.text('What goes along'), findsOneWidget);
   });
 
-  Future<ReceivePlan> planFrom(WidgetTester tester, CatalogStore keeper) async {
+  Future<ReceivePlan> planFrom(
+    WidgetTester tester,
+    CatalogStore keeper, {
+    String? home,
+  }) async {
     final plan = await tester.runAsync(() async {
       final sender = CatalogStore.inMemory()..author = 'Vet';
       try {
-        final mimi = sender.createCat('Mimi');
+        final mimi = sender.createCat(
+          'Mimi',
+          clowderId: home == null ? null : sender.createClowder(home),
+        );
         sender.append(mimi, 'f:weight', '3200', date: DateTime(2026, 9, 1));
         final node = await openAxtNode(keeper);
         final hex = node.publicKey
@@ -194,6 +201,24 @@ void main() {
     await tester.tap(find.text('Accept and take'));
     await tester.pumpAndSettle();
     expect(taken, isTrue);
+  });
+
+  testWidgets('the preview lists a received home and takes a choice', (
+    tester,
+  ) async {
+    final keeper = newStore();
+    final own = keeper.createClowder('Shelter');
+    final plan = await planFrom(tester, keeper, home: 'Foster home Weber');
+    await pump(tester, AxtPreviewScreen(store: keeper, plan: plan));
+    expect(find.text('Clowders'), findsOneWidget);
+    expect(find.text('New clowder'), findsOneWidget);
+
+    await tester.tap(find.text('Foster home Weber'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Shelter').last);
+    await tester.pumpAndSettle();
+    expect(plan.placeChoice.values.single, own);
+    expect(find.text('Updates Shelter'), findsOneWidget);
   });
 
   testWidgets('blocking from the preview drops the app', (tester) async {
