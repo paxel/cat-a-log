@@ -7,6 +7,8 @@ import 'package:crypto/crypto.dart';
 import '../fields.dart';
 import '../partial_date.dart';
 import '../store.dart';
+import 'axt_node.dart';
+import 'axt_values.dart';
 
 /// The name of cat(a)log's extension of a Pet: the catalog's own Fields.
 const catFieldsType = 'catlog.v1.CatFields';
@@ -48,8 +50,8 @@ const petFieldSlugs = {
 
 /// The Cat Fields that go into [catFieldsType]: every Field of Cats that
 /// the Pet does not hold itself, apart from Unit Values (they travel as
-/// Measurements) and links to other Cats (they wait for AXT's relation
-/// kinds, cat-1045).
+/// Measurements) and links to other Cats (Mother and Father go as
+/// relations, cat-1045).
 List<FieldDef> extensionFields(CatalogStore store) => [
       for (final def in store.fieldDefs(scope: FieldScope.cat))
         if (!petFieldSlugs.contains(def.slug) &&
@@ -171,12 +173,33 @@ Map<String, Object?> petValue(
         : {'year': birth.year, 'month': birth.month, 'day': birth.day},
     'microchip': field('chipid') ?? '',
     'notes': field('remarks') ?? '',
-    'relations': <Object?>[],
+    'relations': parentRelations(store, catId, includePrivate: includePrivate),
     'extensions': [
       if (withFields) catFieldsExtension(store, catId, includePrivate),
     ],
   };
 }
+
+/// The relations of kind `axt.parent` from the Pet of [catId] to the Pets
+/// of its Mother and Father, with their `role` (cat-1045).
+List<Map<String, Object?>> parentRelations(
+  CatalogStore store,
+  String catId, {
+  required bool includePrivate,
+}) =>
+    [
+      for (final role in const ['mother', 'father'])
+        if (_shared(store, catId, Keys.userField(role), includePrivate)
+            case final parent?)
+          if (!store.isDeleted(store.resolveEntity(parent)))
+            relationTo('parent:$catId:$role',
+                kind: 'axt.parent',
+                id: axtIdOf(store.resolveEntity(parent)),
+                type: AxtTypes.pet,
+                text:
+                    store.current(store.resolveEntity(parent), Keys.name) ?? '',
+                attributes: {'role': role}),
+    ];
 
 /// The extension [catFieldsType] of the Cat [catId], as an `axt.Extension`.
 Map<String, Object?> catFieldsExtension(

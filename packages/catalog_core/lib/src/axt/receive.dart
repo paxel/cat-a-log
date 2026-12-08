@@ -410,6 +410,10 @@ Future<ReceiveResult> applyReceive(
           touched.add(done);
         }
       }
+      // Parents last: a Mother may come after her kittens in the file.
+      for (final c in changes) {
+        if (c.type == AxtTypes.pet) _takeParents(store, c);
+      }
     });
     return applied;
   });
@@ -641,6 +645,33 @@ String? _takePerson(
   _setOn(store, clowder, Keys.userField('email'),
       _firstOf(value['emails'], 'address'));
   return clowder;
+}
+
+/// The Mother and Father of a received Pet, from its relations of kind
+/// `axt.parent` whose role is `mother` or `father` and whose Pet was taken
+/// from the same app (cat-1045).
+void _takeParents(CatalogStore store, RecordChange c) {
+  final cat = linkOf(store, c.sender, c.id);
+  final relations = c.value?['relations'];
+  if (cat == null || store.isDeleted(cat) || relations is! List) return;
+  for (final r in relations) {
+    if (r is! Map<String, Object?> || r['kind'] != 'axt.parent') continue;
+    final role = switch (r['attributes']) {
+      final Map<String, Object?> a => a['role'],
+      _ => null,
+    };
+    if (role != 'mother' && role != 'father') continue;
+    final target = switch (r['target']) {
+      final Branch t => t.value,
+      final Object? t => t,
+    };
+    if (target is! Map<String, Object?> || target['sender'] != null) continue;
+    final id = target['id'];
+    if (id is! String) continue;
+    final parent = linkOf(store, c.sender, id);
+    if (parent == null || parent == cat || store.isDeleted(parent)) continue;
+    _setOn(store, cat, Keys.userField('$role'), parent);
+  }
 }
 
 String? _takeMeasurement(CatalogStore store, ReceivePlan plan, RecordChange c,
