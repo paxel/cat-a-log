@@ -4802,7 +4802,9 @@ mod tests {
     fn the_desk_shows_a_join_code_for_a_phone_until_stopped() {
         let dir = tempfile::tempdir().unwrap();
         let mut ada = app(&dir.path().join("ada"), "en", true);
-        ada.shares_page.bind = Some(std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST));
+        // AXT refuses a join on the loopback since axt-protocol 0.5.0.
+        ada.shares_page.bind = catlog_core::lan::lan_address().map(std::net::IpAddr::V4);
+        assert!(ada.shares_page.bind.is_some(), "a LAN address for the join");
         ada.shares_page.poll_every = Some(Duration::from_secs(5));
         let mut h = harness(ada);
         h.run();

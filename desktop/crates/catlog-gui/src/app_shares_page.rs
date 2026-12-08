@@ -48,8 +48,7 @@ pub struct SharesPage {
     asking: Option<String>,
     /// The keeper answered; the phone's end is awaited.
     answered: bool,
-    /// The address to listen on instead of the LAN one; tests use the
-    /// loopback.
+    /// The address to listen on instead of the LAN one.
     pub bind: Option<IpAddr>,
     /// How often the phone's steps are looked for while pairing. A delay
     /// under the harness's frame time counts as immediate there, so tests

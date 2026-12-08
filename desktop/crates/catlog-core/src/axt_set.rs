@@ -298,11 +298,17 @@ mod tests {
         })
     }
 
+    /// This machine's LAN address: AXT refuses a join on the loopback
+    /// since axt-protocol 0.5.0.
+    fn here() -> IpAddr {
+        IpAddr::V4(crate::lan::lan_address().expect("a LAN address for the join"))
+    }
+
     #[test]
     fn a_phone_the_keeper_takes_joins_the_desk() {
         let (_d, desk) = catalog();
         let (_p, handset) = catalog();
-        let join = PhoneJoin::start(&desk, IpAddr::V4(Ipv4Addr::LOCALHOST)).unwrap();
+        let join = PhoneJoin::start(&desk, here()).unwrap();
         assert!(QrPayload::parse(join.code()).unwrap().join);
         let events = phone(&handset, join.code());
         let JoinStep::Asking(fingerprint) = step(&join) else {
@@ -326,7 +332,7 @@ mod tests {
     fn a_declined_phone_is_not_paired() {
         let (_d, desk) = catalog();
         let (_p, handset) = catalog();
-        let join = PhoneJoin::start(&desk, IpAddr::V4(Ipv4Addr::LOCALHOST)).unwrap();
+        let join = PhoneJoin::start(&desk, here()).unwrap();
         let events = phone(&handset, join.code());
         assert!(matches!(step(&join), JoinStep::Asking(_)));
         join.answer(false);
@@ -341,7 +347,7 @@ mod tests {
     #[test]
     fn stopping_before_a_phone_came_ends_the_wait() {
         let (_d, desk) = catalog();
-        let join = PhoneJoin::start(&desk, IpAddr::V4(Ipv4Addr::LOCALHOST)).unwrap();
+        let join = PhoneJoin::start(&desk, here()).unwrap();
         let address = join.address;
         drop(join);
         thread::sleep(Duration::from_millis(500));
