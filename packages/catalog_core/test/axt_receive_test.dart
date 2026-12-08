@@ -212,6 +212,52 @@ void main() {
     expect(keeper.cats().single.id, cat);
   });
 
+  test('a withdrawn Pet takes its values, appointments, chores and photos',
+      () async {
+    sender.createAppointment(Appointment(
+      id: '',
+      entity: mimi,
+      date: DateTime(2026, 12, 20),
+      title: 'Vaccination',
+      notes: '',
+      alert: AppointmentAlert.none,
+    ));
+    sender.createChore(Chore(
+      id: '',
+      entity: mimi,
+      title: 'Drops',
+      schedule: const ChoreSchedule.weekdays({DateTime.monday}),
+      start: DateTime(2026, 12, 1),
+    ));
+    sender.addImage(mimi,
+        Uint8List.fromList(img.encodeJpg(img.Image(width: 4, height: 4))));
+    final share = await shareTo(
+        keeper,
+        const ShareKinds(
+            appointments: true, tasks: true, photos: true, measurements: true));
+    await receive(await fileFor(share));
+    final cat = keeper.cats().single.id;
+    expect(keeper.current(cat, 'f:weight'), '3200');
+
+    await receive(await fileFor(share.copyWith(cats: [])));
+    expect(keeper.current(cat, 'f:weight'), isNull);
+    expect(keeper.openAppointments(), isEmpty);
+    expect(keeper.choresOf(cat).every((c) => c.ended), isTrue);
+    expect(keeper.images(cat), isEmpty);
+  });
+
+  test('birthday and neutered come as the Pet says', () async {
+    sender.append(mimi, 'f:birthdate', '2024-05-17');
+    sender.append(mimi, 'f:neutered', 'yes');
+    sender.append(mimi, 'f:remarks', 'Shy');
+    final share = await shareTo(keeper, const ShareKinds());
+    await receive(await fileFor(share));
+    final cat = keeper.cats().single.id;
+    expect(keeper.current(cat, 'f:birthdate'), '2024-05-17');
+    expect(keeper.current(cat, 'f:neutered'), 'yes');
+    expect(keeper.current(cat, 'f:remarks'), 'Shy');
+  });
+
   test('RRULEs become chore schedules where a chore can follow them', () {
     expect(scheduleOfRrule('FREQ=DAILY')?.repeat, ChoreRepeat.daily);
     expect(scheduleOfRrule('FREQ=DAILY;INTERVAL=3')?.every, 3);

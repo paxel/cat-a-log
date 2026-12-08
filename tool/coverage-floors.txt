@@ -11,4 +11,4 @@ rust-core 94
 rust-gui 92
 rust-l10n 96
 dart-core 92
-flutter-app 74
+flutter-app 77

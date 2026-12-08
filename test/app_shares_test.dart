@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:catalog_core/catalog_core.dart';
 import 'package:catlog/l10n/app_localizations.dart';
@@ -7,6 +7,7 @@ import 'package:catlog/src/axt_files.dart';
 import 'package:catlog/src/notes.dart';
 import 'package:catlog/src/screens/app_shares_screen.dart';
 import 'package:catlog/src/screens/axt_preview_screen.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -249,6 +250,160 @@ void main() {
       () => openAxtFile(ctx, store, Uint8List.fromList([1, 2, 3])),
     );
     expect(notesSaid(), contains('This is not an AXT file, or it is damaged.'));
+  });
+
+  /// An AXT file from a vet app with Mimi in it, for [keeper].
+  Future<Uint8List> fileFor(WidgetTester tester, CatalogStore keeper) async {
+    final file = await tester.runAsync(() async {
+      final sender = CatalogStore.inMemory()..author = 'Vet';
+      try {
+        final mimi = sender.createCat('Mimi');
+        sender.append(mimi, 'f:weight', '3200', date: DateTime(2026, 9, 1));
+        final node = await openAxtNode(keeper);
+        final hex = node.publicKey
+            .map((b) => b.toRadixString(16).padLeft(2, '0'))
+            .join();
+        return (await writeShareFile(
+          sender,
+          await openAxtNode(sender),
+          AppShare(
+            receiver: hex,
+            appName: 'Keeper',
+            cats: [mimi],
+            kinds: const ShareKinds(measurements: true),
+          ),
+          today: DateTime(2026, 12, 7),
+        )).file;
+      } finally {
+        sender.close();
+      }
+    });
+    if (file == null) throw StateError('no file');
+    return file;
+  }
+
+  /// Lets real async work and frames take turns until [done].
+  Future<void> settle(WidgetTester tester, bool Function() done) async {
+    for (var i = 0; i < 200 && !done(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+  }
+
+  Future<BuildContext> host(WidgetTester tester) async {
+    late BuildContext ctx;
+    await pump(
+      tester,
+      Builder(
+        builder: (context) {
+          ctx = context;
+          return const SizedBox();
+        },
+      ),
+    );
+    return ctx;
+  }
+
+  testWidgets('an opened file is taken after the preview, once', (
+    tester,
+  ) async {
+    final keeper = newStore();
+    final file = await fileFor(tester, keeper);
+    final ctx = await host(tester);
+
+    var done = false;
+    unawaited(openAxtFile(ctx, keeper, file).then((_) => done = true));
+    await settle(
+      tester,
+      () => find.byType(AxtPreviewScreen).evaluate().isNotEmpty,
+    );
+    await tester.tap(find.text('Accept and take'));
+    await settle(tester, () => keeper.cats().isNotEmpty);
+    expect(keeper.cats().single.name, 'Mimi');
+    // The summary of what came; back from it the open is over.
+    Navigator.of(ctx).pop();
+    await settle(tester, () => done);
+    expect(done, isTrue);
+
+    // The same file again brings nothing new.
+    done = false;
+    unawaited(openAxtFile(ctx, keeper, file).then((_) => done = true));
+    await settle(
+      tester,
+      () => find.byType(AxtPreviewScreen).evaluate().isNotEmpty,
+    );
+    // A known app asks no more.
+    await tester.tap(find.text('Take'));
+    await settle(tester, () => done);
+    expect(notesSaid(), contains('Nothing new from cat(a)log.'));
+  });
+
+  testWidgets('a file of a blocked app is refused at once', (tester) async {
+    final keeper = newStore();
+    final file = await fileFor(tester, keeper);
+    final preview = await tester.runAsync(
+      () async => (await openAxtNode(keeper)).inspect(file),
+    );
+    keeper.blockApp(preview?.sender ?? '', 'Vet');
+    final ctx = await host(tester);
+    await tester.runAsync(() => openAxtFile(ctx, keeper, file));
+    expect(notesSaid().join(), contains('are blocked'));
+    expect(find.byType(AxtPreviewScreen), findsNothing);
+  });
+
+  testWidgets('a path that cannot be read says the file is no AXT file', (
+    tester,
+  ) async {
+    final store = newStore();
+    final ctx = await host(tester);
+    await tester.runAsync(
+      () => openAxtPath(ctx, store, '/nonexistent/file.axt'),
+    );
+    expect(notesSaid(), contains('This is not an AXT file, or it is damaged.'));
+  });
+
+  testWidgets('an export and a share file go to the share sheet', (
+    tester,
+  ) async {
+    const share = MethodChannel('dev.fluttercommunity.plus/share');
+    final sent = <Object?>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(share, (call) async {
+      sent.add(call.arguments);
+      return 'dev.fluttercommunity.plus/share/success';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(share, null));
+    final store = newStore();
+    final mimi = store.createCat('Mimi');
+    final vet = newStore();
+    final receiver = await tester.runAsync(
+      () async =>
+          (await openAxtNode(vet)).publicKey
+              .map((b) => b.toRadixString(16).padLeft(2, '0'))
+              .join(),
+    );
+    final ctx = await host(tester);
+
+    await tester.runAsync(() => exportAxtFile(ctx, store, [mimi]));
+    await tester.runAsync(
+      () => sendShareFile(
+        ctx,
+        store,
+        AppShare(
+          receiver: receiver ?? '',
+          appName: 'Vet app',
+          cats: [mimi],
+          kinds: const ShareKinds(),
+        ),
+      ),
+    );
+    expect(notesSaid(), isEmpty);
+    expect(sent, hasLength(2));
+    expect('${sent.first}', contains('.axt'));
   });
 
   test('an AXT file is known by its first bytes', () {
