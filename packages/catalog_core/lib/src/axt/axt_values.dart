@@ -43,22 +43,40 @@ DateTime? wallClockOf(Object? value) {
   return DateTime(y, mo, d, h, mi, s, ms);
 }
 
+/// A relation of [kind] from the record that holds it to the record [id]
+/// of [type], shown as [text] while that record is not at hand. [key]
+/// makes its id, the same from file to file.
+Map<String, Object?> relationTo(
+  String key, {
+  required String id,
+  required String type,
+  required String text,
+  String kind = 'axt.related',
+  DateTime? start,
+  DateTime? end,
+  Map<String, String> attributes = const {},
+}) =>
+    {
+      'id': axtIdOf('relation:$key'),
+      'kind': kind,
+      'target': Branch('axt.RelationRecordTarget', {
+        'id': id,
+        'sender': null,
+        'type': type,
+        'text': text,
+      }),
+      'note': '',
+      'start': start == null ? null : floatingDateTime(start),
+      'end': end == null ? null : floatingDateTime(end),
+      'attributes': attributes,
+    };
+
 /// A relation of kind `axt.related` from the record that holds it to the
 /// Pet of the Cat [catId]. Its id is derived from [holder] and the Cat, so
 /// it stays the same from file to file.
 Map<String, Object?> relationToPet(
         CatalogStore store, String holder, String catId) =>
-    {
-      'id': axtIdOf('relation:$holder:$catId'),
-      'kind': 'axt.related',
-      'target': Branch('axt.RelationRecordTarget', {
-        'id': axtIdOf(catId),
-        'sender': null,
-        'type': AxtTypes.pet,
-        'text': store.current(catId, Keys.name) ?? '',
-      }),
-      'note': '',
-      'start': null,
-      'end': null,
-      'attributes': <String, String>{},
-    };
+    relationTo('$holder:$catId',
+        id: axtIdOf(catId),
+        type: AxtTypes.pet,
+        text: store.current(catId, Keys.name) ?? '');

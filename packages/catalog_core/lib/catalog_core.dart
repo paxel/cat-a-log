@@ -17,6 +17,7 @@ export 'src/axt/document_records.dart';
 export 'src/axt/device_set.dart';
 export 'src/axt/cat_records.dart';
 export 'src/axt/measurement_records.dart';
+export 'src/axt/place_records.dart';
 export 'src/axt/receive.dart';
 export 'src/axt/task_records.dart';
 export 'src/breeds.dart';

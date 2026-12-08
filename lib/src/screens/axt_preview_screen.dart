@@ -48,6 +48,16 @@ class _AxtPreviewScreenState extends State<AxtPreviewScreen> {
     setState(() => plan.petChoice[r.id] = chosen == _none ? null : chosen);
   }
 
+  Future<void> _chooseClowder(ReceivedRecord r, Offset at) async {
+    final t = context.t;
+    final chosen = await _menuAt<String>(at, [
+      (_none, t.newClowder),
+      for (final c in store.clowders()) (c.id, c.name),
+    ]);
+    if (chosen == null) return;
+    setState(() => plan.placeChoice[r.id] = chosen == _none ? null : chosen);
+  }
+
   Future<void> _chooseCat(ReceivedRecord r, Offset at) async {
     final t = context.t;
     final chosen = await _menuAt<String>(at, [
@@ -166,6 +176,7 @@ class _AxtPreviewScreenState extends State<AxtPreviewScreen> {
         if (r.type == type) r,
     ];
     final pets = of(AxtTypes.pet);
+    final places = of(AxtTypes.place);
     final values = of(AxtTypes.measurement);
     final appointments = of(AxtTypes.appointment);
     final tasks = of(AxtTypes.task);
@@ -205,6 +216,19 @@ class _AxtPreviewScreenState extends State<AxtPreviewScreen> {
                 null => t.newCat,
               },
               choose: (at) => _choosePet(r, at),
+            ),
+          if (places.isNotEmpty) _heading(t.clowders),
+          for (final r in places)
+            _row(
+              icon: Icons.home_outlined,
+              title: r.value?['name'] as String? ?? t.unnamed,
+              subtitle: switch (plan.placeChoice[r.id]) {
+                final String clowder => t.axtUpdates(
+                  store.current(clowder, Keys.name) ?? t.unnamed,
+                ),
+                null => t.newClowder,
+              },
+              choose: (at) => _chooseClowder(r, at),
             ),
           if (values.isNotEmpty) _heading(t.shareKindMeasurements),
           for (final r in values) ...[

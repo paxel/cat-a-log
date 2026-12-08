@@ -39,8 +39,17 @@ abstract final class AxtTypes {
   static const task = 'axt.example.v1.Task';
   static const document = 'axt.example.v1.Document';
   static const person = 'axt.example.v1.Person';
+  static const place = 'axt.example.v1.Place';
 
-  static const all = [pet, appointment, measurement, task, document, person];
+  static const all = [
+    pet,
+    appointment,
+    measurement,
+    task,
+    document,
+    person,
+    place,
+  ];
 }
 
 final Map<String, TypeDescription> _descriptions = {};
@@ -65,7 +74,10 @@ const Map<String, String> _purposes = {
   AxtTypes.task: 'A Task becomes a chore of the cat it is related to.',
   AxtTypes.document: 'A Document with a picture becomes a photo of the cat '
       'it is related to.',
-  AxtTypes.person: 'A Person becomes the responsible person of a home.',
+  AxtTypes.person: 'A Person becomes the responsible person of the home '
+      'related to it.',
+  AxtTypes.place: 'A Place becomes a home of the catalog, or updates the one '
+      'the keeper matches it to.',
 };
 
 /// cat(a)log's manifest (AXT `spec/manifest.md`), without its revision.

@@ -59,8 +59,14 @@ class ReceivePlan {
   /// skip it.
   final Map<String, String?> assignChoice;
 
+  /// For each received Place: the Clowder it updates, or null for a new
+  /// Clowder (cat-1044).
+  final Map<String, String?> placeChoice;
+
   ReceivePlan(this.preview, this.records, this.petChoice, this.fieldChoice,
-      this.assignChoice);
+      this.assignChoice,
+      [Map<String, String?>? placeChoice])
+      : placeChoice = placeChoice ?? {};
 
   /// The name the sender gave itself, or its short fingerprint.
   String get appName => preview.appName ?? preview.shortFingerprint;
@@ -87,6 +93,11 @@ class ReceiveResult {
 String _link(String sender, String id) => 'catlog/link/$sender/$id';
 String _made(String sender, String id) => 'catlog/made/$sender/$id';
 String _taken(String sender, String id) => 'catlog/taken/$sender/$id';
+
+/// The Clowder whose responsible person the Person [id] is: the Place
+/// that relates to it was taken into that Clowder.
+String _responsibleOf(String sender, String id) =>
+    'catlog/responsible/$sender/$id';
 
 /// The catalog thing a received record became: a Cat, an appointment
 /// group, an entry, a chore or a photo.
@@ -138,6 +149,20 @@ String? suggestCat(CatalogStore store, String sender, ReceivedRecord pet) {
   return byName;
 }
 
+/// The Clowder that best matches a received Place, or null: a Place taken
+/// before, or a Clowder of the same name.
+String? suggestClowder(
+    CatalogStore store, String sender, ReceivedRecord place) {
+  final linked = linkOf(store, sender, place.id);
+  if (linked != null && !store.isDeleted(linked)) return linked;
+  final name = (place.value?['name'] as String? ?? '').trim().toLowerCase();
+  if (name.isEmpty) return null;
+  for (final c in store.clowders()) {
+    if (c.name.trim().toLowerCase() == name) return c.id;
+  }
+  return null;
+}
+
 /// The Unit Value Field a received Measurement suggests: one of the same
 /// Dimension and name, or null.
 String? suggestField(CatalogStore store, ReceivedRecord m) {
@@ -186,11 +211,14 @@ Future<ReceivePlan> planReceive(
   final petChoice = <String, String?>{};
   final fieldChoice = <String, String?>{};
   final assignChoice = <String, String?>{};
+  final placeChoice = <String, String?>{};
   for (final r in records) {
     if (r.withdrawn) continue;
     switch (r.type) {
       case AxtTypes.pet:
         petChoice[r.id] = suggestCat(store, sender, r);
+      case AxtTypes.place:
+        placeChoice[r.id] = suggestClowder(store, sender, r);
       case AxtTypes.measurement:
         final linked = linkOf(store, sender, r.id);
         fieldChoice[r.id] = linked != null
@@ -204,7 +232,8 @@ Future<ReceivePlan> planReceive(
         }
     }
   }
-  return ReceivePlan(preview, records, petChoice, fieldChoice, assignChoice);
+  return ReceivePlan(
+      preview, records, petChoice, fieldChoice, assignChoice, placeChoice);
 }
 
 String? _fieldOfEntry(CatalogStore store, String link) {
@@ -256,7 +285,7 @@ Future<Map<String, Object?>?> _currentValue(
 /// corrected by the keeper.
 bool _gone(CatalogStore store, String type, String link) {
   switch (type) {
-    case AxtTypes.pet:
+    case AxtTypes.pet || AxtTypes.place || AxtTypes.person:
       return store.isDeleted(link);
     case AxtTypes.measurement:
       final (device, dseq) = _entryRef(link);
@@ -365,10 +394,12 @@ Future<ReceiveResult> applyReceive(
     final sender = changes.firstOrNull?.sender ?? plan.preview.sender;
     store.rememberApp(sender, plan.appName);
     await store.writingAs(plan.author, () async {
-      // Pets first: the other records find their Cats through them.
+      // Pets and Places first: the other records find their Cats and
+      // Clowders through them.
+      const first = [AxtTypes.pet, AxtTypes.place];
       final ordered = [
-        ...changes.where((c) => c.type == AxtTypes.pet),
-        ...changes.where((c) => c.type != AxtTypes.pet),
+        for (final type in first) ...changes.where((c) => c.type == type),
+        ...changes.where((c) => !first.contains(c.type)),
       ];
       for (final c in ordered) {
         _keepTaken(store, c);
@@ -403,6 +434,8 @@ String? _take(CatalogStore store, ReceivePlan plan, RecordChange c,
   if (link != null && type != null && _gone(store, type, link)) return null;
   return switch (type) {
     AxtTypes.pet => _takePet(store, plan, c, value, link),
+    AxtTypes.place => _takePlace(store, plan, c, value, link),
+    AxtTypes.person => _takePerson(store, c, value),
     AxtTypes.measurement => _takeMeasurement(store, plan, c, value, link),
     AxtTypes.appointment => _takeAppointment(store, plan, c, value, link),
     AxtTypes.task => _takeTask(store, plan, c, value, link, clock),
@@ -512,6 +545,102 @@ String? _takePet(CatalogStore store, ReceivePlan plan, RecordChange c,
   set('f:chipid', value['microchip'] as String?);
   set('f:remarks', value['notes'] as String?);
   return cat;
+}
+
+/// The first text of [key] in the list [list] of a received value.
+String? _firstOf(Object? list, String key) {
+  if (list is! List) return null;
+  for (final item in list) {
+    if (item is! Map<String, Object?>) continue;
+    final v = item[key];
+    if (v is String && v.trim().isNotEmpty) return v.trim();
+  }
+  return null;
+}
+
+void _setOn(CatalogStore store, String entity, String field, String? v) {
+  if (v == null || v.trim().isEmpty) return;
+  if (store.current(entity, field) == v.trim()) return;
+  store.append(entity, field, v.trim());
+}
+
+String? _takePlace(CatalogStore store, ReceivePlan plan, RecordChange c,
+    Map<String, Object?> value, String? link) {
+  final name = (value['name'] as String? ?? '').trim();
+  var clowder = link ?? plan.placeChoice[c.id];
+  if (clowder == null || store.isDeleted(clowder)) {
+    clowder = store.createClowder(name.isEmpty ? '?' : name);
+    store.axtWrite(_made(c.sender, c.id), Uint8List.fromList([1]));
+  }
+  _setLink(store, c.sender, c.id, clowder);
+  _setOn(store, clowder, Keys.name, name);
+  if (value['address'] case final Map<String, Object?> address) {
+    _setOn(
+        store,
+        clowder,
+        Keys.userField('address'),
+        [
+          for (final part in const [
+            'street',
+            'postal_code',
+            'locality',
+            'region',
+            'country',
+          ])
+            if (address[part] case final String v when v.trim().isNotEmpty)
+              v.trim(),
+        ].join(', '));
+  }
+  _setOn(store, clowder, Keys.userField('phone'),
+      _firstOf(value['phones'], 'number'));
+  _setOn(store, clowder, Keys.userField('email'),
+      _firstOf(value['emails'], 'address'));
+  _setOn(store, clowder, Keys.userField('remarks'), value['notes'] as String?);
+  if (value['position']
+      case {
+        'latitude': final double lat,
+        'longitude': final double lon,
+      }) {
+    if (store.positionOf(clowder) != (lat, lon)) {
+      store.append(clowder, CatalogStore.positionKey, '$lat,$lon');
+    }
+  }
+  for (final person in _relatedRecordIds(value)) {
+    store.axtWrite(_responsibleOf(c.sender, person),
+        Uint8List.fromList(clowder.codeUnits));
+  }
+  return clowder;
+}
+
+/// A received Person becomes the responsible person of the Clowder whose
+/// Place relates to it; a Person no Place points at is skipped.
+String? _takePerson(
+    CatalogStore store, RecordChange c, Map<String, Object?> value) {
+  final raw = store.axtRead(_responsibleOf(c.sender, c.id));
+  if (raw == null) return null;
+  final clowder = String.fromCharCodes(raw);
+  if (store.isDeleted(clowder)) return null;
+  _setLink(store, c.sender, c.id, clowder);
+  final display = (value['display_name'] as String? ?? '').trim();
+  final name = display.isNotEmpty
+      ? display
+      : [
+          for (final part in const [
+            'prefix',
+            'given_name',
+            'middle_name',
+            'family_name',
+            'suffix',
+          ])
+            if (value[part] case final String v when v.trim().isNotEmpty)
+              v.trim(),
+        ].join(' ');
+  _setOn(store, clowder, Keys.userField('responsible'), name);
+  _setOn(store, clowder, Keys.userField('phone'),
+      _firstOf(value['phones'], 'number'));
+  _setOn(store, clowder, Keys.userField('email'),
+      _firstOf(value['emails'], 'address'));
+  return clowder;
 }
 
 String? _takeMeasurement(CatalogStore store, ReceivePlan plan, RecordChange c,

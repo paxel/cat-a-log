@@ -9,6 +9,7 @@ import 'axt_node.dart';
 import 'cat_records.dart';
 import 'document_records.dart';
 import 'measurement_records.dart';
+import 'place_records.dart';
 import 'task_records.dart';
 
 /// What a share sends besides the Pets: the kinds the keeper ticks.
@@ -206,6 +207,9 @@ extension AppShares on CatalogStore {
           // other records point at Pets of the same file and stay anyway.
           withLinks: kinds.fields,
         ),
+      // Where the Cats live and lived goes with them, as their Clowder
+      // membership does in every share.
+      ...placeRecords(store, ids, includePrivate: includePrivate),
       if (kinds.appointments) ...appointmentRecords(store, ids),
       if (kinds.measurements)
         ...measurementRecords(store, ids, includePrivate: includePrivate),
