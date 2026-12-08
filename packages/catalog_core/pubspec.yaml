@@ -9,7 +9,7 @@ environment:
 dependencies:
   archive: ^4.7.1
   avro: ^0.4.0
-  axt_protocol: ^0.3.1
+  axt_protocol: ^0.4.0
   crypto: ^3.0.3
   ed25519_edwards: ^0.3.2
   image: ^4.2.0
