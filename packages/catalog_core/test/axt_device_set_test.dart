@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:axt_protocol/axt_protocol.dart';
@@ -16,15 +15,15 @@ void main() {
     return store;
   }
 
-  /// The member's side: listens with a join code on the loopback address
-  /// and answers the first join with [accept].
+  /// The member's side: listens with a join code on this machine's
+  /// network addresses (axt_protocol refuses loopback for a join since
+  /// 0.5.0) and answers the first join with [accept].
   Future<(AxtListener, String)> member(
     CatalogStore store, {
     required bool accept,
   }) async {
     final node = await openAxtNode(store);
     final listener = await node.listen(
-      address: InternetAddress.loopbackIPv4,
       join: true,
       handlers: (
         onRecord: (_) async {},
