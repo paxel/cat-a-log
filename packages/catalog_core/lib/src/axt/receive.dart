@@ -410,9 +410,13 @@ Future<ReceiveResult> applyReceive(
           touched.add(done);
         }
       }
-      // Parents last: a Mother may come after her kittens in the file.
+      // Parents and stays last: a Mother may come after her kittens in
+      // the file, and the Places after the Pets.
       for (final c in changes) {
-        if (c.type == AxtTypes.pet) _takeParents(store, c);
+        if (c.type == AxtTypes.pet) {
+          _takeParents(store, c);
+          _takeStays(store, c);
+        }
       }
     });
     return applied;
@@ -652,25 +656,74 @@ String? _takePerson(
 /// from the same app (cat-1045).
 void _takeParents(CatalogStore store, RecordChange c) {
   final cat = linkOf(store, c.sender, c.id);
-  final relations = c.value?['relations'];
-  if (cat == null || store.isDeleted(cat) || relations is! List) return;
-  for (final r in relations) {
-    if (r is! Map<String, Object?> || r['kind'] != 'axt.parent') continue;
+  if (cat == null || store.isDeleted(cat)) return;
+  for (final (r, id) in _ownRelations(c.value, 'axt.parent')) {
     final role = switch (r['attributes']) {
       final Map<String, Object?> a => a['role'],
       _ => null,
     };
-    if (role != 'mother' && role != 'father') continue;
+    if (role is! String || (role != 'mother' && role != 'father')) continue;
+    final parent = linkOf(store, c.sender, id);
+    if (parent == null || parent == cat || store.isDeleted(parent)) continue;
+    _setOn(store, cat, Keys.userField(role), parent);
+  }
+}
+
+/// The relations of [kind] in a received value whose target is a record
+/// of the same sender, with that record's id.
+Iterable<(Map<String, Object?>, String)> _ownRelations(
+    Map<String, Object?>? value, String kind) sync* {
+  final relations = value?['relations'];
+  if (relations is! List) return;
+  for (final r in relations) {
+    if (r is! Map<String, Object?> || r['kind'] != kind) continue;
     final target = switch (r['target']) {
       final Branch t => t.value,
       final Object? t => t,
     };
     if (target is! Map<String, Object?> || target['sender'] != null) continue;
-    final id = target['id'];
-    if (id is! String) continue;
-    final parent = linkOf(store, c.sender, id);
-    if (parent == null || parent == cat || store.isDeleted(parent)) continue;
-    _setOn(store, cat, Keys.userField('$role'), parent);
+    if (target['id'] case final String id) yield (r, id);
+  }
+}
+
+DateTime? _dayOf(Object? value) => switch (wallClockOf(value)) {
+      final t? => DateTime(t.year, t.month, t.day),
+      null => null,
+    };
+
+/// The stays of a received Pet, from its relations of kind
+/// `axt.located_at` to Places taken from the same app, become Moves of its
+/// Cat on their days; a Move the Cat already has on that day is not made
+/// twice (cat-1046).
+void _takeStays(CatalogStore store, RecordChange c) {
+  final cat = linkOf(store, c.sender, c.id);
+  if (cat == null || store.isDeleted(cat)) return;
+  final stays = [
+    for (final (r, id) in _ownRelations(c.value, 'axt.located_at'))
+      if (linkOf(store, c.sender, id) case final clowder?)
+        if (!store.isDeleted(clowder))
+          if (_dayOf(r['start']) case final start?)
+            (clowder: clowder, start: start, end: _dayOf(r['end'])),
+  ]..sort((a, b) => a.start.compareTo(b.start));
+  bool has(String? clowder, DateTime day) =>
+      store.fieldHistory(cat, Keys.clowder).any((e) =>
+          _dayOf(floatingDateTime(e.date.toLocal())) == day &&
+          switch (e.value) {
+                final v? => store.resolveEntity(v),
+                null => null,
+              } ==
+              clowder);
+  for (final (i, stay) in stays.indexed) {
+    if (!has(stay.clowder, stay.start)) {
+      store.moveCat(cat, stay.clowder, date: stay.start);
+    }
+    final end = stay.end;
+    final next = stays.elementAtOrNull(i + 1);
+    // A stay that ended without another one beginning that day left the
+    // Cat with no Clowder.
+    if (end != null && next?.start != end && !has(null, end)) {
+      store.moveCat(cat, null, date: end);
+    }
   }
 }
 

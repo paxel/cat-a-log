@@ -9,6 +9,7 @@ import '../partial_date.dart';
 import '../store.dart';
 import 'axt_node.dart';
 import 'axt_values.dart';
+import 'place_records.dart';
 
 /// The name of cat(a)log's extension of a Pet: the catalog's own Fields.
 const catFieldsType = 'catlog.v1.CatFields';
@@ -173,7 +174,10 @@ Map<String, Object?> petValue(
         : {'year': birth.year, 'month': birth.month, 'day': birth.day},
     'microchip': field('chipid') ?? '',
     'notes': field('remarks') ?? '',
-    'relations': parentRelations(store, catId, includePrivate: includePrivate),
+    'relations': [
+      ...parentRelations(store, catId, includePrivate: includePrivate),
+      ...locatedAtRelations(store, catId),
+    ],
     'extensions': [
       if (withFields) catFieldsExtension(store, catId, includePrivate),
     ],

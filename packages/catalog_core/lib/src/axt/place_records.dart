@@ -136,6 +136,29 @@ List<Stay> staysOf(CatalogStore store, String cat) {
   ];
 }
 
+/// The keeper's calendar day of [t]: Moves are stored in UTC.
+DateTime _day(DateTime t) {
+  final local = t.toLocal();
+  return DateTime(local.year, local.month, local.day);
+}
+
+/// The relations of kind `axt.located_at` from the Pet of [cat] to the
+/// Places of its Clowders, one per stay (cat-1046).
+List<Map<String, Object?>> locatedAtRelations(CatalogStore store, String cat) =>
+    [
+      for (final s in staysOf(store, cat))
+        relationTo('stay:$cat:${s.key}',
+            kind: 'axt.located_at',
+            id: axtIdOf(s.clowder),
+            type: AxtTypes.place,
+            text: store.current(s.clowder, Keys.name) ?? '',
+            start: _day(s.start),
+            end: switch (s.end) {
+              final end? => _day(end),
+              null => null,
+            }),
+    ];
+
 /// The Places of the Clowders the Cats [cats] lived in, with their
 /// responsible persons (cat-1044).
 List<OutgoingRecord> placeRecords(
