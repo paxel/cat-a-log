@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use axt_protocol::examples::{Appointment, Document, Measurement, Person, Pet, Task};
+use axt_protocol::examples::{Appointment, Document, Measurement, Person, Pet, Place, Task};
 use axt_protocol::{
     AxtNode, EncryptionSeed, NodeConfig, SigningSeed, Store, TypeDescription, Value,
 };
@@ -21,8 +21,9 @@ pub mod types {
     pub const TASK: &str = "axt.example.v1.Task";
     pub const DOCUMENT: &str = "axt.example.v1.Document";
     pub const PERSON: &str = "axt.example.v1.Person";
+    pub const PLACE: &str = "axt.example.v1.Place";
 
-    pub const ALL: [&str; 6] = [PET, APPOINTMENT, MEASUREMENT, TASK, DOCUMENT, PERSON];
+    pub const ALL: [&str; 7] = [PET, APPOINTMENT, MEASUREMENT, TASK, DOCUMENT, PERSON, PLACE];
 }
 
 impl Catalog {
@@ -152,6 +153,7 @@ pub fn axt_type(name: &str) -> Result<TypeDescription> {
         types::TASK => Task::description()?,
         types::DOCUMENT => Document::description()?,
         types::PERSON => Person::description()?,
+        types::PLACE => Place::description()?,
         _ => return Err(Error::Invalid(format!("{name} is no type cat(a)log sends"))),
     })
 }
@@ -173,7 +175,10 @@ fn purpose(name: &str) -> &'static str {
         types::MEASUREMENT => "A Measurement becomes a dated value of a cat, such as its weight.",
         types::TASK => "A Task becomes a chore of the cat it is related to.",
         types::DOCUMENT => "A Document with a picture becomes a photo of the cat it is related to.",
-        types::PERSON => "A Person becomes the responsible person of a home.",
+        types::PERSON => "A Person becomes the responsible person of the home related to it.",
+        types::PLACE => {
+            "A Place becomes a home of the catalog, or updates the one the keeper matches it to."
+        }
         _ => "",
     }
 }

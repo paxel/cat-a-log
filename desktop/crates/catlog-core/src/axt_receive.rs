@@ -79,6 +79,9 @@ pub struct ReceivePlan {
     /// For each record related to no Pet: the Cat it goes to, or none to
     /// skip it.
     pub assign_choice: BTreeMap<String, Option<String>>,
+    /// For each received Place: the Clowder it updates, or none for a new
+    /// Clowder (cat-1044).
+    pub place_choice: BTreeMap<String, Option<String>>,
 }
 
 impl ReceivePlan {
@@ -541,7 +544,7 @@ fn chore_of(catalog: &Catalog, link: &str) -> Result<Option<Chore>> {
 /// corrected by the keeper.
 fn gone(catalog: &Catalog, type_name: &str, link: &str) -> Result<bool> {
     Ok(match type_name {
-        types::PET => catalog.is_deleted(link)?,
+        types::PET | types::PLACE | types::PERSON => catalog.is_deleted(link)?,
         types::MEASUREMENT => match entry_ref(link) {
             Some((device, dseq)) => catalog.entry_by_id(device, dseq)?.is_none_or(|e| e.voided),
             None => true,
@@ -590,6 +593,34 @@ pub fn suggest_cat(
         }
     }
     Ok(by_name)
+}
+
+/// The Clowder that best matches a received Place, or none: a Place
+/// taken before, or a Clowder of the same name.
+pub fn suggest_clowder(
+    catalog: &Catalog,
+    sender: &str,
+    place: &ReceivedRecord,
+) -> Result<Option<String>> {
+    if let Some(linked) = link_of(catalog, sender, place.id())?
+        && !catalog.is_deleted(&linked)?
+    {
+        return Ok(Some(linked));
+    }
+    let name = place
+        .value()
+        .and_then(|v| text_of(v, "name"))
+        .unwrap_or("")
+        .trim()
+        .to_lowercase();
+    if name.is_empty() {
+        return Ok(None);
+    }
+    Ok(catalog
+        .clowders()?
+        .into_iter()
+        .find(|c| c.name.trim().to_lowercase() == name)
+        .map(|c| c.id))
 }
 
 /// The Unit Value Field a received Measurement suggests: one of the same
@@ -704,6 +735,7 @@ pub fn plan_receive(catalog: &mut Catalog, preview: FilePreview) -> Result<Recei
     let mut pet_choice = BTreeMap::new();
     let mut field_choice = BTreeMap::new();
     let mut assign_choice = BTreeMap::new();
+    let mut place_choice = BTreeMap::new();
     for r in &records {
         if r.withdrawn() {
             continue;
@@ -712,6 +744,9 @@ pub fn plan_receive(catalog: &mut Catalog, preview: FilePreview) -> Result<Recei
         match r.type_name() {
             Some(types::PET) => {
                 pet_choice.insert(id, suggest_cat(catalog, &sender, r)?);
+            }
+            Some(types::PLACE) => {
+                place_choice.insert(id, suggest_clowder(catalog, &sender, r)?);
             }
             Some(types::MEASUREMENT) => {
                 let choice = match link_of(catalog, &sender, &id)? {
@@ -743,6 +778,7 @@ pub fn plan_receive(catalog: &mut Catalog, preview: FilePreview) -> Result<Recei
         pet_choice,
         field_choice,
         assign_choice,
+        place_choice,
     })
 }
 
@@ -770,11 +806,22 @@ pub fn apply_receive(
         c.remember_app(&sender, &plan.app_name())?;
         let mut field_choice = plan.field_choice.clone();
         c.writing_as(&plan.author(), |c| {
-            // Pets first: the other records find their Cats through them.
-            let (pets, others): (Vec<&RecordChange>, Vec<&RecordChange>) = changes
+            // Pets and Places first: the other records find their Cats
+            // and Clowders through them.
+            let first = [types::PET, types::PLACE];
+            let ordered = first
                 .iter()
-                .partition(|ch| ch.type_name.as_deref() == Some(types::PET));
-            for ch in pets.into_iter().chain(others) {
+                .flat_map(|t| {
+                    changes
+                        .iter()
+                        .filter(move |ch| ch.type_name.as_deref() == Some(*t))
+                })
+                .chain(
+                    changes
+                        .iter()
+                        .filter(|ch| !ch.type_name.as_deref().is_some_and(|t| first.contains(&t))),
+                );
+            for ch in ordered {
                 keep_taken(c, ch)?;
                 match take(c, plan, &mut field_choice, ch)? {
                     Some(done) => {
@@ -830,6 +877,8 @@ fn take(
     let link = link.as_deref();
     match type_name {
         types::PET => take_pet(c, plan, ch, value, link).map(Some),
+        types::PLACE => take_place(c, plan, ch, value, link).map(Some),
+        types::PERSON => take_person(c, ch, value),
         types::MEASUREMENT => take_measurement(c, plan, field_choice, ch, value, link),
         types::APPOINTMENT => take_appointment(c, plan, ch, value, link),
         types::TASK => take_task(c, plan, ch, value, link),
@@ -1005,6 +1054,150 @@ fn take_pet(
         }
     }
     Ok(cat)
+}
+
+/// The first text of `name` in the list `list` of a received value.
+fn first_of(value: &Value, list: &str, name: &str) -> Option<String> {
+    let Some(Value::Array(items)) = value.field(list) else {
+        return None;
+    };
+    items
+        .iter()
+        .filter_map(|i| text_of(i, name))
+        .map(str::trim)
+        .find(|v| !v.is_empty())
+        .map(String::from)
+}
+
+/// Appends `v` to `field` of `entity` unless it is empty or there already.
+fn set_on(c: &mut Catalog, entity: &str, field: &str, v: Option<&str>) -> Result<()> {
+    let Some(v) = v.map(str::trim).filter(|v| !v.is_empty()) else {
+        return Ok(());
+    };
+    if c.current(entity, field)?.as_deref() != Some(v) {
+        c.append(entity, field, Some(v))?;
+    }
+    Ok(())
+}
+
+fn take_place(
+    c: &mut Catalog,
+    plan: &ReceivePlan,
+    ch: &RecordChange,
+    value: &Value,
+    link: Option<&str>,
+) -> Result<String> {
+    let name = text_of(value, "name").unwrap_or("").trim().to_string();
+    let chosen = link
+        .map(String::from)
+        .or_else(|| plan.place_choice.get(&ch.id).cloned().flatten());
+    let clowder = match chosen {
+        Some(clowder) if !c.is_deleted(&clowder)? => clowder,
+        _ => {
+            let clowder = format!("clowder:{}", new_uuid()?);
+            c.create_clowder(&clowder, if name.is_empty() { "?" } else { &name })?;
+            c.axt_write(&key("made", &ch.sender, &ch.id), &[1])?;
+            clowder
+        }
+    };
+    set_link(c, &ch.sender, &ch.id, &clowder)?;
+    set_on(c, &clowder, keys::NAME, Some(&name))?;
+    if let Some(address) = value.field("address") {
+        let parts: Vec<&str> = ["street", "postal_code", "locality", "region", "country"]
+            .iter()
+            .filter_map(|p| text_of(address, p))
+            .map(str::trim)
+            .filter(|p| !p.is_empty())
+            .collect();
+        set_on(
+            c,
+            &clowder,
+            &keys::user_field("address"),
+            Some(&parts.join(", ")),
+        )?;
+    }
+    set_on(
+        c,
+        &clowder,
+        &keys::user_field("phone"),
+        first_of(value, "phones", "number").as_deref(),
+    )?;
+    set_on(
+        c,
+        &clowder,
+        &keys::user_field("email"),
+        first_of(value, "emails", "address").as_deref(),
+    )?;
+    set_on(
+        c,
+        &clowder,
+        &keys::user_field("remarks"),
+        text_of(value, "notes"),
+    )?;
+    if let Some(position) = value.field("position")
+        && let (Some(lat), Some(lon)) = (
+            number_of(position, "latitude"),
+            number_of(position, "longitude"),
+        )
+        && c.position_of(&clowder)? != Some((lat, lon))
+    {
+        c.append(
+            &clowder,
+            crate::entities::POSITION_KEY,
+            Some(&format!("{lat},{lon}")),
+        )?;
+    }
+    for person in related_record_ids(value) {
+        c.axt_write(&key("responsible", &ch.sender, &person), clowder.as_bytes())?;
+    }
+    Ok(clowder)
+}
+
+/// A received Person becomes the responsible person of the Clowder whose
+/// Place relates to it; a Person no Place points at is skipped.
+fn take_person(c: &mut Catalog, ch: &RecordChange, value: &Value) -> Result<Option<String>> {
+    let Some(raw) = c.axt_read(&key("responsible", &ch.sender, &ch.id))? else {
+        return Ok(None);
+    };
+    let Ok(clowder) = String::from_utf8(raw) else {
+        return Ok(None);
+    };
+    if c.is_deleted(&clowder)? {
+        return Ok(None);
+    }
+    set_link(c, &ch.sender, &ch.id, &clowder)?;
+    let display = text_of(value, "display_name").unwrap_or("").trim();
+    let name = if display.is_empty() {
+        [
+            "prefix",
+            "given_name",
+            "middle_name",
+            "family_name",
+            "suffix",
+        ]
+        .iter()
+        .filter_map(|p| text_of(value, p))
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ")
+    } else {
+        display.to_owned()
+    };
+    set_on(c, &clowder, &keys::user_field("responsible"), Some(&name))?;
+    set_on(
+        c,
+        &clowder,
+        &keys::user_field("phone"),
+        first_of(value, "phones", "number").as_deref(),
+    )?;
+    set_on(
+        c,
+        &clowder,
+        &keys::user_field("email"),
+        first_of(value, "emails", "address").as_deref(),
+    )?;
+    Ok(Some(clowder))
 }
 
 /// The Mother and Father of a received Pet, from its relations of kind
@@ -1473,6 +1666,76 @@ mod tests {
             measurements: true,
             ..ShareKinds::default()
         }
+    }
+
+    fn home_of_mimi(p: &mut Pair) -> String {
+        let weber = format!("clowder:{}", new_uuid().unwrap());
+        p.sender
+            .create_clowder(&weber, "Foster home Weber")
+            .unwrap();
+        for (slug, v) in [
+            ("address", "Lindenweg 3, 12345 Berlin"),
+            ("responsible", "Eva Weber"),
+            ("phone", "+49 30 1234"),
+            ("email", "eva@example.org"),
+        ] {
+            p.sender
+                .append(&weber, &crate::keys::user_field(slug), Some(v))
+                .unwrap();
+        }
+        p.sender.move_cat(&p.mimi, Some(&weber)).unwrap();
+        weber
+    }
+
+    #[test]
+    fn a_received_place_becomes_a_clowder_with_its_responsible_person() {
+        let mut p = pair();
+        home_of_mimi(&mut p);
+        let file = p.file(&p.share(ShareKinds::default()));
+        let (plan, result) = p.receive(&file);
+        assert_eq!(plan.place_choice.values().collect::<Vec<_>>(), [&None]);
+        assert!(result.skipped.is_empty(), "{:?}", result.skipped);
+        let clowders = p.keeper.clowders().unwrap();
+        let [clowder] = clowders.as_slice() else {
+            panic!("one clowder");
+        };
+        assert_eq!(clowder.name, "Foster home Weber");
+        let field = |slug: &str| {
+            p.keeper
+                .current(&clowder.id, &crate::keys::user_field(slug))
+                .unwrap()
+        };
+        assert_eq!(
+            field("address").as_deref(),
+            Some("Lindenweg 3, 12345 Berlin")
+        );
+        assert_eq!(field("responsible").as_deref(), Some("Eva Weber"));
+        assert_eq!(field("phone").as_deref(), Some("+49 30 1234"));
+        assert_eq!(field("email").as_deref(), Some("eva@example.org"));
+    }
+
+    #[test]
+    fn a_place_suggests_the_clowder_of_the_same_name_and_updates_it() {
+        let mut p = pair();
+        let weber = home_of_mimi(&mut p);
+        let own = format!("clowder:{}", new_uuid().unwrap());
+        p.keeper.create_clowder(&own, "foster home weber").unwrap();
+        let file = p.file(&p.share(ShareKinds::default()));
+        let (plan, _) = p.receive(&file);
+        assert_eq!(
+            plan.place_choice.values().collect::<Vec<_>>(),
+            [&Some(own.clone())]
+        );
+        assert_eq!(p.keeper.clowders().unwrap().len(), 1);
+        p.sender
+            .append(&weber, "f:responsible", Some("Max Weber"))
+            .unwrap();
+        let file = p.file(&p.share(ShareKinds::default()));
+        p.receive(&file);
+        assert_eq!(
+            p.keeper.current(&own, "f:responsible").unwrap().as_deref(),
+            Some("Max Weber")
+        );
     }
 
     #[test]

@@ -325,6 +325,23 @@ fn cat_choice(ui: &mut Ui, id: &str, store: &Catalog, choice: &mut Option<String
         });
 }
 
+/// A choice of a Clowder, "none" being the first entry with its own words.
+fn clowder_choice(ui: &mut Ui, id: &str, store: &Catalog, choice: &mut Option<String>, none: &str) {
+    let clowders = store.clowders().unwrap_or_default();
+    let shown = choice
+        .as_ref()
+        .and_then(|c| clowders.iter().find(|v| &v.id == c))
+        .map_or_else(|| none.to_string(), |v| v.name.clone());
+    egui::ComboBox::from_id_salt(id)
+        .selected_text(shown)
+        .show_ui(ui, |ui| {
+            ui.selectable_value(choice, None, none);
+            for clowder in &clowders {
+                ui.selectable_value(choice, Some(clowder.id.clone()), &clowder.name);
+            }
+        });
+}
+
 impl AxtPreview {
     /// A preview of `plan`, nothing decided yet.
     pub fn of(plan: ReceivePlan) -> Self {
@@ -359,6 +376,19 @@ impl AxtPreview {
                     if let Some(choice) = plan.pet_choice.get_mut(&id) {
                         cat_choice(ui, &format!("pet:{id}"), store, choice, t.new_cat());
                     }
+                }
+                Some(catlog_core::axt::types::PLACE) => {
+                    ui.label(format!(
+                        "{} · {}",
+                        t.clowder_label(),
+                        text_of(value, "name")
+                    ));
+                    if let Some(choice) = plan.place_choice.get_mut(&id) {
+                        clowder_choice(ui, &format!("place:{id}"), store, choice, t.new_clowder());
+                    }
+                }
+                Some(catlog_core::axt::types::PERSON) => {
+                    ui.label(text_of(value, "display_name"));
                 }
                 Some(catlog_core::axt::types::MEASUREMENT) => {
                     let unit = text_of(value, "unit");

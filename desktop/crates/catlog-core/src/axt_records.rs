@@ -8,7 +8,8 @@ use std::collections::BTreeMap;
 
 use axt_protocol::examples::{
     Appointment as AxtAppointment, AxtDate, AxtDateTime, AxtDuration, AxtExtension, AxtRelation,
-    AxtRelationRecordTarget, AxtRelationTarget, Document, Measurement, Pet, PetSex, Task,
+    AxtRelationRecordTarget, AxtRelationTarget, Document, Measurement, Person, PersonEmail,
+    PersonPhone, Pet, PetSex, Place, PlaceAddress, PlaceEmail, PlacePhone, PlacePosition, Task,
     TaskPriority,
 };
 use axt_protocol::{TypeDescription, Value};
@@ -220,6 +221,209 @@ pub fn parent_relations(
         });
     }
     Ok(relations)
+}
+
+/// The AXT record id of the Person responsible for `clowder`.
+pub fn person_id_of(clowder: &str) -> String {
+    axt_id_of(&format!("responsible:{clowder}"))
+}
+
+/// The Clowder `clowder` as an `axt.example.v1.Place` (cat-1044). Its
+/// responsible person goes as a Person of its own, related to it, and
+/// takes the phone and the email along; without one they stay here.
+pub fn place_value(catalog: &Catalog, clowder: &str, include_private: bool) -> Result<Place> {
+    let field = |slug: &str| {
+        Ok::<_, Error>(
+            shared(catalog, clowder, &keys::user_field(slug), include_private)?
+                .map(|v| v.trim().to_owned())
+                .filter(|v| !v.is_empty()),
+        )
+    };
+    let responsible = field("responsible")?;
+    let (phone, email) = if responsible.is_none() {
+        (field("phone")?, field("email")?)
+    } else {
+        (None, None)
+    };
+    let position = if field("position")?.is_some() {
+        catalog.position_of(clowder)?
+    } else {
+        None
+    };
+    let mut relations = Vec::new();
+    if let Some(name) = responsible {
+        relations.push(AxtRelation {
+            id: axt_id_of(&format!("relation:responsible:{clowder}")),
+            kind: "axt.related".into(),
+            target: AxtRelationTarget::RelationRecordTarget(AxtRelationRecordTarget {
+                id: person_id_of(clowder),
+                sender: None,
+                r#type: types::PERSON.into(),
+                text: name,
+            }),
+            note: String::new(),
+            start: None,
+            end: None,
+            attributes: BTreeMap::new(),
+        });
+    }
+    Ok(Place {
+        name: catalog.current(clowder, keys::NAME)?.unwrap_or_default(),
+        address: field("address")?.map(|street| PlaceAddress {
+            street,
+            postal_code: String::new(),
+            locality: String::new(),
+            region: String::new(),
+            country: String::new(),
+        }),
+        phones: phone
+            .map(|number| PlacePhone {
+                label: String::new(),
+                number,
+            })
+            .into_iter()
+            .collect(),
+        emails: email
+            .map(|address| PlaceEmail {
+                label: String::new(),
+                address,
+            })
+            .into_iter()
+            .collect(),
+        website: String::new(),
+        position: position.map(|(latitude, longitude)| PlacePosition {
+            latitude,
+            longitude,
+        }),
+        geo: String::new(),
+        notes: field("remarks")?.unwrap_or_default(),
+        relations,
+        extensions: Vec::new(),
+    })
+}
+
+/// The responsible person of `clowder` as an `axt.example.v1.Person`, or
+/// none when the Clowder names none.
+pub fn responsible_person_value(
+    catalog: &Catalog,
+    clowder: &str,
+    include_private: bool,
+) -> Result<Option<Person>> {
+    let field = |slug: &str| {
+        Ok::<_, Error>(
+            shared(catalog, clowder, &keys::user_field(slug), include_private)?
+                .map(|v| v.trim().to_owned())
+                .filter(|v| !v.is_empty()),
+        )
+    };
+    let Some(name) = field("responsible")? else {
+        return Ok(None);
+    };
+    Ok(Some(Person {
+        display_name: name,
+        prefix: String::new(),
+        given_name: String::new(),
+        middle_name: String::new(),
+        family_name: String::new(),
+        suffix: String::new(),
+        birthday: None,
+        phones: field("phone")?
+            .map(|number| PersonPhone {
+                label: String::new(),
+                number,
+            })
+            .into_iter()
+            .collect(),
+        emails: field("email")?
+            .map(|address| PersonEmail {
+                label: String::new(),
+                address,
+            })
+            .into_iter()
+            .collect(),
+        addresses: Vec::new(),
+        notes: String::new(),
+        relations: Vec::new(),
+        extensions: Vec::new(),
+    }))
+}
+
+/// One stay of a Cat in a Clowder: from the Move in to the Move out, the
+/// latter none while it lives there; `key` names the Move in.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Stay {
+    pub clowder: String,
+    pub start: String,
+    pub end: Option<String>,
+    pub key: String,
+}
+
+/// The stays of the Cat `cat` in Clowders, oldest first, from its Moves.
+pub fn stays_of(catalog: &Catalog, cat: &str) -> Result<Vec<Stay>> {
+    let mut stays: Vec<Stay> = Vec::new();
+    let mut open: Option<Stay> = None;
+    let mut history = catalog.field_history(cat, keys::CLOWDER, false)?;
+    history.reverse();
+    for e in history {
+        let value = match &e.value {
+            Some(v) => Some(catalog.resolve_entity(v)?),
+            None => None,
+        };
+        if value.as_deref() == open.as_ref().map(|o| o.clowder.as_str()) {
+            continue;
+        }
+        if let Some(mut o) = open.take() {
+            o.end = Some(e.date.clone());
+            stays.push(o);
+        }
+        open = value.map(|clowder| Stay {
+            clowder,
+            start: e.date.clone(),
+            end: None,
+            key: format!("{}:{}", e.device, e.dseq),
+        });
+    }
+    stays.extend(open);
+    let mut kept = Vec::new();
+    for s in stays {
+        if !catalog.is_deleted(&s.clowder)? {
+            kept.push(s);
+        }
+    }
+    Ok(kept)
+}
+
+/// The Places of the Clowders the Cats `cats` lived in, with their
+/// responsible persons (cat-1044).
+pub fn place_records(
+    catalog: &Catalog,
+    cats: &[String],
+    include_private: bool,
+) -> Result<Vec<ShareRecord>> {
+    let mut clowders: Vec<String> = Vec::new();
+    for cat in cats {
+        for s in stays_of(catalog, cat)? {
+            if !clowders.contains(&s.clowder) {
+                clowders.push(s.clowder);
+            }
+        }
+    }
+    let mut records = Vec::new();
+    for clowder in &clowders {
+        records.push(ShareRecord::new(
+            axt_id_of(clowder),
+            types::PLACE,
+            place_value(catalog, clowder, include_private)?.into(),
+        ));
+        if let Some(person) = responsible_person_value(catalog, clowder, include_private)? {
+            records.push(ShareRecord::new(
+                person_id_of(clowder),
+                types::PERSON,
+                person.into(),
+            ));
+        }
+    }
+    Ok(records)
 }
 
 /// The ids in order, each once, resolved to their canonical entity.
@@ -868,6 +1072,98 @@ pub(crate) mod tests {
         assert_eq!(
             pet_value(&c, &mimi, true, false).unwrap().microchip,
             "276098106543210"
+        );
+    }
+
+    fn home(c: &mut Catalog, name: &str) -> String {
+        let id = format!("clowder:{}", new_uuid().unwrap());
+        c.create_clowder(&id, name).unwrap();
+        id
+    }
+
+    #[test]
+    fn a_clowder_goes_as_a_place_related_to_its_responsible_person() {
+        let (_d, mut c) = catalog();
+        let weber = home(&mut c, "Foster home Weber");
+        for (slug, v) in [
+            ("address", "Lindenweg 3, 12345 Berlin"),
+            ("responsible", "Eva Weber"),
+            ("phone", "+49 30 1234"),
+            ("email", "eva@example.org"),
+            ("remarks", "Ring twice"),
+        ] {
+            c.append(&weber, &keys::user_field(slug), Some(v)).unwrap();
+        }
+        let place = place_value(&c, &weber, false).unwrap();
+        assert_eq!(place.name, "Foster home Weber");
+        assert_eq!(
+            place.address.map(|a| a.street).as_deref(),
+            Some("Lindenweg 3, 12345 Berlin")
+        );
+        assert_eq!(place.notes, "Ring twice");
+        assert!(place.phones.is_empty() && place.emails.is_empty());
+        let [relation] = place.relations.as_slice() else {
+            panic!("one relation");
+        };
+        let AxtRelationTarget::RelationRecordTarget(target) = &relation.target else {
+            panic!("a record target");
+        };
+        assert_eq!(target.id, person_id_of(&weber));
+        let person = responsible_person_value(&c, &weber, false)
+            .unwrap()
+            .unwrap();
+        assert_eq!(person.display_name, "Eva Weber");
+        assert_eq!(person.phones[0].number, "+49 30 1234");
+        assert_eq!(person.emails[0].address, "eva@example.org");
+
+        c.set_field_private(&weber, "f:address", true).unwrap();
+        assert!(place_value(&c, &weber, false).unwrap().address.is_none());
+        assert!(place_value(&c, &weber, true).unwrap().address.is_some());
+    }
+
+    #[test]
+    fn without_a_responsible_person_the_place_keeps_phone_and_email() {
+        let (_d, mut c) = catalog();
+        let shelter = home(&mut c, "Shelter");
+        c.append(&shelter, "f:phone", Some("+49 30 9999")).unwrap();
+        assert!(
+            responsible_person_value(&c, &shelter, false)
+                .unwrap()
+                .is_none()
+        );
+        let place = place_value(&c, &shelter, false).unwrap();
+        assert_eq!(place.phones[0].number, "+49 30 9999");
+        assert!(place.relations.is_empty());
+    }
+
+    #[test]
+    fn a_share_carries_the_places_of_every_home_a_cat_lived_in() {
+        let (_d, mut c) = catalog();
+        let foster = home(&mut c, "Foster home");
+        let forever = home(&mut c, "Forever home");
+        c.append(&forever, "f:responsible", Some("Max")).unwrap();
+        let mimi = cat(&mut c, "Mimi");
+        c.move_cat(&mimi, Some(&foster)).unwrap();
+        c.move_cat(&mimi, None).unwrap();
+        c.move_cat(&mimi, Some(&forever)).unwrap();
+        let stays = stays_of(&c, &mimi).unwrap();
+        assert_eq!(
+            stays.iter().map(|s| s.clowder.as_str()).collect::<Vec<_>>(),
+            [foster.as_str(), forever.as_str()]
+        );
+        assert!(stays[0].end.is_some() && stays[1].end.is_none());
+        let records = place_records(&c, &[mimi], false).unwrap();
+        let ids: Vec<_> = records
+            .iter()
+            .map(|r| (r.type_name, r.id.clone()))
+            .collect();
+        assert_eq!(
+            ids,
+            [
+                (types::PLACE, axt_id_of(&foster)),
+                (types::PLACE, axt_id_of(&forever)),
+                (types::PERSON, person_id_of(&forever)),
+            ]
         );
     }
 

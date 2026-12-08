@@ -12,7 +12,7 @@ use serde_json::{Value as Json, json};
 use crate::axt::{axt_type, open_axt_node, types};
 use crate::axt_records::{
     ShareRecord, appointment_records, axt_id_of, document_records, measurement_records, pet_value,
-    task_records,
+    place_records, task_records,
 };
 use crate::{Catalog, Error, Result};
 
@@ -215,6 +215,9 @@ pub fn share_records(
             with_links: kinds.fields,
         });
     }
+    // Where the Cats live and lived goes with them, as their Clowder
+    // membership does in every share.
+    records.extend(place_records(catalog, &ids, include_private)?);
     if kinds.appointments {
         records.extend(appointment_records(catalog, &ids)?);
     }
