@@ -85,6 +85,10 @@ pub enum Modal {
     /// The Catalogs this device holds, and what can be done with them.
     Catalogs,
     Sync,
+    /// Shares with apps (cat-1043).
+    AppShares,
+    /// What a received AXT file brings, before it is taken.
+    AxtPreview,
     /// Hosting a session for a phone in the room.
     InPerson,
     Conflicts,

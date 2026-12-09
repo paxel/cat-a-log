@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{ninguna captura} one{1 captura} other{{n} capturas}}",
   "toyMinutes": "{n, plural, =0{menos de un minuto} one{1 minuto} other{{n} minutos}}",
   "helpPlay": "Juguetes para tu gato, sin anuncios. Un juguete llena la pantalla y la mantiene encendida; cuenta cada pata que lo atrapa. Levantar el dispositivo termina la partida, y también mantener pulsado el candado de la esquina tres segundos. Atrás y los deslizamientos no hacen nada mientras juega.",
-  "helpPlayNeutral": "Juguetes para tu mascota, sin anuncios. Un juguete llena la pantalla y la mantiene encendida; cuenta cada pata que lo atrapa. Levantar el dispositivo termina la partida, y también mantener pulsado el candado de la esquina tres segundos. Atrás y los deslizamientos no hacen nada mientras juega."
+  "helpPlayNeutral": "Juguetes para tu mascota, sin anuncios. Un juguete llena la pantalla y la mantiene encendida; cuenta cada pata que lo atrapa. Levantar el dispositivo termina la partida, y también mantener pulsado el candado de la esquina tres segundos. Atrás y los deslizamientos no hacen nada mientras juega.",
+  "sharesWithApps": "Compartir con apps",
+  "sharesWithAppsSub": "Enviar a otras apps como archivos AXT",
+  "appSharesExplainer": "Una app con la que compartes recibe lo que marcaste en cada archivo que le envías. Una app aparece aquí en cuanto abriste un archivo suyo.",
+  "noAppsYet": "Aún no hay ninguna app. Abre primero un archivo AXT de la app.",
+  "axtSharedCount": "{count, plural, =0{Nada compartido} one{1 compartido} other{{count} compartidos}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Apps bloqueadas",
+  "unblockAppTitle": "¿Aceptar de nuevo archivos de {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Desbloquear",
+  "shareWhatGoes": "Qué se envía",
+  "shareKindAppointments": "Citas",
+  "shareKindMeasurements": "Valores medidos",
+  "shareKindChores": "Tareas",
+  "shareKindFields": "Todos los demás campos",
+  "sendAxtFile": "Enviar archivo",
+  "stopSharing": "Dejar de compartir",
+  "stopSharingTitle": "¿Dejar de compartir con {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "La app conserva lo que ya recibió.",
+  "shareWithApp": "Compartir con una app",
+  "shareWithAppExplainer": "Marca las apps que reciben este gato en cada archivo que les envías.",
+  "shareWithAppExplainerNeutral": "Marca las apps que reciben esta mascota en cada archivo que les envías.",
+  "exportAxtFile": "Archivo AXT para cualquier app",
+  "openAxtFile": "Abrir archivo AXT…",
+  "notAnAxtFile": "No es un archivo AXT, o está dañado.",
+  "axtAppBlocked": "Los archivos de {app} están bloqueados.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "De {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Clave {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Esta app nunca te envió un archivo. Acéptalo solo si sabes de dónde viene.",
+  "axtAcceptAndTake": "Aceptar y tomar",
+  "axtTake": "Tomar",
+  "blockApp": "Bloquear esta app",
+  "blockAppTitle": "¿Bloquear {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Sus archivos se descartan a partir de ahora.",
+  "axtUpdates": "Actualiza {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Campo nuevo {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Omitir",
+  "axtUnitUnknown": "La unidad {unit} no se puede convertir; omitido.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "A qué gato pertenece",
+  "axtChooseCatNeutral": "A qué mascota pertenece",
+  "axtRemovedByApp": "{count, plural, one{1 eliminado por la app} other{{count} eliminados por la app}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nada nuevo de {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 elemento omitido} other{{count} elementos omitidos}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 foto es demasiado grande para el archivo y se queda aquí} other{{count} fotos son demasiado grandes para el archivo y se quedan aquí}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Vincular con un ordenador",
+  "pairWithComputerSub": "Las apps verán este teléfono y el ordenador como un solo remitente.",
+  "pairCheckFingerprint": "Comprueba que el ordenador muestra {fingerprint} y responde allí.",
+  "devicesPaired": "El teléfono y el ordenador están vinculados.",
+  "devicesNotPaired": "El teléfono y el ordenador no se vincularon.",
+  "notAPairingCode": "Esto no es un código de vinculación de un ordenador.",
+  "alreadyPaired": "Este teléfono ya está vinculado.",
+  "addPhone": "Añadir un teléfono",
+  "addPhoneScan": "Escanea este código con el teléfono:",
+  "addPhoneAsk": "¿Muestra el teléfono {fingerprint}?",
+  "addPhoneTake": "Añadir el teléfono"
 }

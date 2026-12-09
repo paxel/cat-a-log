@@ -20,6 +20,8 @@ pub enum SyncAction {
     HostInPerson,
     ExportBundle,
     ImportBundle,
+    /// Shares with apps and AXT files (cat-1043).
+    AppShares,
 }
 
 /// The page's own state: what the last rounds said.
@@ -107,6 +109,12 @@ impl SyncPage {
             });
             if let Some(result) = &self.bundle_result {
                 ui.label(result);
+            }
+            ui.add_space(16.0);
+            ui.strong(t.shares_with_apps());
+            ui.label(t.shares_with_apps_sub());
+            if ui.button(t.shares_with_apps()).clicked() {
+                action = SyncAction::AppShares;
             }
             ui.add_space(16.0);
             ui.strong(t.sync_chooser_in_person());

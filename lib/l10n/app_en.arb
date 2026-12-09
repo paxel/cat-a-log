@@ -2070,5 +2070,158 @@
   "toyMinutes": "{n, plural, =0{under a minute} one{1 minute} other{{n} minutes}}",
   "@toyMinutes": {"placeholders": {"n": {"type": "int"}}},
   "helpPlay": "Toys for your cat, without ads. A toy fills the screen and keeps it on; every paw that catches it counts. Picking the device up ends the game, and so does holding the lock in the corner for three seconds. Back and swipes do nothing while it runs.",
-  "helpPlayNeutral": "Toys for your pet, without ads. A toy fills the screen and keeps it on; every paw that catches it counts. Picking the device up ends the game, and so does holding the lock in the corner for three seconds. Back and swipes do nothing while it runs."
+  "helpPlayNeutral": "Toys for your pet, without ads. A toy fills the screen and keeps it on; every paw that catches it counts. Picking the device up ends the game, and so does holding the lock in the corner for three seconds. Back and swipes do nothing while it runs.",
+  "sharesWithApps": "Shares with apps",
+  "sharesWithAppsSub": "Send to other apps as AXT files",
+  "appSharesExplainer": "An app you share with gets what you ticked in every file you send it. An app shows up here once you opened a file from it.",
+  "noAppsYet": "No app yet. Open an AXT file from the app first.",
+  "axtSharedCount": "{count, plural, =0{Nothing shared} one{1 shared} other{{count} shared}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Blocked apps",
+  "unblockAppTitle": "Take files from {app} again?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Unblock",
+  "shareWhatGoes": "What goes along",
+  "shareKindAppointments": "Appointments",
+  "shareKindMeasurements": "Measured values",
+  "shareKindChores": "Chores",
+  "shareKindFields": "All other fields",
+  "sendAxtFile": "Send file",
+  "stopSharing": "Stop sharing",
+  "stopSharingTitle": "Stop sharing with {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "The app keeps what it already got.",
+  "shareWithApp": "Share with an app",
+  "shareWithAppExplainer": "Tick the apps that get this cat in every file you send them.",
+  "shareWithAppExplainerNeutral": "Tick the apps that get this pet in every file you send them.",
+  "exportAxtFile": "AXT file for any app",
+  "openAxtFile": "Open AXT file…",
+  "notAnAxtFile": "This is not an AXT file, or it is damaged.",
+  "axtAppBlocked": "Files from {app} are blocked.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "From {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Key {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "This app never sent you a file before. Take it only if you know where it comes from.",
+  "axtAcceptAndTake": "Accept and take",
+  "axtTake": "Take",
+  "blockApp": "Block this app",
+  "blockAppTitle": "Block {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Its files are dropped from now on.",
+  "axtUpdates": "Updates {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "New field {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Leave out",
+  "axtUnitUnknown": "The unit {unit} cannot be converted; left out.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Which cat it belongs to",
+  "axtChooseCatNeutral": "Which pet it belongs to",
+  "axtRemovedByApp": "{count, plural, one{1 removed by the app} other{{count} removed by the app}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nothing new from {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 item left out} other{{count} items left out}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 photo is too large for the file and stayed home} other{{count} photos are too large for the file and stayed home}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Pair with a computer",
+  "pairWithComputerSub": "Apps then see this phone and the computer as one sender.",
+  "pairCheckFingerprint": "Check that the computer shows {fingerprint}, then answer there.",
+  "@pairCheckFingerprint": {"placeholders": {"fingerprint": {"type": "String"}}},
+  "devicesPaired": "Phone and computer are paired.",
+  "devicesNotPaired": "Phone and computer were not paired.",
+  "notAPairingCode": "This is not a computer's pairing code.",
+  "alreadyPaired": "This phone is paired already.",
+  "addPhone": "Add a phone",
+  "addPhoneScan": "Scan this code with the phone:",
+  "addPhoneAsk": "Does the phone show {fingerprint}?",
+  "@addPhoneAsk": {"placeholders": {"fingerprint": {"type": "String"}}},
+  "addPhoneTake": "Add the phone"
 }

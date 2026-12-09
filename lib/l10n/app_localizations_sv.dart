@@ -3791,4 +3791,227 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Leksaker för ditt husdjur, utan reklam. En leksak fyller skärmen och håller den tänd; varje tass som fångar den räknas. Att lyfta enheten avslutar leken, liksom att hålla låset i hörnet i tre sekunder. Bakåt och svep gör ingenting medan den pågår.';
+
+  @override
+  String get sharesWithApps => 'Delning med appar';
+
+  @override
+  String get sharesWithAppsSub => 'Skicka till andra appar som AXT-filer';
+
+  @override
+  String get appSharesExplainer =>
+      'En app du delar med får det du har bockat i i varje fil du skickar till den. En app visas här så snart du har öppnat en fil från den.';
+
+  @override
+  String get noAppsYet => 'Ingen app än. Öppna först en AXT-fil från appen.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count delade',
+      one: '1 delad',
+      zero: 'Inget delat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Blockerade appar';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Ta emot filer från $app igen?';
+  }
+
+  @override
+  String get unblockApp => 'Avblockera';
+
+  @override
+  String get shareWhatGoes => 'Vad som följer med';
+
+  @override
+  String get shareKindAppointments => 'Besök';
+
+  @override
+  String get shareKindMeasurements => 'Mätvärden';
+
+  @override
+  String get shareKindChores => 'Sysslor';
+
+  @override
+  String get shareKindFields => 'Alla andra fält';
+
+  @override
+  String get sendAxtFile => 'Skicka fil';
+
+  @override
+  String get stopSharing => 'Sluta dela';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Sluta dela med $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Appen behåller det den redan har fått.';
+
+  @override
+  String get shareWithApp => 'Dela med en app';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Bocka i apparna som får den här katten i varje fil du skickar till dem.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Bocka i apparna som får det här husdjuret i varje fil du skickar till dem.';
+
+  @override
+  String get exportAxtFile => 'AXT-fil för vilken app som helst';
+
+  @override
+  String get openAxtFile => 'Öppna AXT-fil…';
+
+  @override
+  String get notAnAxtFile =>
+      'Det här är ingen AXT-fil, eller så är den skadad.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Filer från $app är blockerade.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Från $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Nyckel $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Den här appen har aldrig skickat dig en fil förut. Ta bara emot den om du vet var den kommer ifrån.';
+
+  @override
+  String get axtAcceptAndTake => 'Godkänn och ta emot';
+
+  @override
+  String get axtTake => 'Ta emot';
+
+  @override
+  String get blockApp => 'Blockera den här appen';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Blockera $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Dess filer kastas från och med nu.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Uppdaterar $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Nytt fält $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Utelämna';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Enheten $unit kan inte räknas om; utelämnad.';
+  }
+
+  @override
+  String get axtChooseCat => 'Vilken katt det hör till';
+
+  @override
+  String get axtChooseCatNeutral => 'Vilket husdjur det hör till';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count borttagna av appen',
+      one: '1 borttagen av appen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Inget nytt från $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count poster utelämnade',
+      one: '1 post utelämnad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foton är för stora för filen och stannade här',
+      one: '1 foto är för stort för filen och stannade här',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Para ihop med en dator';
+
+  @override
+  String get pairWithComputerSub =>
+      'Appar ser då den här telefonen och datorn som en avsändare.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Kontrollera att datorn visar $fingerprint och svara där.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon och dator är ihopparade.';
+
+  @override
+  String get devicesNotPaired => 'Telefon och dator parades inte ihop.';
+
+  @override
+  String get notAPairingCode =>
+      'Det här är ingen parkopplingskod från en dator.';
+
+  @override
+  String get alreadyPaired => 'Den här telefonen är redan ihopparad.';
+
+  @override
+  String get addPhone => 'Lägg till en telefon';
+
+  @override
+  String get addPhoneScan => 'Skanna den här koden med telefonen:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Visar telefonen $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Lägg till telefonen';
 }

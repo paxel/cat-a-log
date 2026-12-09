@@ -3810,4 +3810,226 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Hračky pro tvého mazlíčka, bez reklam. Hračka vyplní obrazovku a nechá ji svítit; počítá se každá tlapka, která ji chytí. Zvednutí zařízení hru ukončí, stejně jako podržení zámku v rohu tři sekundy. Zpět a přejetí během hry nic nedělají.';
+
+  @override
+  String get sharesWithApps => 'Sdílení s aplikacemi';
+
+  @override
+  String get sharesWithAppsSub => 'Posílat jiným aplikacím jako soubory AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'Aplikace, se kterou sdílíš, dostane to, co jsi zaškrtl, v každém souboru, který jí pošleš. Aplikace se tu objeví, jakmile otevřeš soubor od ní.';
+
+  @override
+  String get noAppsYet =>
+      'Zatím žádná aplikace. Nejdřív otevři soubor AXT z té aplikace.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sdíleno: $count',
+      one: '1 sdílená',
+      zero: 'Nic nesdíleno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Blokované aplikace';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Znovu přijímat soubory od $app?';
+  }
+
+  @override
+  String get unblockApp => 'Odblokovat';
+
+  @override
+  String get shareWhatGoes => 'Co se posílá';
+
+  @override
+  String get shareKindAppointments => 'Schůzky';
+
+  @override
+  String get shareKindMeasurements => 'Naměřené hodnoty';
+
+  @override
+  String get shareKindChores => 'Úkoly';
+
+  @override
+  String get shareKindFields => 'Všechna ostatní pole';
+
+  @override
+  String get sendAxtFile => 'Poslat soubor';
+
+  @override
+  String get stopSharing => 'Přestat sdílet';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Přestat sdílet s $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Aplikace si nechá, co už dostala.';
+
+  @override
+  String get shareWithApp => 'Sdílet s aplikací';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Zaškrtni aplikace, které dostanou tuto kočku v každém souboru, který jim pošleš.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Zaškrtni aplikace, které dostanou toto zvíře v každém souboru, který jim pošleš.';
+
+  @override
+  String get exportAxtFile => 'Soubor AXT pro jakoukoli aplikaci';
+
+  @override
+  String get openAxtFile => 'Otevřít soubor AXT…';
+
+  @override
+  String get notAnAxtFile => 'Tohle není soubor AXT, nebo je poškozený.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Soubory od $app jsou blokované.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Od $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Klíč $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Tato aplikace ti ještě nikdy neposlala soubor. Přijmi ho, jen pokud víš, odkud pochází.';
+
+  @override
+  String get axtAcceptAndTake => 'Přijmout a převzít';
+
+  @override
+  String get axtTake => 'Převzít';
+
+  @override
+  String get blockApp => 'Blokovat tuto aplikaci';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Blokovat $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Její soubory se od teď zahazují.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Aktualizuje $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Nové pole $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Vynechat';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Jednotku $unit nelze převést; vynecháno.';
+  }
+
+  @override
+  String get axtChooseCat => 'Ke které kočce patří';
+
+  @override
+  String get axtChooseCatNeutral => 'Ke kterému zvířeti patří';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Odstraněno aplikací: $count',
+      one: '1 odstraněno aplikací',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Nic nového od $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Vynechané položky: $count',
+      one: '1 položka vynechána',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fotky příliš velké na soubor, zůstaly tady: $count',
+      one: '1 fotka je na soubor příliš velká a zůstala tady',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Spárovat s počítačem';
+
+  @override
+  String get pairWithComputerSub =>
+      'Aplikace pak uvidí tento telefon a počítač jako jednoho odesílatele.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Zkontrolujte, že počítač ukazuje $fingerprint, a odpovězte tam.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon a počítač jsou spárované.';
+
+  @override
+  String get devicesNotPaired => 'Telefon a počítač nebyly spárovány.';
+
+  @override
+  String get notAPairingCode => 'Toto není párovací kód počítače.';
+
+  @override
+  String get alreadyPaired => 'Tento telefon je už spárovaný.';
+
+  @override
+  String get addPhone => 'Přidat telefon';
+
+  @override
+  String get addPhoneScan => 'Naskenujte tento kód telefonem:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Ukazuje telefon $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Přidat telefon';
 }

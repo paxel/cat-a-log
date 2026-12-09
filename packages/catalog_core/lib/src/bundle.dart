@@ -112,7 +112,7 @@ void writeZipStreaming(String path, List<int> jsonlBytes,
       final bytes = bytesOf(hash);
       if (bytes == null) continue;
       encoder.addArchiveFile(ArchiveFile('blobs/$hash.jpg', bytes.length, bytes)
-        ..compress = false);
+        ..compression = CompressionType.none);
     }
   } finally {
     encoder.closeSync();
@@ -187,7 +187,7 @@ BundleResult importBundle(CatalogStore store, String path) {
   // beside it — that killed the app on restore.
   final input = InputFileStream(path);
   try {
-    return _importArchive(store, ZipDecoder().decodeBuffer(input));
+    return _importArchive(store, ZipDecoder().decodeStream(input));
   } finally {
     unawaited(input.close());
   }

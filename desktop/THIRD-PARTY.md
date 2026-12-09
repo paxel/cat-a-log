@@ -13,6 +13,7 @@ licences (MIT, Apache-2.0, BSD-3-Clause, Zlib or MPL-2.0). The main ones:
 - ureq (with rustls) — MIT OR Apache-2.0
 - qrcode, barcoders — MIT OR Apache-2.0
 - ttf-parser, ab_glyph — MIT OR Apache-2.0
+- axt-protocol — MIT OR Apache-2.0, with apache-avro — Apache-2.0
 - rfd, open, notify-rust, rodio — MIT OR Apache-2.0
 - ocrs, rten — MIT OR Apache-2.0
 - regex, base64, hex, getrandom, directories — MIT OR Apache-2.0

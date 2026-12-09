@@ -26,6 +26,14 @@ pub enum Error {
     NoAuthor,
     #[error("{0}")]
     Invalid(String),
+    #[error("AXT: {0}")]
+    Axt(String),
+}
+
+impl From<axt_protocol::Error> for Error {
+    fn from(e: axt_protocol::Error) -> Self {
+        Error::Axt(e.to_string())
+    }
 }
 
 impl Error {

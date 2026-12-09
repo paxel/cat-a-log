@@ -37,7 +37,7 @@ void main() {
     for (final f in zip.files) {
       final stored = f.name.startsWith('blobs/');
       // compressionType 0 = stored, 8 = deflated.
-      expect(f.compress, !stored, reason: f.name);
+      expect(f.compression != CompressionType.none, !stored, reason: f.name);
     }
 
     final other = CatalogStore.inMemory()..author = 'other';

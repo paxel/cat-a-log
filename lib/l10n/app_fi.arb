@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{ei saaliita} one{1 saalis} other{{n} saalista}}",
   "toyMinutes": "{n, plural, =0{alle minuutti} one{1 minuutti} other{{n} minuuttia}}",
   "helpPlay": "Leluja kissallesi ilman mainoksia. Lelu täyttää näytön ja pitää sen päällä; jokainen tassu, joka sen nappaa, lasketaan. Laitteen nostaminen lopettaa pelin, samoin kulman lukon painaminen kolmen sekunnin ajan. Takaisin ja pyyhkäisyt eivät tee mitään pelin aikana.",
-  "helpPlayNeutral": "Leluja lemmikillesi ilman mainoksia. Lelu täyttää näytön ja pitää sen päällä; jokainen tassu, joka sen nappaa, lasketaan. Laitteen nostaminen lopettaa pelin, samoin kulman lukon painaminen kolmen sekunnin ajan. Takaisin ja pyyhkäisyt eivät tee mitään pelin aikana."
+  "helpPlayNeutral": "Leluja lemmikillesi ilman mainoksia. Lelu täyttää näytön ja pitää sen päällä; jokainen tassu, joka sen nappaa, lasketaan. Laitteen nostaminen lopettaa pelin, samoin kulman lukon painaminen kolmen sekunnin ajan. Takaisin ja pyyhkäisyt eivät tee mitään pelin aikana.",
+  "sharesWithApps": "Jaot sovellusten kanssa",
+  "sharesWithAppsSub": "Lähetä muille sovelluksille AXT-tiedostoina",
+  "appSharesExplainer": "Sovellus, jonka kanssa jaat, saa valitsemasi asiat jokaisessa sille lähettämässäsi tiedostossa. Sovellus näkyy täällä, kun olet avannut siltä tulleen tiedoston.",
+  "noAppsYet": "Ei vielä sovelluksia. Avaa ensin sovelluksen AXT-tiedosto.",
+  "axtSharedCount": "{count, plural, =0{Ei mitään jaettu} one{1 jaettu} other{{count} jaettu}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Estetyt sovellukset",
+  "unblockAppTitle": "Otetaanko tiedostoja sovelluksesta {app} taas vastaan?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Poista esto",
+  "shareWhatGoes": "Mitä mukana lähtee",
+  "shareKindAppointments": "Ajanvaraukset",
+  "shareKindMeasurements": "Mitatut arvot",
+  "shareKindChores": "Askareet",
+  "shareKindFields": "Kaikki muut kentät",
+  "sendAxtFile": "Lähetä tiedosto",
+  "stopSharing": "Lopeta jakaminen",
+  "stopSharingTitle": "Lopetetaanko jakaminen sovelluksen {app} kanssa?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Sovellus pitää sen, mitä se on jo saanut.",
+  "shareWithApp": "Jaa sovellukselle",
+  "shareWithAppExplainer": "Valitse sovellukset, jotka saavat tämän kissan jokaisessa niille lähettämässäsi tiedostossa.",
+  "shareWithAppExplainerNeutral": "Valitse sovellukset, jotka saavat tämän lemmikin jokaisessa niille lähettämässäsi tiedostossa.",
+  "exportAxtFile": "AXT-tiedosto mille tahansa sovellukselle",
+  "openAxtFile": "Avaa AXT-tiedosto…",
+  "notAnAxtFile": "Tämä ei ole AXT-tiedosto, tai se on vioittunut.",
+  "axtAppBlocked": "Tiedostot sovelluksesta {app} on estetty.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Lähettäjä {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Avain {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Tämä sovellus ei ole koskaan lähettänyt sinulle tiedostoa. Ota se vastaan vain, jos tiedät mistä se tulee.",
+  "axtAcceptAndTake": "Hyväksy ja ota",
+  "axtTake": "Ota",
+  "blockApp": "Estä tämä sovellus",
+  "blockAppTitle": "Estetäänkö {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Sen tiedostot hylätään tästä lähtien.",
+  "axtUpdates": "Päivittää: {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Uusi kenttä {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Jätä pois",
+  "axtUnitUnknown": "Yksikköä {unit} ei voi muuntaa; jätetty pois.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Mihin kissaan se kuuluu",
+  "axtChooseCatNeutral": "Mihin lemmikkiin se kuuluu",
+  "axtRemovedByApp": "{count, plural, one{1 sovelluksen poistama} other{{count} sovelluksen poistamaa}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Ei mitään uutta sovelluksesta {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 kohta jätetty pois} other{{count} kohtaa jätetty pois}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 kuva on liian suuri tiedostoon ja jäi tänne} other{{count} kuvaa on liian suuria tiedostoon ja jäi tänne}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Yhdistä tietokoneeseen",
+  "pairWithComputerSub": "Sovellukset näkevät tämän puhelimen ja tietokoneen silloin yhtenä lähettäjänä.",
+  "pairCheckFingerprint": "Tarkista, että tietokone näyttää {fingerprint}, ja vastaa siellä.",
+  "devicesPaired": "Puhelin ja tietokone on yhdistetty.",
+  "devicesNotPaired": "Puhelinta ja tietokonetta ei yhdistetty.",
+  "notAPairingCode": "Tämä ei ole tietokoneen yhdistämiskoodi.",
+  "alreadyPaired": "Tämä puhelin on jo yhdistetty.",
+  "addPhone": "Lisää puhelin",
+  "addPhoneScan": "Skannaa tämä koodi puhelimella:",
+  "addPhoneAsk": "Näyttääkö puhelin {fingerprint}?",
+  "addPhoneTake": "Lisää puhelin"
 }

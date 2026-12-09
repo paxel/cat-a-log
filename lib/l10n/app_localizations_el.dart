@@ -3805,4 +3805,228 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Παιχνίδια για το κατοικίδιό σου, χωρίς διαφημίσεις. Ένα παιχνίδι γεμίζει την οθόνη και την κρατά αναμμένη· μετρά κάθε πατούσα που το πιάνει. Το σήκωμα της συσκευής τελειώνει το παιχνίδι, όπως και το κράτημα της κλειδαριάς στη γωνία για τρία δευτερόλεπτα. Πίσω και σαρώσεις δεν κάνουν τίποτα όσο τρέχει.';
+
+  @override
+  String get sharesWithApps => 'Κοινοποιήσεις σε εφαρμογές';
+
+  @override
+  String get sharesWithAppsSub => 'Αποστολή σε άλλες εφαρμογές ως αρχεία AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'Μια εφαρμογή με την οποία μοιράζεσαι παίρνει ό,τι τσέκαρες σε κάθε αρχείο που της στέλνεις. Μια εφαρμογή εμφανίζεται εδώ μόλις ανοίξεις ένα αρχείο της.';
+
+  @override
+  String get noAppsYet =>
+      'Καμία εφαρμογή ακόμα. Άνοιξε πρώτα ένα αρχείο AXT από την εφαρμογή.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count κοινόχρηστα',
+      one: '1 κοινόχρηστο',
+      zero: 'Τίποτα κοινόχρηστο',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Αποκλεισμένες εφαρμογές';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Να γίνονται ξανά δεκτά αρχεία από $app;';
+  }
+
+  @override
+  String get unblockApp => 'Άρση αποκλεισμού';
+
+  @override
+  String get shareWhatGoes => 'Τι στέλνεται μαζί';
+
+  @override
+  String get shareKindAppointments => 'Ραντεβού';
+
+  @override
+  String get shareKindMeasurements => 'Μετρημένες τιμές';
+
+  @override
+  String get shareKindChores => 'Δουλειές';
+
+  @override
+  String get shareKindFields => 'Όλα τα άλλα πεδία';
+
+  @override
+  String get sendAxtFile => 'Αποστολή αρχείου';
+
+  @override
+  String get stopSharing => 'Διακοπή κοινοποίησης';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Διακοπή κοινοποίησης με $app;';
+  }
+
+  @override
+  String get stopSharingBody => 'Η εφαρμογή κρατά ό,τι έχει ήδη πάρει.';
+
+  @override
+  String get shareWithApp => 'Κοινοποίηση σε εφαρμογή';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Τσέκαρε τις εφαρμογές που παίρνουν αυτή τη γάτα σε κάθε αρχείο που τους στέλνεις.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Τσέκαρε τις εφαρμογές που παίρνουν αυτό το κατοικίδιο σε κάθε αρχείο που τους στέλνεις.';
+
+  @override
+  String get exportAxtFile => 'Αρχείο AXT για κάθε εφαρμογή';
+
+  @override
+  String get openAxtFile => 'Άνοιγμα αρχείου AXT…';
+
+  @override
+  String get notAnAxtFile => 'Αυτό δεν είναι αρχείο AXT ή είναι κατεστραμμένο.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Τα αρχεία από $app είναι αποκλεισμένα.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Από $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Κλειδί $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Αυτή η εφαρμογή δεν σου έχει στείλει ποτέ αρχείο. Δέξου το μόνο αν ξέρεις από πού έρχεται.';
+
+  @override
+  String get axtAcceptAndTake => 'Αποδοχή και λήψη';
+
+  @override
+  String get axtTake => 'Λήψη';
+
+  @override
+  String get blockApp => 'Αποκλεισμός εφαρμογής';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Αποκλεισμός $app;';
+  }
+
+  @override
+  String get blockAppBody => 'Από τώρα τα αρχεία της απορρίπτονται.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Ενημερώνει $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Νέο πεδίο $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Παράλειψη';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Η μονάδα $unit δεν μετατρέπεται· παραλείφθηκε.';
+  }
+
+  @override
+  String get axtChooseCat => 'Σε ποια γάτα ανήκει';
+
+  @override
+  String get axtChooseCatNeutral => 'Σε ποιο κατοικίδιο ανήκει';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count αφαιρέθηκαν από την εφαρμογή',
+      one: '1 αφαιρέθηκε από την εφαρμογή',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Τίποτα νέο από $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count στοιχεία παραλείφθηκαν',
+      one: '1 στοιχείο παραλείφθηκε',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count φωτογραφίες είναι πολύ μεγάλες για το αρχείο και έμειναν εδώ',
+      one: '1 φωτογραφία είναι πολύ μεγάλη για το αρχείο και έμεινε εδώ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Σύζευξη με υπολογιστή';
+
+  @override
+  String get pairWithComputerSub =>
+      'Οι εφαρμογές βλέπουν τότε αυτό το τηλέφωνο και τον υπολογιστή ως έναν αποστολέα.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Ελέγξτε ότι ο υπολογιστής δείχνει $fingerprint και απαντήστε εκεί.';
+  }
+
+  @override
+  String get devicesPaired => 'Το τηλέφωνο και ο υπολογιστής συζεύχθηκαν.';
+
+  @override
+  String get devicesNotPaired =>
+      'Το τηλέφωνο και ο υπολογιστής δεν συζεύχθηκαν.';
+
+  @override
+  String get notAPairingCode => 'Αυτός δεν είναι κωδικός σύζευξης υπολογιστή.';
+
+  @override
+  String get alreadyPaired => 'Αυτό το τηλέφωνο έχει ήδη συζευχθεί.';
+
+  @override
+  String get addPhone => 'Προσθήκη τηλεφώνου';
+
+  @override
+  String get addPhoneScan => 'Σαρώστε αυτόν τον κωδικό με το τηλέφωνο:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Δείχνει το τηλέφωνο $fingerprint;';
+  }
+
+  @override
+  String get addPhoneTake => 'Προσθήκη του τηλεφώνου';
 }

@@ -3809,4 +3809,226 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Играчке за твог љубимца, без реклама. Играчка испуњава екран и држи га упаљеним; броји се свака шапа која је ухвати. Подизање уређаја завршава игру, као и држање катанца у углу три секунде. Назад и превлачења не раде ништа док траје.';
+
+  @override
+  String get sharesWithApps => 'Дељење са апликацијама';
+
+  @override
+  String get sharesWithAppsSub => 'Шаљи другим апликацијама као AXT датотеке';
+
+  @override
+  String get appSharesExplainer =>
+      'Апликација са којом делиш добија оно што си означио у свакој датотеци коју јој пошаљеш. Апликација се овде појави чим отвориш датотеку од ње.';
+
+  @override
+  String get noAppsYet =>
+      'Још нема апликације. Прво отвори AXT датотеку из те апликације.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Подељено: $count',
+      one: '1 подељена',
+      zero: 'Ништа подељено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Блокиране апликације';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Поново примати датотеке од $app?';
+  }
+
+  @override
+  String get unblockApp => 'Деблокирај';
+
+  @override
+  String get shareWhatGoes => 'Шта иде уз то';
+
+  @override
+  String get shareKindAppointments => 'Термини';
+
+  @override
+  String get shareKindMeasurements => 'Измерене вредности';
+
+  @override
+  String get shareKindChores => 'Задаци';
+
+  @override
+  String get shareKindFields => 'Сва остала поља';
+
+  @override
+  String get sendAxtFile => 'Пошаљи датотеку';
+
+  @override
+  String get stopSharing => 'Престани да делиш';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Престати са дељењем са $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Апликација задржава оно што је већ добила.';
+
+  @override
+  String get shareWithApp => 'Подели са апликацијом';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Означи апликације које добијају ову мачку у свакој датотеци коју им пошаљеш.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Означи апликације које добијају овог љубимца у свакој датотеци коју им пошаљеш.';
+
+  @override
+  String get exportAxtFile => 'AXT датотека за било коју апликацију';
+
+  @override
+  String get openAxtFile => 'Отвори AXT датотеку…';
+
+  @override
+  String get notAnAxtFile => 'Ово није AXT датотека или је оштећена.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Датотеке од $app су блокиране.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Од $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Кључ $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Ова ти апликација никад раније није послала датотеку. Прихвати је само ако знаш одакле долази.';
+
+  @override
+  String get axtAcceptAndTake => 'Прихвати и преузми';
+
+  @override
+  String get axtTake => 'Преузми';
+
+  @override
+  String get blockApp => 'Блокирај ову апликацију';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Блокирати $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Њене датотеке се од сада одбацују.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Ажурира $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Ново поље $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Изостави';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Јединицу $unit није могуће претворити; изостављено.';
+  }
+
+  @override
+  String get axtChooseCat => 'Којој мачки припада';
+
+  @override
+  String get axtChooseCatNeutral => 'Којем љубимцу припада';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Уклонила апликација: $count',
+      one: '1 уклонила апликација',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Ништа ново од $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Изостављене ставке: $count',
+      one: '1 ставка изостављена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Фотографије превелике за датотеку, остале овде: $count',
+      one: '1 фотографија је превелика за датотеку и остала је овде',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Упари са рачунаром';
+
+  @override
+  String get pairWithComputerSub =>
+      'Апликације тада виде овај телефон и рачунар као једног пошиљаоца.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Проверите да ли рачунар приказује $fingerprint, па одговорите тамо.';
+  }
+
+  @override
+  String get devicesPaired => 'Телефон и рачунар су упарени.';
+
+  @override
+  String get devicesNotPaired => 'Телефон и рачунар нису упарени.';
+
+  @override
+  String get notAPairingCode => 'Ово није код за упаривање рачунара.';
+
+  @override
+  String get alreadyPaired => 'Овај телефон је већ упарен.';
+
+  @override
+  String get addPhone => 'Додај телефон';
+
+  @override
+  String get addPhoneScan => 'Скенирајте овај код телефоном:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Да ли телефон приказује $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Додај телефон';
 }

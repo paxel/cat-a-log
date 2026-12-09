@@ -110,6 +110,14 @@ A change of a Cat's Clowder membership, recorded as a dated field change like an
 **Transfer**:
 Taking a Cat, or a Clowder with the Cats living in it, out of one Catalog and into another. Not a Move — it crosses Catalogs and re-stamps the entries under the destination's device, so the two Catalogs can never re-merge through a shared sync partner. The interface says "move to another catalog", because that is what a keeper sees; the model calls it a Transfer.
 
+**AXT file**:
+A file in the open AXT format (`.axt`) that carries records between cat(a)log and another app: Cats as Pets, Appointments, Measurements, Tasks and photos. Not a sync file — the other app is not a sync partner and never sees the Catalog's log (ADR-0012).
+_Avoid_: export (that's a file without a receiver), bundle (that's `.catsync`)
+
+**App Share**:
+A keeper's standing choice of what one other app gets in its AXT files: which Cats, which kinds of their records (Appointments, Measurements, Tasks, photos, cat(a)log Fields), and whether private values go along. Each later file to that app carries the current state; a Cat taken off the share is withdrawn from the app.
+_Avoid_: sync partner (that's a device of the group), subscription
+
 **Adoption**:
 A Move into a Clowder whose Status is forever home. Not a stored status on the Cat — there is no "adopted" flag.
 _Avoid_: adopted state, adoption record

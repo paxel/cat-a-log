@@ -48,9 +48,9 @@ fn main() {
             std::process::exit(1);
         }
     };
-    // A `.catsync` file the app was started with, by a double-click.
+    // A `.catsync` or `.axt` file the app was started with, by a double-click.
     if let Some(arg) = std::env::args().nth(1) {
-        app.open_bundle_file(std::path::Path::new(&arg));
+        app.open_file(std::path::Path::new(&arg));
     }
     app.check_folder();
     let mut viewport = egui::ViewportBuilder::default()

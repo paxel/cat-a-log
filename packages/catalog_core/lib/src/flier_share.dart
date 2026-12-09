@@ -158,7 +158,6 @@ Uint8List catShareBytes(CatalogStore store,
     }
   }
   final zip = ZipEncoder().encode(archive);
-  if (zip == null) throw StateError('The share could not be zipped');
   return Uint8List.fromList(zip);
 }
 

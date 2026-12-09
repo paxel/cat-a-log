@@ -50,7 +50,7 @@ void main() {
     encoder.addArchiveFile(ArchiveFile('entries.jsonl', 0, <int>[]));
     encoder.addArchiveFile(
         ArchiveFile('blobs/${'a' * 64}.jpg', huge.length, huge)
-          ..compress = false);
+          ..compression = CompressionType.none);
     encoder.closeSync();
     final result = importBundle(store, path);
     expect(result.blobsIn, 0);

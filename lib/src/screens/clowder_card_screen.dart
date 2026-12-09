@@ -214,7 +214,7 @@ class _ClowderCardScreenState extends State<ClowderCardScreen> {
       final hash = store.profileImage(cat.id);
       final bytes = hash == null ? null : store.imageBytes(hash);
       if (bytes != null) {
-        thumbs[cat.id] = await Isolate.run(() => pdfThumbnail(bytes));
+        thumbs[cat.id] = await _thumbnailApart(bytes);
       }
     }
     final fonts = await pdfFontsFor(language);
@@ -523,6 +523,11 @@ class _ClowderCardScreenState extends State<ClowderCardScreen> {
     );
   }
 }
+
+/// [pdfThumbnail] in an isolate of its own. A top-level function, so the
+/// closure sent there holds the bytes and nothing of the screen.
+Future<Uint8List> _thumbnailApart(Uint8List bytes) =>
+    Isolate.run(() => pdfThumbnail(bytes));
 
 /// A 240 px JPEG for a card roster tile; the input unchanged when it
 /// does not decode.

@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{ingen fangster} one{1 fangst} other{{n} fangster}}",
   "toyMinutes": "{n, plural, =0{under ett minutt} one{1 minutt} other{{n} minutter}}",
   "helpPlay": "Leker for katten din, uten reklame. En leke fyller skjermen og holder den på; hver pote som fanger den, teller. Å løfte enheten avslutter leken, og det gjør også å holde låsen i hjørnet i tre sekunder. Tilbake og sveip gjør ingenting mens den går.",
-  "helpPlayNeutral": "Leker for kjæledyret ditt, uten reklame. En leke fyller skjermen og holder den på; hver pote som fanger den, teller. Å løfte enheten avslutter leken, og det gjør også å holde låsen i hjørnet i tre sekunder. Tilbake og sveip gjør ingenting mens den går."
+  "helpPlayNeutral": "Leker for kjæledyret ditt, uten reklame. En leke fyller skjermen og holder den på; hver pote som fanger den, teller. Å løfte enheten avslutter leken, og det gjør også å holde låsen i hjørnet i tre sekunder. Tilbake og sveip gjør ingenting mens den går.",
+  "sharesWithApps": "Deling med apper",
+  "sharesWithAppsSub": "Send til andre apper som AXT-filer",
+  "appSharesExplainer": "En app du deler med, får det du har krysset av i hver fil du sender den. En app dukker opp her så snart du har åpnet en fil fra den.",
+  "noAppsYet": "Ingen app ennå. Åpne først en AXT-fil fra appen.",
+  "axtSharedCount": "{count, plural, =0{Ingenting delt} one{1 delt} other{{count} delt}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Blokkerte apper",
+  "unblockAppTitle": "Ta imot filer fra {app} igjen?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Opphev blokkering",
+  "shareWhatGoes": "Hva som følger med",
+  "shareKindAppointments": "Avtaler",
+  "shareKindMeasurements": "Måleverdier",
+  "shareKindChores": "Gjøremål",
+  "shareKindFields": "Alle andre felt",
+  "sendAxtFile": "Send fil",
+  "stopSharing": "Slutt å dele",
+  "stopSharingTitle": "Slutte å dele med {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Appen beholder det den allerede har fått.",
+  "shareWithApp": "Del med en app",
+  "shareWithAppExplainer": "Kryss av appene som får denne katten i hver fil du sender dem.",
+  "shareWithAppExplainerNeutral": "Kryss av appene som får dette kjæledyret i hver fil du sender dem.",
+  "exportAxtFile": "AXT-fil for alle apper",
+  "openAxtFile": "Åpne AXT-fil…",
+  "notAnAxtFile": "Dette er ikke en AXT-fil, eller den er skadet.",
+  "axtAppBlocked": "Filer fra {app} er blokkert.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Fra {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Nøkkel {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Denne appen har aldri sendt deg en fil før. Ta den bare imot hvis du vet hvor den kommer fra.",
+  "axtAcceptAndTake": "Godta og ta imot",
+  "axtTake": "Ta imot",
+  "blockApp": "Blokker denne appen",
+  "blockAppTitle": "Blokkere {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Filene dens forkastes fra nå av.",
+  "axtUpdates": "Oppdaterer {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Nytt felt {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Utelat",
+  "axtUnitUnknown": "Enheten {unit} kan ikke regnes om; utelatt.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Hvilken katt det hører til",
+  "axtChooseCatNeutral": "Hvilket kjæledyr det hører til",
+  "axtRemovedByApp": "{count, plural, one{1 fjernet av appen} other{{count} fjernet av appen}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Ikke noe nytt fra {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 element utelatt} other{{count} elementer utelatt}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 bilde er for stort for filen og ble her} other{{count} bilder er for store for filen og ble her}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Koble til en datamaskin",
+  "pairWithComputerSub": "Apper ser da denne telefonen og datamaskinen som én avsender.",
+  "pairCheckFingerprint": "Sjekk at datamaskinen viser {fingerprint}, og svar der.",
+  "devicesPaired": "Telefon og datamaskin er koblet sammen.",
+  "devicesNotPaired": "Telefon og datamaskin ble ikke koblet sammen.",
+  "notAPairingCode": "Dette er ikke en tilkoblingskode fra en datamaskin.",
+  "alreadyPaired": "Denne telefonen er allerede koblet til.",
+  "addPhone": "Legg til en telefon",
+  "addPhoneScan": "Skann denne koden med telefonen:",
+  "addPhoneAsk": "Viser telefonen {fingerprint}?",
+  "addPhoneTake": "Legg til telefonen"
 }

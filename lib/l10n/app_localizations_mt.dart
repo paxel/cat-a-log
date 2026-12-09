@@ -3810,4 +3810,226 @@ class AppLocalizationsMt extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Ġugarelli għall-annimal tiegħek, mingħajr reklami. Ġugarell jimla l-iskrin u jżommu mixgħul; kull saqajn li taqbdu tgħodd. Li terfa\' l-apparat itemm il-logħba, u hekk ukoll iżżomm is-serratura fil-kantuniera għal tliet sekondi. Lura u l-iswajps ma jagħmlu xejn waqt il-logħba.';
+
+  @override
+  String get sharesWithApps => 'Qsim ma\' apps';
+
+  @override
+  String get sharesWithAppsSub => 'Ibgħat lil apps oħra bħala fajls AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'App li taqsam magħha tirċievi dak li mmarkajt f\'kull fajl li tibgħatilha. App tidher hawn malli tiftaħ fajl minnha.';
+
+  @override
+  String get noAppsYet =>
+      'Għad m\'hemm l-ebda app. L-ewwel iftaħ fajl AXT mill-app.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count maqsumin',
+      one: '1 maqsum',
+      zero: 'Xejn maqsum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Apps imblukkati';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Terġa\' taċċetta fajls minn $app?';
+  }
+
+  @override
+  String get unblockApp => 'Neħħi l-imblukkar';
+
+  @override
+  String get shareWhatGoes => 'X\'imur miegħu';
+
+  @override
+  String get shareKindAppointments => 'Appuntamenti';
+
+  @override
+  String get shareKindMeasurements => 'Valuri mkejla';
+
+  @override
+  String get shareKindChores => 'Xogħlijiet';
+
+  @override
+  String get shareKindFields => 'Il-oqsma l-oħra kollha';
+
+  @override
+  String get sendAxtFile => 'Ibgħat il-fajl';
+
+  @override
+  String get stopSharing => 'Ieqaf aqsam';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Tieqaf taqsam ma\' $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'L-app iżżomm dak li diġà rċeviet.';
+
+  @override
+  String get shareWithApp => 'Aqsam ma\' app';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Immarka l-apps li jirċievu din il-qattusa f\'kull fajl li tibgħatilhom.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Immarka l-apps li jirċievu dan l-annimal f\'kull fajl li tibgħatilhom.';
+
+  @override
+  String get exportAxtFile => 'Fajl AXT għal kwalunkwe app';
+
+  @override
+  String get openAxtFile => 'Iftaħ fajl AXT…';
+
+  @override
+  String get notAnAxtFile => 'Dan mhuwiex fajl AXT, jew huwa bil-ħsara.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Il-fajls minn $app huma mblukkati.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Minn $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Ċavetta $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Din l-app qatt ma bagħtitlek fajl qabel. Ħudu biss jekk taf minn fejn ġej.';
+
+  @override
+  String get axtAcceptAndTake => 'Aċċetta u ħu';
+
+  @override
+  String get axtTake => 'Ħu';
+
+  @override
+  String get blockApp => 'Imblokka din l-app';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Timblokka $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Minn issa \'l quddiem il-fajls tagħha jintremew.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Jaġġorna $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Qasam ġdid $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Ħalli barra';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'L-unità $unit ma tistax tinbidel; tħalliet barra.';
+  }
+
+  @override
+  String get axtChooseCat => 'Għal liema qattus jappartjeni';
+
+  @override
+  String get axtChooseCatNeutral => 'Għal liema annimal jappartjeni';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imneħħija mill-app',
+      one: '1 imneħħi mill-app',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Xejn ġdid minn $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oġġetti tħallew barra',
+      one: '1 oġġett tħalla barra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ritratti kbar wisq għall-fajl u baqgħu hawn',
+      one: '1 ritratt kbir wisq għall-fajl u baqa\' hawn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Ippara ma\' kompjuter';
+
+  @override
+  String get pairWithComputerSub =>
+      'L-apps imbagħad jaraw dan it-telefown u l-kompjuter bħala mittent wieħed.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Iċċekkja li l-kompjuter juri $fingerprint, imbagħad wieġeb hemmhekk.';
+  }
+
+  @override
+  String get devicesPaired => 'It-telefown u l-kompjuter huma pparati.';
+
+  @override
+  String get devicesNotPaired => 'It-telefown u l-kompjuter ma ġewx ipparati.';
+
+  @override
+  String get notAPairingCode => 'Dan mhux kodiċi ta\' tqabbil ta\' kompjuter.';
+
+  @override
+  String get alreadyPaired => 'Dan it-telefown diġà pparat.';
+
+  @override
+  String get addPhone => 'Żid telefown';
+
+  @override
+  String get addPhoneScan => 'Skennja dan il-kodiċi bit-telefown:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'It-telefown juri $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Żid it-telefown';
 }

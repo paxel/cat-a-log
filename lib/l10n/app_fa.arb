@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{بدون گرفتن} one{۱ گرفتن} other{{n} گرفتن}}",
   "toyMinutes": "{n, plural, =0{کمتر از یک دقیقه} one{۱ دقیقه} other{{n} دقیقه}}",
   "helpPlay": "اسباب‌بازی برای گربه‌ات، بدون تبلیغ. اسباب‌بازی صفحه را پر می‌کند و روشن نگه می‌دارد؛ هر پنجه‌ای که آن را بگیرد شمرده می‌شود. برداشتن دستگاه بازی را تمام می‌کند، و نگه داشتن قفل گوشه به مدت سه ثانیه هم. برگشت و کشیدن در طول بازی کاری نمی‌کنند.",
-  "helpPlayNeutral": "اسباب‌بازی برای حیوان خانگی‌ات، بدون تبلیغ. اسباب‌بازی صفحه را پر می‌کند و روشن نگه می‌دارد؛ هر پنجه‌ای که آن را بگیرد شمرده می‌شود. برداشتن دستگاه بازی را تمام می‌کند، و نگه داشتن قفل گوشه به مدت سه ثانیه هم. برگشت و کشیدن در طول بازی کاری نمی‌کنند."
+  "helpPlayNeutral": "اسباب‌بازی برای حیوان خانگی‌ات، بدون تبلیغ. اسباب‌بازی صفحه را پر می‌کند و روشن نگه می‌دارد؛ هر پنجه‌ای که آن را بگیرد شمرده می‌شود. برداشتن دستگاه بازی را تمام می‌کند، و نگه داشتن قفل گوشه به مدت سه ثانیه هم. برگشت و کشیدن در طول بازی کاری نمی‌کنند.",
+  "sharesWithApps": "اشتراک با برنامه‌ها",
+  "sharesWithAppsSub": "ارسال به برنامه‌های دیگر به‌صورت فایل AXT",
+  "appSharesExplainer": "برنامه‌ای که با آن به اشتراک می‌گذاری، هر چه را علامت زده‌ای در هر فایلی که برایش می‌فرستی دریافت می‌کند. برنامه به‌محض اینکه فایلی از آن باز کنی اینجا نمایش داده می‌شود.",
+  "noAppsYet": "هنوز برنامه‌ای نیست. اول یک فایل AXT از آن برنامه باز کن.",
+  "axtSharedCount": "{count, plural, =0{چیزی به اشتراک گذاشته نشده} one{1 مورد مشترک} other{{count} مورد مشترک}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "برنامه‌های مسدود",
+  "unblockAppTitle": "دوباره فایل‌های {app} پذیرفته شود؟",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "رفع مسدودی",
+  "shareWhatGoes": "چه چیزی همراهش می‌رود",
+  "shareKindAppointments": "قرارها",
+  "shareKindMeasurements": "مقادیر اندازه‌گیری‌شده",
+  "shareKindChores": "کارها",
+  "shareKindFields": "همهٔ فیلدهای دیگر",
+  "sendAxtFile": "ارسال فایل",
+  "stopSharing": "توقف اشتراک",
+  "stopSharingTitle": "اشتراک با {app} متوقف شود؟",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "برنامه آنچه را قبلاً گرفته نگه می‌دارد.",
+  "shareWithApp": "اشتراک با یک برنامه",
+  "shareWithAppExplainer": "برنامه‌هایی را علامت بزن که این گربه را در هر فایلی که برایشان می‌فرستی می‌گیرند.",
+  "shareWithAppExplainerNeutral": "برنامه‌هایی را علامت بزن که این حیوان خانگی را در هر فایلی که برایشان می‌فرستی می‌گیرند.",
+  "exportAxtFile": "فایل AXT برای هر برنامه‌ای",
+  "openAxtFile": "باز کردن فایل AXT…",
+  "notAnAxtFile": "این فایل AXT نیست یا آسیب دیده است.",
+  "axtAppBlocked": "فایل‌های {app} مسدود هستند.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "از {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "کلید {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "این برنامه تاکنون فایلی برایت نفرستاده است. فقط اگر می‌دانی از کجا آمده آن را بپذیر.",
+  "axtAcceptAndTake": "پذیرفتن و گرفتن",
+  "axtTake": "گرفتن",
+  "blockApp": "مسدود کردن این برنامه",
+  "blockAppTitle": "{app} مسدود شود؟",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "از این پس فایل‌هایش دور ریخته می‌شوند.",
+  "axtUpdates": "به‌روزرسانی {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "فیلد جدید {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "کنار گذاشتن",
+  "axtUnitUnknown": "واحد {unit} قابل تبدیل نیست؛ کنار گذاشته شد.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "متعلق به کدام گربه است",
+  "axtChooseCatNeutral": "متعلق به کدام حیوان خانگی است",
+  "axtRemovedByApp": "{count, plural, one{1 مورد را برنامه حذف کرد} other{{count} مورد را برنامه حذف کرد}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "چیز تازه‌ای از {app} نیست.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 مورد کنار گذاشته شد} other{{count} مورد کنار گذاشته شد}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 عکس برای فایل خیلی بزرگ است و اینجا ماند} other{{count} عکس برای فایل خیلی بزرگ‌اند و اینجا ماندند}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "جفت کردن با رایانه",
+  "pairWithComputerSub": "برنامه‌ها آنگاه این تلفن و رایانه را یک فرستنده می‌بینند.",
+  "pairCheckFingerprint": "بررسی کنید که رایانه {fingerprint} را نشان می‌دهد، سپس همان‌جا پاسخ دهید.",
+  "devicesPaired": "تلفن و رایانه جفت شدند.",
+  "devicesNotPaired": "تلفن و رایانه جفت نشدند.",
+  "notAPairingCode": "این کد جفت‌سازی یک رایانه نیست.",
+  "alreadyPaired": "این تلفن از قبل جفت شده است.",
+  "addPhone": "افزودن تلفن",
+  "addPhoneScan": "این کد را با تلفن اسکن کنید:",
+  "addPhoneAsk": "آیا تلفن {fingerprint} را نشان می‌دهد؟",
+  "addPhoneTake": "افزودن تلفن"
 }

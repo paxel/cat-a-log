@@ -3862,4 +3862,226 @@ class AppLocalizationsGa extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Bréagáin do do pheata, gan fógraí. Líonann bréagán an scáileán agus coinníonn sé ar siúl é; comhairtear gach lapa a bheireann air. Cuireann ardú an ghléis deireadh leis an gcluiche, agus mar an gcéanna an glas sa chúinne a choinneáil síos ar feadh trí soicind. Ní dhéanann Siar ná svaidhpeanna faic le linn an chluiche.';
+
+  @override
+  String get sharesWithApps => 'Comhroinnt le haipeanna';
+
+  @override
+  String get sharesWithAppsSub => 'Seol chuig aipeanna eile mar chomhaid AXT';
+
+  @override
+  String get appSharesExplainer =>
+      'Faigheann aip a roinneann tú léi a bhfuil marcáilte agat i ngach comhad a sheolann tú chuici. Taispeántar aip anseo chomh luath is a d\'oscail tú comhad uaithi.';
+
+  @override
+  String get noAppsYet =>
+      'Níl aip ar bith fós. Oscail comhad AXT ón aip ar dtús.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count roinnte',
+      one: '1 roinnte',
+      zero: 'Dada roinnte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Aipeanna blocáilte';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Glacadh le comhaid ó $app arís?';
+  }
+
+  @override
+  String get unblockApp => 'Díbhlocáil';
+
+  @override
+  String get shareWhatGoes => 'Cad a théann leis';
+
+  @override
+  String get shareKindAppointments => 'Coinní';
+
+  @override
+  String get shareKindMeasurements => 'Luachanna tomhaiste';
+
+  @override
+  String get shareKindChores => 'Cúraimí';
+
+  @override
+  String get shareKindFields => 'Gach réimse eile';
+
+  @override
+  String get sendAxtFile => 'Seol comhad';
+
+  @override
+  String get stopSharing => 'Stop ag roinnt';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Stop ag roinnt le $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Coinníonn an aip a bhfuair sí cheana.';
+
+  @override
+  String get shareWithApp => 'Roinn le haip';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Marcáil na haipeanna a fhaigheann an cat seo i ngach comhad a sheolann tú chucu.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Marcáil na haipeanna a fhaigheann an peata seo i ngach comhad a sheolann tú chucu.';
+
+  @override
+  String get exportAxtFile => 'Comhad AXT d\'aip ar bith';
+
+  @override
+  String get openAxtFile => 'Oscail comhad AXT…';
+
+  @override
+  String get notAnAxtFile => 'Ní comhad AXT é seo, nó tá sé damáistithe.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Tá comhaid ó $app blocáilte.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Ó $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Eochair $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Níor sheol an aip seo comhad chugat riamh. Glac leis ach amháin má tá a fhios agat cá as a dtagann sé.';
+
+  @override
+  String get axtAcceptAndTake => 'Glac agus tóg';
+
+  @override
+  String get axtTake => 'Tóg';
+
+  @override
+  String get blockApp => 'Blocáil an aip seo';
+
+  @override
+  String blockAppTitle(String app) {
+    return '$app a bhlocáil?';
+  }
+
+  @override
+  String get blockAppBody => 'Caitear a comhaid uaidh seo amach.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Nuashonraíonn $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Réimse nua $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Fág amach';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Ní féidir an t-aonad $unit a thiontú; fágtha amach.';
+  }
+
+  @override
+  String get axtChooseCat => 'Cén cat lena mbaineann sé';
+
+  @override
+  String get axtChooseCatNeutral => 'Cén peata lena mbaineann sé';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bainte ag an aip',
+      one: '1 bainte ag an aip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Dada nua ó $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mír fágtha amach',
+      one: '1 mhír fágtha amach',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tá $count grianghraf rómhór don chomhad agus d\'fhan siad anseo',
+      one: 'Tá 1 grianghraf rómhór don chomhad agus d\'fhan sé anseo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Péireáil le ríomhaire';
+
+  @override
+  String get pairWithComputerSub =>
+      'Feiceann aipeanna an fón seo agus an ríomhaire mar sheoltóir amháin ansin.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Seiceáil go dtaispeánann an ríomhaire $fingerprint, ansin freagair ansin.';
+  }
+
+  @override
+  String get devicesPaired => 'Tá an fón agus an ríomhaire péireáilte.';
+
+  @override
+  String get devicesNotPaired => 'Níor péireáladh an fón agus an ríomhaire.';
+
+  @override
+  String get notAPairingCode => 'Ní cód péireála ríomhaire é seo.';
+
+  @override
+  String get alreadyPaired => 'Tá an fón seo péireáilte cheana.';
+
+  @override
+  String get addPhone => 'Cuir fón leis';
+
+  @override
+  String get addPhoneScan => 'Scan an cód seo leis an bhfón:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'An dtaispeánann an fón $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Cuir an fón leis';
 }

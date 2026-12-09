@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{καμία σύλληψη} one{1 σύλληψη} other{{n} συλλήψεις}}",
   "toyMinutes": "{n, plural, =0{κάτω από ένα λεπτό} one{1 λεπτό} other{{n} λεπτά}}",
   "helpPlay": "Παιχνίδια για τη γάτα σου, χωρίς διαφημίσεις. Ένα παιχνίδι γεμίζει την οθόνη και την κρατά αναμμένη· μετρά κάθε πατούσα που το πιάνει. Το σήκωμα της συσκευής τελειώνει το παιχνίδι, όπως και το κράτημα της κλειδαριάς στη γωνία για τρία δευτερόλεπτα. Πίσω και σαρώσεις δεν κάνουν τίποτα όσο τρέχει.",
-  "helpPlayNeutral": "Παιχνίδια για το κατοικίδιό σου, χωρίς διαφημίσεις. Ένα παιχνίδι γεμίζει την οθόνη και την κρατά αναμμένη· μετρά κάθε πατούσα που το πιάνει. Το σήκωμα της συσκευής τελειώνει το παιχνίδι, όπως και το κράτημα της κλειδαριάς στη γωνία για τρία δευτερόλεπτα. Πίσω και σαρώσεις δεν κάνουν τίποτα όσο τρέχει."
+  "helpPlayNeutral": "Παιχνίδια για το κατοικίδιό σου, χωρίς διαφημίσεις. Ένα παιχνίδι γεμίζει την οθόνη και την κρατά αναμμένη· μετρά κάθε πατούσα που το πιάνει. Το σήκωμα της συσκευής τελειώνει το παιχνίδι, όπως και το κράτημα της κλειδαριάς στη γωνία για τρία δευτερόλεπτα. Πίσω και σαρώσεις δεν κάνουν τίποτα όσο τρέχει.",
+  "sharesWithApps": "Κοινοποιήσεις σε εφαρμογές",
+  "sharesWithAppsSub": "Αποστολή σε άλλες εφαρμογές ως αρχεία AXT",
+  "appSharesExplainer": "Μια εφαρμογή με την οποία μοιράζεσαι παίρνει ό,τι τσέκαρες σε κάθε αρχείο που της στέλνεις. Μια εφαρμογή εμφανίζεται εδώ μόλις ανοίξεις ένα αρχείο της.",
+  "noAppsYet": "Καμία εφαρμογή ακόμα. Άνοιξε πρώτα ένα αρχείο AXT από την εφαρμογή.",
+  "axtSharedCount": "{count, plural, =0{Τίποτα κοινόχρηστο} one{1 κοινόχρηστο} other{{count} κοινόχρηστα}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Αποκλεισμένες εφαρμογές",
+  "unblockAppTitle": "Να γίνονται ξανά δεκτά αρχεία από {app};",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Άρση αποκλεισμού",
+  "shareWhatGoes": "Τι στέλνεται μαζί",
+  "shareKindAppointments": "Ραντεβού",
+  "shareKindMeasurements": "Μετρημένες τιμές",
+  "shareKindChores": "Δουλειές",
+  "shareKindFields": "Όλα τα άλλα πεδία",
+  "sendAxtFile": "Αποστολή αρχείου",
+  "stopSharing": "Διακοπή κοινοποίησης",
+  "stopSharingTitle": "Διακοπή κοινοποίησης με {app};",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Η εφαρμογή κρατά ό,τι έχει ήδη πάρει.",
+  "shareWithApp": "Κοινοποίηση σε εφαρμογή",
+  "shareWithAppExplainer": "Τσέκαρε τις εφαρμογές που παίρνουν αυτή τη γάτα σε κάθε αρχείο που τους στέλνεις.",
+  "shareWithAppExplainerNeutral": "Τσέκαρε τις εφαρμογές που παίρνουν αυτό το κατοικίδιο σε κάθε αρχείο που τους στέλνεις.",
+  "exportAxtFile": "Αρχείο AXT για κάθε εφαρμογή",
+  "openAxtFile": "Άνοιγμα αρχείου AXT…",
+  "notAnAxtFile": "Αυτό δεν είναι αρχείο AXT ή είναι κατεστραμμένο.",
+  "axtAppBlocked": "Τα αρχεία από {app} είναι αποκλεισμένα.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Από {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Κλειδί {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Αυτή η εφαρμογή δεν σου έχει στείλει ποτέ αρχείο. Δέξου το μόνο αν ξέρεις από πού έρχεται.",
+  "axtAcceptAndTake": "Αποδοχή και λήψη",
+  "axtTake": "Λήψη",
+  "blockApp": "Αποκλεισμός εφαρμογής",
+  "blockAppTitle": "Αποκλεισμός {app};",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Από τώρα τα αρχεία της απορρίπτονται.",
+  "axtUpdates": "Ενημερώνει {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Νέο πεδίο {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Παράλειψη",
+  "axtUnitUnknown": "Η μονάδα {unit} δεν μετατρέπεται· παραλείφθηκε.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Σε ποια γάτα ανήκει",
+  "axtChooseCatNeutral": "Σε ποιο κατοικίδιο ανήκει",
+  "axtRemovedByApp": "{count, plural, one{1 αφαιρέθηκε από την εφαρμογή} other{{count} αφαιρέθηκαν από την εφαρμογή}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Τίποτα νέο από {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 στοιχείο παραλείφθηκε} other{{count} στοιχεία παραλείφθηκαν}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 φωτογραφία είναι πολύ μεγάλη για το αρχείο και έμεινε εδώ} other{{count} φωτογραφίες είναι πολύ μεγάλες για το αρχείο και έμειναν εδώ}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Σύζευξη με υπολογιστή",
+  "pairWithComputerSub": "Οι εφαρμογές βλέπουν τότε αυτό το τηλέφωνο και τον υπολογιστή ως έναν αποστολέα.",
+  "pairCheckFingerprint": "Ελέγξτε ότι ο υπολογιστής δείχνει {fingerprint} και απαντήστε εκεί.",
+  "devicesPaired": "Το τηλέφωνο και ο υπολογιστής συζεύχθηκαν.",
+  "devicesNotPaired": "Το τηλέφωνο και ο υπολογιστής δεν συζεύχθηκαν.",
+  "notAPairingCode": "Αυτός δεν είναι κωδικός σύζευξης υπολογιστή.",
+  "alreadyPaired": "Αυτό το τηλέφωνο έχει ήδη συζευχθεί.",
+  "addPhone": "Προσθήκη τηλεφώνου",
+  "addPhoneScan": "Σαρώστε αυτόν τον κωδικό με το τηλέφωνο:",
+  "addPhoneAsk": "Δείχνει το τηλέφωνο {fingerprint};",
+  "addPhoneTake": "Προσθήκη του τηλεφώνου"
 }

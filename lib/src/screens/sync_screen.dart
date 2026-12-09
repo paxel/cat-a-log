@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../auto_backup.dart';
 import '../l10n.dart';
 import 'in_person_screen.dart';
+import 'app_shares_screen.dart';
 import 'messenger_screen.dart';
 import 'remote_screen.dart';
 import '../layout.dart';
@@ -73,6 +74,16 @@ class SyncScreen extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => MessengerScreen(store: store),
+              ),
+            ),
+          ),
+          _ChooserCard(
+            icon: Icons.apps,
+            title: t.sharesWithApps,
+            subtitle: t.sharesWithAppsSub,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => AppSharesScreen(store: store),
               ),
             ),
           ),

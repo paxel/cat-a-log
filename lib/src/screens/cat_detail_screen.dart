@@ -19,6 +19,7 @@ import '../hidden.dart';
 import '../image_provider_cache.dart';
 import '../plausibility.dart';
 import '../share_publicly.dart';
+import 'app_shares_screen.dart';
 import '../l10n.dart';
 import '../merge_dialogs.dart';
 import '../new_field_dialog.dart';
@@ -690,6 +691,15 @@ class _CatDetailScreenState extends State<CatDetailScreen> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => SharePubliclyScreen(store: store, catId: id),
+                ),
+              ),
+            ),
+            PageAction(
+              icon: Icons.apps,
+              label: context.t.shareWithApp,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CatAppSharesScreen(store: store, catId: id),
                 ),
               ),
             ),

@@ -3793,4 +3793,227 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Evcil hayvanın için reklamsız oyuncaklar. Oyuncak ekranı doldurur ve açık tutar; onu yakalayan her pati sayılır. Cihazı kaldırmak oyunu bitirir, köşedeki kilidi üç saniye basılı tutmak da öyle. Oyun sürerken geri ve kaydırmalar hiçbir şey yapmaz.';
+
+  @override
+  String get sharesWithApps => 'Uygulamalarla paylaşımlar';
+
+  @override
+  String get sharesWithAppsSub =>
+      'Diğer uygulamalara AXT dosyası olarak gönder';
+
+  @override
+  String get appSharesExplainer =>
+      'Paylaştığın bir uygulama, ona gönderdiğin her dosyada işaretlediklerini alır. Bir uygulama, ondan gelen bir dosyayı açtığında burada görünür.';
+
+  @override
+  String get noAppsYet =>
+      'Henüz uygulama yok. Önce uygulamadan bir AXT dosyası aç.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count paylaşıldı',
+      one: '1 paylaşıldı',
+      zero: 'Hiçbir şey paylaşılmadı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Engellenen uygulamalar';
+
+  @override
+  String unblockAppTitle(String app) {
+    return '$app uygulamasından yine dosya alınsın mı?';
+  }
+
+  @override
+  String get unblockApp => 'Engeli kaldır';
+
+  @override
+  String get shareWhatGoes => 'Neler gider';
+
+  @override
+  String get shareKindAppointments => 'Randevular';
+
+  @override
+  String get shareKindMeasurements => 'Ölçülen değerler';
+
+  @override
+  String get shareKindChores => 'İşler';
+
+  @override
+  String get shareKindFields => 'Diğer tüm alanlar';
+
+  @override
+  String get sendAxtFile => 'Dosya gönder';
+
+  @override
+  String get stopSharing => 'Paylaşmayı bırak';
+
+  @override
+  String stopSharingTitle(String app) {
+    return '$app ile paylaşım bırakılsın mı?';
+  }
+
+  @override
+  String get stopSharingBody => 'Uygulama aldıklarını saklar.';
+
+  @override
+  String get shareWithApp => 'Bir uygulamayla paylaş';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Bu kediyi gönderdiğin her dosyada alacak uygulamaları işaretle.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Bu evcil hayvanı gönderdiğin her dosyada alacak uygulamaları işaretle.';
+
+  @override
+  String get exportAxtFile => 'Her uygulama için AXT dosyası';
+
+  @override
+  String get openAxtFile => 'AXT dosyası aç…';
+
+  @override
+  String get notAnAxtFile => 'Bu bir AXT dosyası değil ya da bozuk.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return '$app uygulamasından gelen dosyalar engellendi.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Gönderen: $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Anahtar $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Bu uygulama sana daha önce hiç dosya göndermedi. Yalnızca nereden geldiğini biliyorsan kabul et.';
+
+  @override
+  String get axtAcceptAndTake => 'Kabul et ve al';
+
+  @override
+  String get axtTake => 'Al';
+
+  @override
+  String get blockApp => 'Bu uygulamayı engelle';
+
+  @override
+  String blockAppTitle(String app) {
+    return '$app engellensin mi?';
+  }
+
+  @override
+  String get blockAppBody => 'Dosyaları bundan sonra atılır.';
+
+  @override
+  String axtUpdates(String name) {
+    return '$name güncellenir';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Yeni alan $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Dışarıda bırak';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return '$unit birimi dönüştürülemiyor; dışarıda bırakıldı.';
+  }
+
+  @override
+  String get axtChooseCat => 'Hangi kediye ait';
+
+  @override
+  String get axtChooseCatNeutral => 'Hangi evcil hayvana ait';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Uygulama $count tane kaldırdı',
+      one: 'Uygulama 1 tane kaldırdı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return '$app uygulamasından yeni bir şey yok.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count öğe dışarıda bırakıldı',
+      one: '1 öğe dışarıda bırakıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotoğraf dosya için çok büyük, burada kaldı',
+      one: '1 fotoğraf dosya için çok büyük, burada kaldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Bir bilgisayarla eşle';
+
+  @override
+  String get pairWithComputerSub =>
+      'Uygulamalar bu telefonu ve bilgisayarı tek gönderen olarak görür.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Bilgisayarın $fingerprint gösterdiğini kontrol edin ve orada yanıtlayın.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon ve bilgisayar eşlendi.';
+
+  @override
+  String get devicesNotPaired => 'Telefon ve bilgisayar eşlenmedi.';
+
+  @override
+  String get notAPairingCode => 'Bu bir bilgisayarın eşleme kodu değil.';
+
+  @override
+  String get alreadyPaired => 'Bu telefon zaten eşlenmiş.';
+
+  @override
+  String get addPhone => 'Telefon ekle';
+
+  @override
+  String get addPhoneScan => 'Bu kodu telefonla tarayın:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Telefon $fingerprint gösteriyor mu?';
+  }
+
+  @override
+  String get addPhoneTake => 'Telefonu ekle';
 }

@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{אף תפיסה} one{תפיסה אחת} two{שתי תפיסות} other{{n} תפיסות}}",
   "toyMinutes": "{n, plural, =0{פחות מדקה} one{דקה אחת} two{שתי דקות} other{{n} דקות}}",
   "helpPlay": "צעצועים לחתול שלך, בלי פרסומות. צעצוע ממלא את המסך ומשאיר אותו דולק; כל כפה שתופסת אותו נספרת. הרמת המכשיר מסיימת את המשחק, וכך גם החזקת המנעול בפינה שלוש שניות. חזרה והחלקות לא עושות דבר בזמן המשחק.",
-  "helpPlayNeutral": "צעצועים לחיית המחמד שלך, בלי פרסומות. צעצוע ממלא את המסך ומשאיר אותו דולק; כל כפה שתופסת אותו נספרת. הרמת המכשיר מסיימת את המשחק, וכך גם החזקת המנעול בפינה שלוש שניות. חזרה והחלקות לא עושות דבר בזמן המשחק."
+  "helpPlayNeutral": "צעצועים לחיית המחמד שלך, בלי פרסומות. צעצוע ממלא את המסך ומשאיר אותו דולק; כל כפה שתופסת אותו נספרת. הרמת המכשיר מסיימת את המשחק, וכך גם החזקת המנעול בפינה שלוש שניות. חזרה והחלקות לא עושות דבר בזמן המשחק.",
+  "sharesWithApps": "שיתוף עם אפליקציות",
+  "sharesWithAppsSub": "שליחה לאפליקציות אחרות כקובצי AXT",
+  "appSharesExplainer": "אפליקציה שאתה משתף איתה מקבלת את מה שסימנת בכל קובץ שאתה שולח לה. אפליקציה מופיעה כאן ברגע שפתחת ממנה קובץ.",
+  "noAppsYet": "עדיין אין אפליקציה. פתח קודם קובץ AXT מהאפליקציה.",
+  "axtSharedCount": "{count, plural, =0{שום דבר לא משותף} one{1 משותף} other{{count} משותפים}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "אפליקציות חסומות",
+  "unblockAppTitle": "לקבל שוב קבצים מ-{app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "ביטול חסימה",
+  "shareWhatGoes": "מה נשלח יחד",
+  "shareKindAppointments": "תורים",
+  "shareKindMeasurements": "ערכים שנמדדו",
+  "shareKindChores": "מטלות",
+  "shareKindFields": "כל השדות האחרים",
+  "sendAxtFile": "שליחת קובץ",
+  "stopSharing": "הפסקת שיתוף",
+  "stopSharingTitle": "להפסיק לשתף עם {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "האפליקציה שומרת את מה שכבר קיבלה.",
+  "shareWithApp": "שיתוף עם אפליקציה",
+  "shareWithAppExplainer": "סמן את האפליקציות שמקבלות את החתול הזה בכל קובץ שאתה שולח להן.",
+  "shareWithAppExplainerNeutral": "סמן את האפליקציות שמקבלות את חיית המחמד הזו בכל קובץ שאתה שולח להן.",
+  "exportAxtFile": "קובץ AXT לכל אפליקציה",
+  "openAxtFile": "פתיחת קובץ AXT…",
+  "notAnAxtFile": "זה לא קובץ AXT, או שהוא פגום.",
+  "axtAppBlocked": "קבצים מ-{app} חסומים.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "מאת {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "מפתח {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "האפליקציה הזו מעולם לא שלחה לך קובץ. קבל אותו רק אם אתה יודע מאיפה הוא מגיע.",
+  "axtAcceptAndTake": "אישור וקבלה",
+  "axtTake": "קבלה",
+  "blockApp": "חסימת האפליקציה",
+  "blockAppTitle": "לחסום את {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "מעכשיו הקבצים שלה נזרקים.",
+  "axtUpdates": "מעדכן את {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "שדה חדש {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "השמטה",
+  "axtUnitUnknown": "לא ניתן להמיר את היחידה {unit}; הושמט.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "לאיזה חתול זה שייך",
+  "axtChooseCatNeutral": "לאיזו חיית מחמד זה שייך",
+  "axtRemovedByApp": "{count, plural, one{1 הוסר על ידי האפליקציה} other{{count} הוסרו על ידי האפליקציה}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "אין שום דבר חדש מ-{app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{פריט 1 הושמט} other{{count} פריטים הושמטו}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{תמונה 1 גדולה מדי לקובץ ונשארה כאן} other{{count} תמונות גדולות מדי לקובץ ונשארו כאן}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "צימוד למחשב",
+  "pairWithComputerSub": "אפליקציות יראו אז את הטלפון הזה ואת המחשב כשולח אחד.",
+  "pairCheckFingerprint": "בדקו שהמחשב מציג {fingerprint}, ואז ענו שם.",
+  "devicesPaired": "הטלפון והמחשב צומדו.",
+  "devicesNotPaired": "הטלפון והמחשב לא צומדו.",
+  "notAPairingCode": "זה לא קוד צימוד של מחשב.",
+  "alreadyPaired": "הטלפון הזה כבר מצומד.",
+  "addPhone": "הוספת טלפון",
+  "addPhoneScan": "סרקו את הקוד הזה בטלפון:",
+  "addPhoneAsk": "האם הטלפון מציג {fingerprint}?",
+  "addPhoneTake": "הוספת הטלפון"
 }

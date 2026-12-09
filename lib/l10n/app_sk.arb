@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{žiadny úlovok} one{1 úlovok} few{{n} úlovky} other{{n} úlovkov}}",
   "toyMinutes": "{n, plural, =0{menej ako minútu} one{1 minútu} few{{n} minúty} other{{n} minút}}",
   "helpPlay": "Hračky pre tvoju mačku, bez reklám. Hračka vyplní obrazovku a nechá ju svietiť; ráta sa každá labka, ktorá ju chytí. Zdvihnutie zariadenia hru ukončí, rovnako ako podržanie zámku v rohu tri sekundy. Späť a potiahnutia počas hry nerobia nič.",
-  "helpPlayNeutral": "Hračky pre tvojho miláčika, bez reklám. Hračka vyplní obrazovku a nechá ju svietiť; ráta sa každá labka, ktorá ju chytí. Zdvihnutie zariadenia hru ukončí, rovnako ako podržanie zámku v rohu tri sekundy. Späť a potiahnutia počas hry nerobia nič."
+  "helpPlayNeutral": "Hračky pre tvojho miláčika, bez reklám. Hračka vyplní obrazovku a nechá ju svietiť; ráta sa každá labka, ktorá ju chytí. Zdvihnutie zariadenia hru ukončí, rovnako ako podržanie zámku v rohu tri sekundy. Späť a potiahnutia počas hry nerobia nič.",
+  "sharesWithApps": "Zdieľanie s aplikáciami",
+  "sharesWithAppsSub": "Posielať iným aplikáciám ako súbory AXT",
+  "appSharesExplainer": "Aplikácia, s ktorou zdieľaš, dostane to, čo si zaškrtol, v každom súbore, ktorý jej pošleš. Aplikácia sa tu objaví, keď otvoríš súbor od nej.",
+  "noAppsYet": "Zatiaľ žiadna aplikácia. Najprv otvor súbor AXT z tej aplikácie.",
+  "axtSharedCount": "{count, plural, =0{Nič nezdieľané} one{1 zdieľaná} other{Zdieľané: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Blokované aplikácie",
+  "unblockAppTitle": "Znova prijímať súbory od {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Odblokovať",
+  "shareWhatGoes": "Čo sa posiela",
+  "shareKindAppointments": "Návštevy",
+  "shareKindMeasurements": "Namerané hodnoty",
+  "shareKindChores": "Úlohy",
+  "shareKindFields": "Všetky ostatné polia",
+  "sendAxtFile": "Poslať súbor",
+  "stopSharing": "Prestať zdieľať",
+  "stopSharingTitle": "Prestať zdieľať s {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Aplikácia si nechá, čo už dostala.",
+  "shareWithApp": "Zdieľať s aplikáciou",
+  "shareWithAppExplainer": "Zaškrtni aplikácie, ktoré dostanú túto mačku v každom súbore, ktorý im pošleš.",
+  "shareWithAppExplainerNeutral": "Zaškrtni aplikácie, ktoré dostanú toto zviera v každom súbore, ktorý im pošleš.",
+  "exportAxtFile": "Súbor AXT pre akúkoľvek aplikáciu",
+  "openAxtFile": "Otvoriť súbor AXT…",
+  "notAnAxtFile": "Toto nie je súbor AXT alebo je poškodený.",
+  "axtAppBlocked": "Súbory od {app} sú blokované.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Od {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Kľúč {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Táto aplikácia ti ešte nikdy neposlala súbor. Prijmi ho, len ak vieš, odkiaľ pochádza.",
+  "axtAcceptAndTake": "Prijať a prevziať",
+  "axtTake": "Prevziať",
+  "blockApp": "Blokovať túto aplikáciu",
+  "blockAppTitle": "Blokovať {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Jej súbory sa odteraz zahadzujú.",
+  "axtUpdates": "Aktualizuje {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Nové pole {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Vynechať",
+  "axtUnitUnknown": "Jednotku {unit} nemožno previesť; vynechané.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Ku ktorej mačke patrí",
+  "axtChooseCatNeutral": "Ku ktorému zvieraťu patrí",
+  "axtRemovedByApp": "{count, plural, one{1 odstránené aplikáciou} other{Odstránené aplikáciou: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nič nové od {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 položka vynechaná} other{Vynechané položky: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 fotka je na súbor príliš veľká a zostala tu} other{Fotky príliš veľké na súbor, zostali tu: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Spárovať s počítačom",
+  "pairWithComputerSub": "Aplikácie potom uvidia tento telefón a počítač ako jedného odosielateľa.",
+  "pairCheckFingerprint": "Skontrolujte, že počítač ukazuje {fingerprint}, a odpovedzte tam.",
+  "devicesPaired": "Telefón a počítač sú spárované.",
+  "devicesNotPaired": "Telefón a počítač neboli spárované.",
+  "notAPairingCode": "Toto nie je párovací kód počítača.",
+  "alreadyPaired": "Tento telefón je už spárovaný.",
+  "addPhone": "Pridať telefón",
+  "addPhoneScan": "Naskenujte tento kód telefónom:",
+  "addPhoneAsk": "Ukazuje telefón {fingerprint}?",
+  "addPhoneTake": "Pridať telefón"
 }

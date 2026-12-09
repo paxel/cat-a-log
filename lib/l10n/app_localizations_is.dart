@@ -3797,4 +3797,225 @@ class AppLocalizationsIs extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Leikföng fyrir gæludýrið þitt, án auglýsinga. Leikfang fyllir skjáinn og heldur honum kveiktum; hver loppa sem nær því telst. Að lyfta tækinu lýkur leiknum, og eins að halda lásnum í horninu inni í þrjár sekúndur. Til baka og strok gera ekkert á meðan.';
+
+  @override
+  String get sharesWithApps => 'Deilt með öppum';
+
+  @override
+  String get sharesWithAppsSub => 'Senda í önnur öpp sem AXT-skrár';
+
+  @override
+  String get appSharesExplainer =>
+      'App sem þú deilir með fær það sem þú hakaðir við í hverri skrá sem þú sendir því. App birtist hér um leið og þú hefur opnað skrá frá því.';
+
+  @override
+  String get noAppsYet => 'Ekkert app enn. Opnaðu fyrst AXT-skrá frá appinu.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deilt',
+      one: '1 deilt',
+      zero: 'Engu deilt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Útilokuð öpp';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Taka aftur við skrám frá $app?';
+  }
+
+  @override
+  String get unblockApp => 'Hætta útilokun';
+
+  @override
+  String get shareWhatGoes => 'Hvað fylgir með';
+
+  @override
+  String get shareKindAppointments => 'Tímar';
+
+  @override
+  String get shareKindMeasurements => 'Mæld gildi';
+
+  @override
+  String get shareKindChores => 'Verk';
+
+  @override
+  String get shareKindFields => 'Allir aðrir reitir';
+
+  @override
+  String get sendAxtFile => 'Senda skrá';
+
+  @override
+  String get stopSharing => 'Hætta að deila';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Hætta að deila með $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Appið heldur því sem það hefur þegar fengið.';
+
+  @override
+  String get shareWithApp => 'Deila með appi';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Hakaðu við öppin sem fá þennan kött í hverri skrá sem þú sendir þeim.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Hakaðu við öppin sem fá þetta gæludýr í hverri skrá sem þú sendir þeim.';
+
+  @override
+  String get exportAxtFile => 'AXT-skrá fyrir hvaða app sem er';
+
+  @override
+  String get openAxtFile => 'Opna AXT-skrá…';
+
+  @override
+  String get notAnAxtFile => 'Þetta er ekki AXT-skrá, eða hún er skemmd.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Skrár frá $app eru útilokaðar.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Frá $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Lykill $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'Þetta app hefur aldrei sent þér skrá áður. Taktu við henni aðeins ef þú veist hvaðan hún kemur.';
+
+  @override
+  String get axtAcceptAndTake => 'Samþykkja og taka';
+
+  @override
+  String get axtTake => 'Taka';
+
+  @override
+  String get blockApp => 'Útiloka þetta app';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Útiloka $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Skrám þess er hent héðan í frá.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Uppfærir $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Nýr reitur $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Sleppa';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Ekki er hægt að umreikna eininguna $unit; sleppt.';
+  }
+
+  @override
+  String get axtChooseCat => 'Hvaða ketti það tilheyrir';
+
+  @override
+  String get axtChooseCatNeutral => 'Hvaða gæludýri það tilheyrir';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fjarlægð af appinu',
+      one: '1 fjarlægt af appinu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Ekkert nýtt frá $app.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count atriðum sleppt',
+      one: '1 atriði sleppt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count myndir eru of stórar fyrir skrána og urðu eftir',
+      one: '1 mynd er of stór fyrir skrána og varð eftir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Para við tölvu';
+
+  @override
+  String get pairWithComputerSub =>
+      'Forrit sjá þá þennan síma og tölvuna sem einn sendanda.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Athugaðu að tölvan sýni $fingerprint og svaraðu þar.';
+  }
+
+  @override
+  String get devicesPaired => 'Sími og tölva eru pöruð.';
+
+  @override
+  String get devicesNotPaired => 'Sími og tölva voru ekki pöruð.';
+
+  @override
+  String get notAPairingCode => 'Þetta er ekki pörunarkóði tölvu.';
+
+  @override
+  String get alreadyPaired => 'Þessi sími er þegar paraður.';
+
+  @override
+  String get addPhone => 'Bæta við síma';
+
+  @override
+  String get addPhoneScan => 'Skannaðu þennan kóða með símanum:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Sýnir síminn $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Bæta símanum við';
 }

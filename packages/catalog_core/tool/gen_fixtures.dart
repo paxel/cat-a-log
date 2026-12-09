@@ -284,18 +284,18 @@ void _rewriteZip(
     final bytes = edit(f.name, f.content as List<int>);
     if (bytes == null) continue;
     final copy = ArchiveFile(f.name, bytes.length, bytes)
-      ..compress = f.compress
+      ..compression = f.compression
       ..lastModTime = 0;
     fixed.addFile(copy);
   }
   for (final MapEntry(key: name, value: bytes) in extra.entries) {
     fixed.addFile(ArchiveFile(name, bytes.length, bytes)
-      ..compress = false
+      ..compression = CompressionType.none
       ..lastModTime = 0);
   }
   // One stamp for every entry, in UTC: the encoder turns the modification
   // time into DOS time through the machine's own zone, so without this the
   // bundle's bytes differ between a writer in Berlin and one in UTC.
   final bytes = ZipEncoder().encode(fixed, modified: DateTime.utc(1980, 1, 1));
-  File(path).writeAsBytesSync(bytes!);
+  File(path).writeAsBytesSync(bytes);
 }

@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{gan aon ghabháil} one{1 ghabháil} two{{n} ghabháil} few{{n} ghabháil} many{{n} ngabháil} other{{n} gabháil}}",
   "toyMinutes": "{n, plural, =0{níos lú ná nóiméad} one{1 nóiméad} two{{n} nóiméad} few{{n} nóiméad} many{{n} nóiméad} other{{n} nóiméad}}",
   "helpPlay": "Bréagáin do do chat, gan fógraí. Líonann bréagán an scáileán agus coinníonn sé ar siúl é; comhairtear gach lapa a bheireann air. Cuireann ardú an ghléis deireadh leis an gcluiche, agus mar an gcéanna an glas sa chúinne a choinneáil síos ar feadh trí soicind. Ní dhéanann Siar ná svaidhpeanna faic le linn an chluiche.",
-  "helpPlayNeutral": "Bréagáin do do pheata, gan fógraí. Líonann bréagán an scáileán agus coinníonn sé ar siúl é; comhairtear gach lapa a bheireann air. Cuireann ardú an ghléis deireadh leis an gcluiche, agus mar an gcéanna an glas sa chúinne a choinneáil síos ar feadh trí soicind. Ní dhéanann Siar ná svaidhpeanna faic le linn an chluiche."
+  "helpPlayNeutral": "Bréagáin do do pheata, gan fógraí. Líonann bréagán an scáileán agus coinníonn sé ar siúl é; comhairtear gach lapa a bheireann air. Cuireann ardú an ghléis deireadh leis an gcluiche, agus mar an gcéanna an glas sa chúinne a choinneáil síos ar feadh trí soicind. Ní dhéanann Siar ná svaidhpeanna faic le linn an chluiche.",
+  "sharesWithApps": "Comhroinnt le haipeanna",
+  "sharesWithAppsSub": "Seol chuig aipeanna eile mar chomhaid AXT",
+  "appSharesExplainer": "Faigheann aip a roinneann tú léi a bhfuil marcáilte agat i ngach comhad a sheolann tú chuici. Taispeántar aip anseo chomh luath is a d'oscail tú comhad uaithi.",
+  "noAppsYet": "Níl aip ar bith fós. Oscail comhad AXT ón aip ar dtús.",
+  "axtSharedCount": "{count, plural, =0{Dada roinnte} one{1 roinnte} other{{count} roinnte}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Aipeanna blocáilte",
+  "unblockAppTitle": "Glacadh le comhaid ó {app} arís?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Díbhlocáil",
+  "shareWhatGoes": "Cad a théann leis",
+  "shareKindAppointments": "Coinní",
+  "shareKindMeasurements": "Luachanna tomhaiste",
+  "shareKindChores": "Cúraimí",
+  "shareKindFields": "Gach réimse eile",
+  "sendAxtFile": "Seol comhad",
+  "stopSharing": "Stop ag roinnt",
+  "stopSharingTitle": "Stop ag roinnt le {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Coinníonn an aip a bhfuair sí cheana.",
+  "shareWithApp": "Roinn le haip",
+  "shareWithAppExplainer": "Marcáil na haipeanna a fhaigheann an cat seo i ngach comhad a sheolann tú chucu.",
+  "shareWithAppExplainerNeutral": "Marcáil na haipeanna a fhaigheann an peata seo i ngach comhad a sheolann tú chucu.",
+  "exportAxtFile": "Comhad AXT d'aip ar bith",
+  "openAxtFile": "Oscail comhad AXT…",
+  "notAnAxtFile": "Ní comhad AXT é seo, nó tá sé damáistithe.",
+  "axtAppBlocked": "Tá comhaid ó {app} blocáilte.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Ó {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Eochair {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Níor sheol an aip seo comhad chugat riamh. Glac leis ach amháin má tá a fhios agat cá as a dtagann sé.",
+  "axtAcceptAndTake": "Glac agus tóg",
+  "axtTake": "Tóg",
+  "blockApp": "Blocáil an aip seo",
+  "blockAppTitle": "{app} a bhlocáil?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Caitear a comhaid uaidh seo amach.",
+  "axtUpdates": "Nuashonraíonn {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Réimse nua {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Fág amach",
+  "axtUnitUnknown": "Ní féidir an t-aonad {unit} a thiontú; fágtha amach.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Cén cat lena mbaineann sé",
+  "axtChooseCatNeutral": "Cén peata lena mbaineann sé",
+  "axtRemovedByApp": "{count, plural, one{1 bainte ag an aip} other{{count} bainte ag an aip}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Dada nua ó {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 mhír fágtha amach} other{{count} mír fágtha amach}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{Tá 1 grianghraf rómhór don chomhad agus d'fhan sé anseo} other{Tá {count} grianghraf rómhór don chomhad agus d'fhan siad anseo}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Péireáil le ríomhaire",
+  "pairWithComputerSub": "Feiceann aipeanna an fón seo agus an ríomhaire mar sheoltóir amháin ansin.",
+  "pairCheckFingerprint": "Seiceáil go dtaispeánann an ríomhaire {fingerprint}, ansin freagair ansin.",
+  "devicesPaired": "Tá an fón agus an ríomhaire péireáilte.",
+  "devicesNotPaired": "Níor péireáladh an fón agus an ríomhaire.",
+  "notAPairingCode": "Ní cód péireála ríomhaire é seo.",
+  "alreadyPaired": "Tá an fón seo péireáilte cheana.",
+  "addPhone": "Cuir fón leis",
+  "addPhoneScan": "Scan an cód seo leis an bhfón:",
+  "addPhoneAsk": "An dtaispeánann an fón {fingerprint}?",
+  "addPhoneTake": "Cuir an fón leis"
 }

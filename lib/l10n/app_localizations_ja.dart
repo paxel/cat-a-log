@@ -3654,4 +3654,222 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       '広告のないペット用おもちゃ。おもちゃは画面いっぱいに表示され、画面を点けたままにします。捕まえた前足はすべて数えます。端末を持ち上げるか、隅の鍵を3秒間長押しすると終了します。遊んでいる間、戻る操作やスワイプは何もしません。';
+
+  @override
+  String get sharesWithApps => 'アプリとの共有';
+
+  @override
+  String get sharesWithAppsSub => 'AXTファイルとしてほかのアプリに送る';
+
+  @override
+  String get appSharesExplainer =>
+      '共有しているアプリは、送るファイルごとにチェックした内容を受け取ります。アプリは、そのアプリからのファイルを開くとここに表示されます。';
+
+  @override
+  String get noAppsYet => 'まだアプリがありません。まずそのアプリのAXTファイルを開いてください。';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件共有',
+      one: '1件共有',
+      zero: '共有なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'ブロックしたアプリ';
+
+  @override
+  String unblockAppTitle(String app) {
+    return '$appからのファイルをまた受け取りますか？';
+  }
+
+  @override
+  String get unblockApp => 'ブロック解除';
+
+  @override
+  String get shareWhatGoes => '一緒に送るもの';
+
+  @override
+  String get shareKindAppointments => '予約';
+
+  @override
+  String get shareKindMeasurements => '測定値';
+
+  @override
+  String get shareKindChores => 'お世話';
+
+  @override
+  String get shareKindFields => 'その他のすべての項目';
+
+  @override
+  String get sendAxtFile => 'ファイルを送る';
+
+  @override
+  String get stopSharing => '共有をやめる';
+
+  @override
+  String stopSharingTitle(String app) {
+    return '$appとの共有をやめますか？';
+  }
+
+  @override
+  String get stopSharingBody => 'アプリはすでに受け取ったものを保持します。';
+
+  @override
+  String get shareWithApp => 'アプリと共有';
+
+  @override
+  String get shareWithAppExplainer => '送るファイルごとにこの猫を受け取るアプリにチェックを入れてください。';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      '送るファイルごとにこのペットを受け取るアプリにチェックを入れてください。';
+
+  @override
+  String get exportAxtFile => 'どのアプリでも使えるAXTファイル';
+
+  @override
+  String get openAxtFile => 'AXTファイルを開く…';
+
+  @override
+  String get notAnAxtFile => 'AXTファイルではないか、壊れています。';
+
+  @override
+  String axtAppBlocked(String app) {
+    return '$appからのファイルはブロックされています。';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return '$appから';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'キー $key';
+  }
+
+  @override
+  String get axtFirstContact => 'このアプリからファイルが届くのは初めてです。出どころがわかる場合のみ受け取ってください。';
+
+  @override
+  String get axtAcceptAndTake => '承認して取り込む';
+
+  @override
+  String get axtTake => '取り込む';
+
+  @override
+  String get blockApp => 'このアプリをブロック';
+
+  @override
+  String blockAppTitle(String app) {
+    return '$appをブロックしますか？';
+  }
+
+  @override
+  String get blockAppBody => '今後このアプリのファイルは破棄されます。';
+
+  @override
+  String axtUpdates(String name) {
+    return '$nameを更新';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return '新しい項目 $name';
+  }
+
+  @override
+  String get axtLeaveOut => '取り込まない';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return '単位$unitは換算できないため、取り込みません。';
+  }
+
+  @override
+  String get axtChooseCat => 'どの猫のものか';
+
+  @override
+  String get axtChooseCatNeutral => 'どのペットのものか';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'アプリが$count件削除',
+      one: 'アプリが1件削除',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return '$appから新しいものはありません。';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件を取り込みませんでした',
+      one: '1件を取り込みませんでした',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '写真$count枚がファイルには大きすぎるため、端末に残しました',
+      one: '写真1枚がファイルには大きすぎるため、端末に残しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'パソコンとペアリング';
+
+  @override
+  String get pairWithComputerSub => 'アプリからは、このスマホとパソコンが1つの送信元として見えます。';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'パソコンに $fingerprint と表示されているか確認し、パソコンで答えてください。';
+  }
+
+  @override
+  String get devicesPaired => 'スマホとパソコンをペアリングしました。';
+
+  @override
+  String get devicesNotPaired => 'スマホとパソコンはペアリングされませんでした。';
+
+  @override
+  String get notAPairingCode => 'これはパソコンのペアリングコードではありません。';
+
+  @override
+  String get alreadyPaired => 'このスマホはすでにペアリング済みです。';
+
+  @override
+  String get addPhone => 'スマホを追加';
+
+  @override
+  String get addPhoneScan => 'このコードをスマホで読み取ってください:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'スマホに $fingerprint と表示されていますか？';
+  }
+
+  @override
+  String get addPhoneTake => 'スマホを追加';
 }

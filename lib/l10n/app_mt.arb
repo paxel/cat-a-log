@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{l-ebda qabda} one{qabda waħda} other{{n} qabdiet}}",
   "toyMinutes": "{n, plural, =0{inqas minn minuta} one{minuta} other{{n} minuti}}",
   "helpPlay": "Ġugarelli għall-qattus tiegħek, mingħajr reklami. Ġugarell jimla l-iskrin u jżommu mixgħul; kull saqajn li taqbdu tgħodd. Li terfa' l-apparat itemm il-logħba, u hekk ukoll iżżomm is-serratura fil-kantuniera għal tliet sekondi. Lura u l-iswajps ma jagħmlu xejn waqt il-logħba.",
-  "helpPlayNeutral": "Ġugarelli għall-annimal tiegħek, mingħajr reklami. Ġugarell jimla l-iskrin u jżommu mixgħul; kull saqajn li taqbdu tgħodd. Li terfa' l-apparat itemm il-logħba, u hekk ukoll iżżomm is-serratura fil-kantuniera għal tliet sekondi. Lura u l-iswajps ma jagħmlu xejn waqt il-logħba."
+  "helpPlayNeutral": "Ġugarelli għall-annimal tiegħek, mingħajr reklami. Ġugarell jimla l-iskrin u jżommu mixgħul; kull saqajn li taqbdu tgħodd. Li terfa' l-apparat itemm il-logħba, u hekk ukoll iżżomm is-serratura fil-kantuniera għal tliet sekondi. Lura u l-iswajps ma jagħmlu xejn waqt il-logħba.",
+  "sharesWithApps": "Qsim ma' apps",
+  "sharesWithAppsSub": "Ibgħat lil apps oħra bħala fajls AXT",
+  "appSharesExplainer": "App li taqsam magħha tirċievi dak li mmarkajt f'kull fajl li tibgħatilha. App tidher hawn malli tiftaħ fajl minnha.",
+  "noAppsYet": "Għad m'hemm l-ebda app. L-ewwel iftaħ fajl AXT mill-app.",
+  "axtSharedCount": "{count, plural, =0{Xejn maqsum} one{1 maqsum} other{{count} maqsumin}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Apps imblukkati",
+  "unblockAppTitle": "Terġa' taċċetta fajls minn {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Neħħi l-imblukkar",
+  "shareWhatGoes": "X'imur miegħu",
+  "shareKindAppointments": "Appuntamenti",
+  "shareKindMeasurements": "Valuri mkejla",
+  "shareKindChores": "Xogħlijiet",
+  "shareKindFields": "Il-oqsma l-oħra kollha",
+  "sendAxtFile": "Ibgħat il-fajl",
+  "stopSharing": "Ieqaf aqsam",
+  "stopSharingTitle": "Tieqaf taqsam ma' {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "L-app iżżomm dak li diġà rċeviet.",
+  "shareWithApp": "Aqsam ma' app",
+  "shareWithAppExplainer": "Immarka l-apps li jirċievu din il-qattusa f'kull fajl li tibgħatilhom.",
+  "shareWithAppExplainerNeutral": "Immarka l-apps li jirċievu dan l-annimal f'kull fajl li tibgħatilhom.",
+  "exportAxtFile": "Fajl AXT għal kwalunkwe app",
+  "openAxtFile": "Iftaħ fajl AXT…",
+  "notAnAxtFile": "Dan mhuwiex fajl AXT, jew huwa bil-ħsara.",
+  "axtAppBlocked": "Il-fajls minn {app} huma mblukkati.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Minn {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Ċavetta {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Din l-app qatt ma bagħtitlek fajl qabel. Ħudu biss jekk taf minn fejn ġej.",
+  "axtAcceptAndTake": "Aċċetta u ħu",
+  "axtTake": "Ħu",
+  "blockApp": "Imblokka din l-app",
+  "blockAppTitle": "Timblokka {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Minn issa 'l quddiem il-fajls tagħha jintremew.",
+  "axtUpdates": "Jaġġorna {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Qasam ġdid {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Ħalli barra",
+  "axtUnitUnknown": "L-unità {unit} ma tistax tinbidel; tħalliet barra.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Għal liema qattus jappartjeni",
+  "axtChooseCatNeutral": "Għal liema annimal jappartjeni",
+  "axtRemovedByApp": "{count, plural, one{1 imneħħi mill-app} other{{count} imneħħija mill-app}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Xejn ġdid minn {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1 oġġett tħalla barra} other{{count} oġġetti tħallew barra}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 ritratt kbir wisq għall-fajl u baqa' hawn} other{{count} ritratti kbar wisq għall-fajl u baqgħu hawn}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Ippara ma' kompjuter",
+  "pairWithComputerSub": "L-apps imbagħad jaraw dan it-telefown u l-kompjuter bħala mittent wieħed.",
+  "pairCheckFingerprint": "Iċċekkja li l-kompjuter juri {fingerprint}, imbagħad wieġeb hemmhekk.",
+  "devicesPaired": "It-telefown u l-kompjuter huma pparati.",
+  "devicesNotPaired": "It-telefown u l-kompjuter ma ġewx ipparati.",
+  "notAPairingCode": "Dan mhux kodiċi ta' tqabbil ta' kompjuter.",
+  "alreadyPaired": "Dan it-telefown diġà pparat.",
+  "addPhone": "Żid telefown",
+  "addPhoneScan": "Skennja dan il-kodiċi bit-telefown:",
+  "addPhoneAsk": "It-telefown juri {fingerprint}?",
+  "addPhoneTake": "Żid it-telefown"
 }

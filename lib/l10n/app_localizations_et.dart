@@ -3792,4 +3792,226 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get helpPlayNeutral =>
       'Mänguasjad sinu lemmikule, ilma reklaamita. Mänguasi täidab ekraani ja hoiab selle sees; iga käpp, mis selle püüab, loeb. Seadme tõstmine lõpetab mängu, samuti nurgas oleva luku hoidmine kolm sekundit. Tagasi ja pühkimised ei tee mängu ajal midagi.';
+
+  @override
+  String get sharesWithApps => 'Jagamine rakendustega';
+
+  @override
+  String get sharesWithAppsSub => 'Saada teistele rakendustele AXT-failidena';
+
+  @override
+  String get appSharesExplainer =>
+      'Rakendus, kellega jagad, saab iga talle saadetud failiga selle, mille märkisid. Rakendus ilmub siia, kui oled avanud sellelt saadud faili.';
+
+  @override
+  String get noAppsYet =>
+      'Rakendusi veel pole. Ava kõigepealt selle rakenduse AXT-fail.';
+
+  @override
+  String axtSharedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jagatud',
+      one: '1 jagatud',
+      zero: 'Midagi pole jagatud',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get blockedApps => 'Blokeeritud rakendused';
+
+  @override
+  String unblockAppTitle(String app) {
+    return 'Kas võtta failid rakendusest $app jälle vastu?';
+  }
+
+  @override
+  String get unblockApp => 'Eemalda blokeering';
+
+  @override
+  String get shareWhatGoes => 'Mis kaasa läheb';
+
+  @override
+  String get shareKindAppointments => 'Visiidid';
+
+  @override
+  String get shareKindMeasurements => 'Mõõdetud väärtused';
+
+  @override
+  String get shareKindChores => 'Toimetused';
+
+  @override
+  String get shareKindFields => 'Kõik muud väljad';
+
+  @override
+  String get sendAxtFile => 'Saada fail';
+
+  @override
+  String get stopSharing => 'Lõpeta jagamine';
+
+  @override
+  String stopSharingTitle(String app) {
+    return 'Kas lõpetada jagamine rakendusega $app?';
+  }
+
+  @override
+  String get stopSharingBody => 'Rakendus jätab endale selle, mis ta juba sai.';
+
+  @override
+  String get shareWithApp => 'Jaga rakendusega';
+
+  @override
+  String get shareWithAppExplainer =>
+      'Märgi rakendused, mis saavad selle kassi igas neile saadetud failis.';
+
+  @override
+  String get shareWithAppExplainerNeutral =>
+      'Märgi rakendused, mis saavad selle lemmiklooma igas neile saadetud failis.';
+
+  @override
+  String get exportAxtFile => 'AXT-fail mis tahes rakendusele';
+
+  @override
+  String get openAxtFile => 'Ava AXT-fail…';
+
+  @override
+  String get notAnAxtFile => 'See pole AXT-fail või on see rikutud.';
+
+  @override
+  String axtAppBlocked(String app) {
+    return 'Rakenduse $app failid on blokeeritud.';
+  }
+
+  @override
+  String axtFromApp(String app) {
+    return 'Saatja: $app';
+  }
+
+  @override
+  String axtKeyLine(String key) {
+    return 'Võti $key';
+  }
+
+  @override
+  String get axtFirstContact =>
+      'See rakendus pole sulle kunagi faili saatnud. Võta see vastu ainult siis, kui tead, kust see tuleb.';
+
+  @override
+  String get axtAcceptAndTake => 'Nõustu ja võta';
+
+  @override
+  String get axtTake => 'Võta';
+
+  @override
+  String get blockApp => 'Blokeeri see rakendus';
+
+  @override
+  String blockAppTitle(String app) {
+    return 'Kas blokeerida $app?';
+  }
+
+  @override
+  String get blockAppBody => 'Selle faile visatakse nüüdsest ära.';
+
+  @override
+  String axtUpdates(String name) {
+    return 'Uuendab: $name';
+  }
+
+  @override
+  String axtNewField(String name) {
+    return 'Uus väli $name';
+  }
+
+  @override
+  String get axtLeaveOut => 'Jäta välja';
+
+  @override
+  String axtUnitUnknown(String unit) {
+    return 'Ühikut $unit ei saa teisendada; välja jäetud.';
+  }
+
+  @override
+  String get axtChooseCat => 'Millisele kassile see kuulub';
+
+  @override
+  String get axtChooseCatNeutral => 'Millisele lemmikloomale see kuulub';
+
+  @override
+  String axtRemovedByApp(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rakenduse poolt eemaldatud',
+      one: '1 rakenduse poolt eemaldatud',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtNothingNew(String app) {
+    return 'Rakendusest $app pole midagi uut.';
+  }
+
+  @override
+  String axtLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kirjet välja jäetud',
+      one: '1 kirje välja jäetud',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String axtPhotosTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotot on faili jaoks liiga suured ja jäid siia',
+      one: '1 foto on faili jaoks liiga suur ja jäi siia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pairWithComputer => 'Seo arvutiga';
+
+  @override
+  String get pairWithComputerSub =>
+      'Rakendused näevad siis seda telefoni ja arvutit ühe saatjana.';
+
+  @override
+  String pairCheckFingerprint(String fingerprint) {
+    return 'Kontrolli, et arvuti näitab $fingerprint, ja vasta seal.';
+  }
+
+  @override
+  String get devicesPaired => 'Telefon ja arvuti on seotud.';
+
+  @override
+  String get devicesNotPaired => 'Telefoni ja arvutit ei seotud.';
+
+  @override
+  String get notAPairingCode => 'See pole arvuti sidumiskood.';
+
+  @override
+  String get alreadyPaired => 'See telefon on juba seotud.';
+
+  @override
+  String get addPhone => 'Lisa telefon';
+
+  @override
+  String get addPhoneScan => 'Skanni see kood telefoniga:';
+
+  @override
+  String addPhoneAsk(String fingerprint) {
+    return 'Kas telefon näitab $fingerprint?';
+  }
+
+  @override
+  String get addPhoneTake => 'Lisa telefon';
 }

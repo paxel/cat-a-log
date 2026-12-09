@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{捕獲なし} other{{n}回捕獲}}",
   "toyMinutes": "{n, plural, =0{1分未満} other{{n}分}}",
   "helpPlay": "広告のない猫用おもちゃ。おもちゃは画面いっぱいに表示され、画面を点けたままにします。捕まえた前足はすべて数えます。端末を持ち上げるか、隅の鍵を3秒間長押しすると終了します。遊んでいる間、戻る操作やスワイプは何もしません。",
-  "helpPlayNeutral": "広告のないペット用おもちゃ。おもちゃは画面いっぱいに表示され、画面を点けたままにします。捕まえた前足はすべて数えます。端末を持ち上げるか、隅の鍵を3秒間長押しすると終了します。遊んでいる間、戻る操作やスワイプは何もしません。"
+  "helpPlayNeutral": "広告のないペット用おもちゃ。おもちゃは画面いっぱいに表示され、画面を点けたままにします。捕まえた前足はすべて数えます。端末を持ち上げるか、隅の鍵を3秒間長押しすると終了します。遊んでいる間、戻る操作やスワイプは何もしません。",
+  "sharesWithApps": "アプリとの共有",
+  "sharesWithAppsSub": "AXTファイルとしてほかのアプリに送る",
+  "appSharesExplainer": "共有しているアプリは、送るファイルごとにチェックした内容を受け取ります。アプリは、そのアプリからのファイルを開くとここに表示されます。",
+  "noAppsYet": "まだアプリがありません。まずそのアプリのAXTファイルを開いてください。",
+  "axtSharedCount": "{count, plural, =0{共有なし} one{1件共有} other{{count}件共有}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "ブロックしたアプリ",
+  "unblockAppTitle": "{app}からのファイルをまた受け取りますか？",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "ブロック解除",
+  "shareWhatGoes": "一緒に送るもの",
+  "shareKindAppointments": "予約",
+  "shareKindMeasurements": "測定値",
+  "shareKindChores": "お世話",
+  "shareKindFields": "その他のすべての項目",
+  "sendAxtFile": "ファイルを送る",
+  "stopSharing": "共有をやめる",
+  "stopSharingTitle": "{app}との共有をやめますか？",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "アプリはすでに受け取ったものを保持します。",
+  "shareWithApp": "アプリと共有",
+  "shareWithAppExplainer": "送るファイルごとにこの猫を受け取るアプリにチェックを入れてください。",
+  "shareWithAppExplainerNeutral": "送るファイルごとにこのペットを受け取るアプリにチェックを入れてください。",
+  "exportAxtFile": "どのアプリでも使えるAXTファイル",
+  "openAxtFile": "AXTファイルを開く…",
+  "notAnAxtFile": "AXTファイルではないか、壊れています。",
+  "axtAppBlocked": "{app}からのファイルはブロックされています。",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "{app}から",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "キー {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "このアプリからファイルが届くのは初めてです。出どころがわかる場合のみ受け取ってください。",
+  "axtAcceptAndTake": "承認して取り込む",
+  "axtTake": "取り込む",
+  "blockApp": "このアプリをブロック",
+  "blockAppTitle": "{app}をブロックしますか？",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "今後このアプリのファイルは破棄されます。",
+  "axtUpdates": "{name}を更新",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "新しい項目 {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "取り込まない",
+  "axtUnitUnknown": "単位{unit}は換算できないため、取り込みません。",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "どの猫のものか",
+  "axtChooseCatNeutral": "どのペットのものか",
+  "axtRemovedByApp": "{count, plural, one{アプリが1件削除} other{アプリが{count}件削除}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "{app}から新しいものはありません。",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{1件を取り込みませんでした} other{{count}件を取り込みませんでした}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{写真1枚がファイルには大きすぎるため、端末に残しました} other{写真{count}枚がファイルには大きすぎるため、端末に残しました}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "パソコンとペアリング",
+  "pairWithComputerSub": "アプリからは、このスマホとパソコンが1つの送信元として見えます。",
+  "pairCheckFingerprint": "パソコンに {fingerprint} と表示されているか確認し、パソコンで答えてください。",
+  "devicesPaired": "スマホとパソコンをペアリングしました。",
+  "devicesNotPaired": "スマホとパソコンはペアリングされませんでした。",
+  "notAPairingCode": "これはパソコンのペアリングコードではありません。",
+  "alreadyPaired": "このスマホはすでにペアリング済みです。",
+  "addPhone": "スマホを追加",
+  "addPhoneScan": "このコードをスマホで読み取ってください:",
+  "addPhoneAsk": "スマホに {fingerprint} と表示されていますか？",
+  "addPhoneTake": "スマホを追加"
 }

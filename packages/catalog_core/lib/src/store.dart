@@ -185,6 +185,10 @@ class CatalogStore {
         dseq   INTEGER NOT NULL,
         PRIMARY KEY (device, dseq)
       );
+      CREATE TABLE IF NOT EXISTS axt (
+        key   TEXT PRIMARY KEY,
+        value BLOB NOT NULL
+      );
     ''');
     final store = CatalogStore._(db, blobs);
     store._ensureDeviceId();
@@ -533,6 +537,9 @@ class CatalogStore {
   /// none do — a kill halfway through a move or a merge must not leave
   /// half a cat.
   T transaction<T>(T Function() body) {
+    // Inside an open transaction (an AXT file being applied) the body
+    // joins it: that one lands or rolls back as a whole.
+    if (!_db.autocommit) return body();
     _db.execute('BEGIN');
     try {
       final result = body();
@@ -543,6 +550,59 @@ class CatalogStore {
       rethrow;
     }
   }
+
+  /// Runs [body] as one SQLite transaction that may wait in between, as
+  /// the AXT library's do: its state and the entries a received file
+  /// writes land together or not at all (cat-1031).
+  Future<T> transactionAsync<T>(Future<T> Function() body) async {
+    if (!_db.autocommit) return body();
+    _db.execute('BEGIN');
+    try {
+      final result = await body();
+      _db.execute('COMMIT');
+      return result;
+    } catch (_) {
+      _db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
+
+  // ------------------------------------------------------------------- AXT
+
+  /// The value the AXT library keeps under [key] for this catalog, or null.
+  Uint8List? axtRead(String key) {
+    final rows = _db.select('SELECT value FROM axt WHERE key = ?', [key]);
+    return rows.isEmpty ? null : rows.first['value'] as Uint8List;
+  }
+
+  void axtWrite(String key, Uint8List value) => _db.execute(
+      'INSERT OR REPLACE INTO axt (key, value) VALUES (?, ?)', [key, value]);
+
+  void axtDelete(String key) =>
+      _db.execute('DELETE FROM axt WHERE key = ?', [key]);
+
+  /// The AXT library's keys that begin with [prefix].
+  List<String> axtKeys(String prefix) => [
+        for (final r in _db.select(
+            'SELECT key FROM axt WHERE substr(key, 1, ?) = ?',
+            [prefix.length, prefix]))
+          r['key'] as String,
+      ];
+
+  /// The seed of this catalog's AXT signing key on this device, made on
+  /// first use. Apart from [signingKey]: apps that only receive never get
+  /// the key that signs the catalog's entries (cat-1031).
+  Uint8List get axtSeed {
+    final stored = _rawSetting('axtseed');
+    if (stored != null) return fromHex(stored);
+    final key = SigningKey.generate();
+    _rawSet('axtseed', key.seedHex);
+    return key.seed;
+  }
+
+  /// Gives this catalog a new AXT key on this device: after a join to a
+  /// device set that was asked and not completed (cat-1047).
+  void renewAxtSeed() => _rawSet('axtseed', SigningKey.generate().seedHex);
 
   bool _closed = false;
 
@@ -568,6 +628,21 @@ class CatalogStore {
     final rows = _db
         .select('SELECT value FROM local_settings WHERE key = ?', ['author']);
     return rows.isEmpty ? null : rows.first['value'] as String;
+  }
+
+  String? _writingAs;
+
+  /// Runs [body] with every entry it writes attributed to [name]: the
+  /// values a file from another app brings carry that app as their Author
+  /// (cat-1038), while this device signs them as always.
+  Future<T> writingAs<T>(String name, Future<T> Function() body) async {
+    final before = _writingAs;
+    _writingAs = name;
+    try {
+      return await body();
+    } finally {
+      _writingAs = before;
+    }
   }
 
   set author(String? name) {
@@ -814,7 +889,7 @@ class CatalogStore {
   /// overrides it (seeding).
   void append(String entity, String field, String? value,
       {DateTime? date, String? as, bool reminder = false}) {
-    final by = as ?? author;
+    final by = as ?? _writingAs ?? author;
     if (by == null) throw StateError('No author configured');
     final now = clock().toUtc();
     final device = deviceId;
@@ -1469,6 +1544,10 @@ class CatalogStore {
       final info = img.findDecoderForData(bytes)?.startDecode(bytes);
       if (info == null) return false;
       return info.width * info.height > maxImagePixels;
+    } on img.ImageException {
+      // The decoder knows the format and refuses the header itself: since
+      // image 4.13 that is how a wall of pixels is answered (cat-1029).
+      return true;
     } catch (_) {
       // Not even a readable header: nothing here to decode big.
       return false;

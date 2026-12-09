@@ -11,6 +11,13 @@ pub mod achievements;
 pub mod agenda;
 pub mod appointments;
 pub mod archive;
+pub mod axt;
+/// The AXT library, for the values the GUI reads from a received file.
+pub use axt_protocol;
+pub mod axt_receive;
+pub mod axt_records;
+pub mod axt_set;
+pub mod axt_shares;
 pub mod backup;
 mod bundle;
 mod catalog;

@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{nė vieno pagavimo} one{{n} pagavimas} few{{n} pagavimai} other{{n} pagavimų}}",
   "toyMinutes": "{n, plural, =0{mažiau nei minutė} one{{n} minutė} few{{n} minutės} other{{n} minučių}}",
   "helpPlay": "Žaislai tavo katei, be reklamų. Žaislas užpildo ekraną ir laiko jį įjungtą; skaičiuojama kiekviena letena, kuri jį pagauna. Pakėlus įrenginį žaidimas baigiasi, taip pat tris sekundes palaikius spyną kampe. Atgal ir braukimai žaidžiant nieko nedaro.",
-  "helpPlayNeutral": "Žaislai tavo augintiniui, be reklamų. Žaislas užpildo ekraną ir laiko jį įjungtą; skaičiuojama kiekviena letena, kuri jį pagauna. Pakėlus įrenginį žaidimas baigiasi, taip pat tris sekundes palaikius spyną kampe. Atgal ir braukimai žaidžiant nieko nedaro."
+  "helpPlayNeutral": "Žaislai tavo augintiniui, be reklamų. Žaislas užpildo ekraną ir laiko jį įjungtą; skaičiuojama kiekviena letena, kuri jį pagauna. Pakėlus įrenginį žaidimas baigiasi, taip pat tris sekundes palaikius spyną kampe. Atgal ir braukimai žaidžiant nieko nedaro.",
+  "sharesWithApps": "Bendrinimas su programėlėmis",
+  "sharesWithAppsSub": "Siųsti kitoms programėlėms AXT failais",
+  "appSharesExplainer": "Programėlė, su kuria bendrini, gauna tai, ką pažymėjai, kiekviename jai siunčiamame faile. Programėlė čia atsiranda, kai atidarai iš jos gautą failą.",
+  "noAppsYet": "Programėlių dar nėra. Pirmiausia atidaryk tos programėlės AXT failą.",
+  "axtSharedCount": "{count, plural, =0{Nieko nebendrinama} one{Bendrinama: 1} other{Bendrinama: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Užblokuotos programėlės",
+  "unblockAppTitle": "Vėl priimti failus iš {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Atblokuoti",
+  "shareWhatGoes": "Kas siunčiama kartu",
+  "shareKindAppointments": "Vizitai",
+  "shareKindMeasurements": "Išmatuotos vertės",
+  "shareKindChores": "Darbai",
+  "shareKindFields": "Visi kiti laukai",
+  "sendAxtFile": "Siųsti failą",
+  "stopSharing": "Nebebendrinti",
+  "stopSharingTitle": "Nebebendrinti su {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Programėlė pasilieka tai, ką jau gavo.",
+  "shareWithApp": "Bendrinti su programėle",
+  "shareWithAppExplainer": "Pažymėk programėles, kurios gauna šią katę kiekviename joms siunčiamame faile.",
+  "shareWithAppExplainerNeutral": "Pažymėk programėles, kurios gauna šį augintinį kiekviename joms siunčiamame faile.",
+  "exportAxtFile": "AXT failas bet kuriai programėlei",
+  "openAxtFile": "Atidaryti AXT failą…",
+  "notAnAxtFile": "Tai ne AXT failas arba jis sugadintas.",
+  "axtAppBlocked": "Failai iš {app} užblokuoti.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Iš {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Raktas {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Ši programėlė tau dar niekada nesiuntė failo. Priimk jį tik jei žinai, iš kur jis.",
+  "axtAcceptAndTake": "Priimti ir paimti",
+  "axtTake": "Paimti",
+  "blockApp": "Blokuoti šią programėlę",
+  "blockAppTitle": "Blokuoti {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Nuo šiol jos failai atmetami.",
+  "axtUpdates": "Atnaujina {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Naujas laukas {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Praleisti",
+  "axtUnitUnknown": "Vieneto {unit} perskaičiuoti nepavyksta; praleista.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "Kuriai katei priklauso",
+  "axtChooseCatNeutral": "Kuriam augintiniui priklauso",
+  "axtRemovedByApp": "{count, plural, one{Programėlė pašalino: 1} other{Programėlė pašalino: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Nieko naujo iš {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{Praleista: 1} other{Praleista: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 nuotrauka per didelė failui ir liko čia} other{Per didelės failui nuotraukos liko čia: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Susieti su kompiuteriu",
+  "pairWithComputerSub": "Tada programos mato šį telefoną ir kompiuterį kaip vieną siuntėją.",
+  "pairCheckFingerprint": "Patikrinkite, ar kompiuteris rodo {fingerprint}, ir atsakykite ten.",
+  "devicesPaired": "Telefonas ir kompiuteris susieti.",
+  "devicesNotPaired": "Telefonas ir kompiuteris nebuvo susieti.",
+  "notAPairingCode": "Tai ne kompiuterio susiejimo kodas.",
+  "alreadyPaired": "Šis telefonas jau susietas.",
+  "addPhone": "Pridėti telefoną",
+  "addPhoneScan": "Nuskaitykite šį kodą telefonu:",
+  "addPhoneAsk": "Ar telefonas rodo {fingerprint}?",
+  "addPhoneTake": "Pridėti telefoną"
 }

@@ -1264,5 +1264,156 @@
   "toyCatches": "{n, plural, =0{жодної ловлі} one{{n} ловля} few{{n} ловлі} many{{n} ловель} other{{n} ловлі}}",
   "toyMinutes": "{n, plural, =0{менше хвилини} one{{n} хвилину} few{{n} хвилини} many{{n} хвилин} other{{n} хвилини}}",
   "helpPlay": "Іграшки для твого кота, без реклами. Іграшка заповнює екран і не дає йому згаснути; рахується кожна лапа, що її впіймає. Підняття пристрою закінчує гру, як і утримання замка в куті три секунди. Назад і свайпи під час гри нічого не роблять.",
-  "helpPlayNeutral": "Іграшки для твого улюбленця, без реклами. Іграшка заповнює екран і не дає йому згаснути; рахується кожна лапа, що її впіймає. Підняття пристрою закінчує гру, як і утримання замка в куті три секунди. Назад і свайпи під час гри нічого не роблять."
+  "helpPlayNeutral": "Іграшки для твого улюбленця, без реклами. Іграшка заповнює екран і не дає йому згаснути; рахується кожна лапа, що її впіймає. Підняття пристрою закінчує гру, як і утримання замка в куті три секунди. Назад і свайпи під час гри нічого не роблять.",
+  "sharesWithApps": "Обмін із застосунками",
+  "sharesWithAppsSub": "Надсилати іншим застосункам файлами AXT",
+  "appSharesExplainer": "Застосунок, з яким ти ділишся, отримує позначене тобою в кожному файлі, який ти йому надсилаєш. Застосунок з'являється тут, щойно ти відкриєш файл від нього.",
+  "noAppsYet": "Поки немає застосунків. Спершу відкрий файл AXT із цього застосунку.",
+  "axtSharedCount": "{count, plural, =0{Нічого не передано} one{Передано: 1} other{Передано: {count}}}",
+  "@axtSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "blockedApps": "Заблоковані застосунки",
+  "unblockAppTitle": "Знову приймати файли від {app}?",
+  "@unblockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockApp": "Розблокувати",
+  "shareWhatGoes": "Що надсилається",
+  "shareKindAppointments": "Візити",
+  "shareKindMeasurements": "Виміряні значення",
+  "shareKindChores": "Справи",
+  "shareKindFields": "Усі інші поля",
+  "sendAxtFile": "Надіслати файл",
+  "stopSharing": "Припинити обмін",
+  "stopSharingTitle": "Припинити обмін з {app}?",
+  "@stopSharingTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "stopSharingBody": "Застосунок збереже те, що вже отримав.",
+  "shareWithApp": "Поділитися із застосунком",
+  "shareWithAppExplainer": "Познач застосунки, які отримують цю кішку в кожному файлі, який ти їм надсилаєш.",
+  "shareWithAppExplainerNeutral": "Познач застосунки, які отримують цього улюбленця в кожному файлі, який ти їм надсилаєш.",
+  "exportAxtFile": "Файл AXT для будь-якого застосунку",
+  "openAxtFile": "Відкрити файл AXT…",
+  "notAnAxtFile": "Це не файл AXT, або він пошкоджений.",
+  "axtAppBlocked": "Файли від {app} заблоковано.",
+  "@axtAppBlocked": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFromApp": "Від {app}",
+  "@axtFromApp": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtKeyLine": "Ключ {key}",
+  "@axtKeyLine": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "axtFirstContact": "Цей застосунок ще ніколи не надсилав тобі файл. Приймай його, лише якщо знаєш, звідки він.",
+  "axtAcceptAndTake": "Прийняти й узяти",
+  "axtTake": "Узяти",
+  "blockApp": "Заблокувати застосунок",
+  "blockAppTitle": "Заблокувати {app}?",
+  "@blockAppTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "blockAppBody": "Відтепер його файли відкидаються.",
+  "axtUpdates": "Оновлює {name}",
+  "@axtUpdates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtNewField": "Нове поле {name}",
+  "@axtNewField": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeaveOut": "Пропустити",
+  "axtUnitUnknown": "Одиницю {unit} не можна перерахувати; пропущено.",
+  "@axtUnitUnknown": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "axtChooseCat": "До якої кішки належить",
+  "axtChooseCatNeutral": "До якого улюбленця належить",
+  "axtRemovedByApp": "{count, plural, one{Вилучено застосунком: 1} other{Вилучено застосунком: {count}}}",
+  "@axtRemovedByApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtNothingNew": "Нічого нового від {app}.",
+  "@axtNothingNew": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "axtLeftOut": "{count, plural, one{Пропущено: 1} other{Пропущено: {count}}}",
+  "@axtLeftOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "axtPhotosTooLarge": "{count, plural, one{1 фото завелике для файлу й залишилося тут} other{Фото, завеликі для файлу, залишилися тут: {count}}}",
+  "@axtPhotosTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pairWithComputer": "Поєднати з комп'ютером",
+  "pairWithComputerSub": "Тоді застосунки бачать цей телефон і комп'ютер як одного відправника.",
+  "pairCheckFingerprint": "Перевірте, що комп'ютер показує {fingerprint}, і дайте відповідь там.",
+  "devicesPaired": "Телефон і комп'ютер поєднано.",
+  "devicesNotPaired": "Телефон і комп'ютер не поєднано.",
+  "notAPairingCode": "Це не код поєднання комп'ютера.",
+  "alreadyPaired": "Цей телефон уже поєднано.",
+  "addPhone": "Додати телефон",
+  "addPhoneScan": "Відскануйте цей код телефоном:",
+  "addPhoneAsk": "Телефон показує {fingerprint}?",
+  "addPhoneTake": "Додати телефон"
 }

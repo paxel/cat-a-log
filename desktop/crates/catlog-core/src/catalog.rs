@@ -71,6 +71,9 @@ pub struct Catalog {
     /// and the deleted set were a full scan of the log per value read,
     /// which made every list quadratic in the catalog's size.
     cache: RefCell<Cache>,
+    /// The Author of what is written while [`Catalog::writing_as`] runs:
+    /// another app's file is written under its name, not the keeper's.
+    author_override: Option<String>,
 }
 
 /// The read cache and the generation it belongs to. Every write to the
@@ -95,6 +98,18 @@ impl Catalog {
         std::fs::create_dir_all(&images).map_err(|e| Error::io(&images, e))?;
         let db = Connection::open(dir.join("catalog.db"))?;
         Self::init(db, images)
+    }
+
+    /// This Catalog opened again on a connection of its own, for work on
+    /// another thread; an error for one in memory.
+    pub fn reopen(&self) -> Result<Catalog> {
+        let dir = self
+            .db
+            .path()
+            .filter(|path| !path.is_empty())
+            .and_then(|path| Path::new(path).parent())
+            .ok_or_else(|| Error::Invalid("a Catalog in memory cannot be opened again".into()))?;
+        Catalog::open(dir)
     }
 
     /// A throwaway Catalog in memory, photos in a temporary directory
@@ -146,6 +161,10 @@ impl Catalog {
                label TEXT,
                at    TEXT NOT NULL
              );
+             CREATE TABLE IF NOT EXISTS axt (
+               key   TEXT PRIMARY KEY,
+               value BLOB NOT NULL
+             );
              CREATE TABLE IF NOT EXISTS voids (
                device TEXT NOT NULL,
                dseq   INTEGER NOT NULL,
@@ -172,6 +191,7 @@ impl Catalog {
                     .unwrap_or(1),
                 ..Cache::default()
             }),
+            author_override: None,
         };
         catalog.ensure_device_id()?;
         catalog.rebuild_voids()?;
@@ -606,6 +626,41 @@ impl Catalog {
         self.raw_set("author", name)
     }
 
+    /// Runs `body` with every entry it appends written by `author`
+    /// instead of the device's Author, as what an AXT file brings is
+    /// written by the app that sent it (cat-1042).
+    pub fn writing_as<T>(
+        &mut self,
+        author: &str,
+        body: impl FnOnce(&mut Catalog) -> Result<T>,
+    ) -> Result<T> {
+        let previous = self.author_override.replace(author.to_string());
+        let result = body(self);
+        self.author_override = previous;
+        result
+    }
+
+    /// Runs `body` in one savepoint: kept when it succeeds and `commit`
+    /// is set, rolled back otherwise, so a dry run leaves nothing behind
+    /// (cat-1042). Savepoints nest inside the AXT library's own.
+    pub(crate) fn savepoint<T>(
+        &mut self,
+        commit: bool,
+        body: impl FnOnce(&mut Catalog) -> Result<T>,
+    ) -> Result<T> {
+        self.db.execute_batch("SAVEPOINT catlog")?;
+        let result = body(self);
+        if commit && result.is_ok() {
+            self.db.execute_batch("RELEASE catlog")?;
+        } else {
+            self.db
+                .execute_batch("ROLLBACK TO catlog; RELEASE catlog")?;
+            // What was read inside may be cached; it is gone now.
+            self.touch();
+        }
+        result
+    }
+
     // --------------------------------------------------------------- voids
 
     fn rebuild_voids(&self) -> Result<()> {
@@ -810,7 +865,11 @@ impl Catalog {
         date: Option<&str>,
         reminder: bool,
     ) -> Result<()> {
-        let author = self.author().ok_or(Error::NoAuthor)?;
+        let author = self
+            .author_override
+            .clone()
+            .or_else(|| self.author())
+            .ok_or(Error::NoAuthor)?;
         let now = self.now();
         let date = date.map(crate::entry::iso).unwrap_or_else(|| now.clone());
         let device = self.device_id();

@@ -10,6 +10,8 @@ repository.workspace = true
 name = "catlog_core"
 
 [dependencies]
+# AXT files to and from other apps (cat-1041).
+axt-protocol = "0.5.0"
 rusqlite = { version = "0.43", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
 # Documents keep their keys in the order the phones write them.
