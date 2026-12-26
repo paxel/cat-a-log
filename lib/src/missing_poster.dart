@@ -131,7 +131,7 @@ pw.Document missingPosterPdf(PosterContent c, PdfFonts fonts) {
     theme: fonts.theme,
   );
   final width = posterWidth;
-  final bold = pw.TextStyle(fontWeight: pw.FontWeight.bold);
+  const bold = pw.TextStyle(fontWeight: pw.FontWeight.bold);
   final sizes = posterTitleSizes(
     lines: [
       ...c.lines,

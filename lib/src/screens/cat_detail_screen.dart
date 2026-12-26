@@ -586,7 +586,7 @@ class _CatDetailScreenState extends State<CatDetailScreen> {
                   // The entry is here, the bytes are not (a sync
                   // that never fetched them): say so instead of
                   // leaving a hole with a badge on it.
-                  MissingPhoto(),
+                  const MissingPhoto(),
                 if (hash == profile)
                   const Align(
                     alignment: Alignment.topRight,
