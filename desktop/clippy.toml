@@ -4,3 +4,7 @@ allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-panic-in-tests = true
 allow-indexing-slicing-in-tests = true
+# egui's geometry is f32 arithmetic, which overflows to infinity and never
+# panics, and Sense's minus is a set difference of bit flags; every other
+# type's arithmetic is checked (the lint set of paxel/gates, cat-1049).
+arithmetic-side-effects-allowed = ["egui::Vec2", "egui::Pos2", "egui::Rect", "egui::Rangef", "egui::Sense"]

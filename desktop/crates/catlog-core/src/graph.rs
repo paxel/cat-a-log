@@ -30,7 +30,7 @@ pub fn smooth_curve(points: &[GraphPoint], from: i64, to: i64, samples: usize) -
     if points.len() < 2 {
         return points.to_vec();
     }
-    let span = (to - from).max(1) as f64;
+    let span = to.saturating_sub(from).max(1) as f64;
     let sigma = span / 12.0;
     let first = first.at as f64;
     let last = last.at as f64;

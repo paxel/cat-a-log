@@ -69,7 +69,7 @@ impl Rows {
         self.out.push(Entry {
             seq: -1,
             device: self.device.clone(),
-            dseq: self.out.len() as i64 + 1,
+            dseq: (self.out.len() as i64).saturating_add(1),
             entity: entity.to_string(),
             field: field.to_string(),
             value: value.map(String::from),

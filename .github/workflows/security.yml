@@ -1,26 +1,26 @@
-# Fails only when a dependency has a known vulnerability (OSV database, from pubspec.lock and desktop/Cargo.lock). Runs weekly and
-# on demand, because new advisories appear without any change in this repo.
-# Notices without a fix, such as an unmaintained package, are accepted with a reason in
-# desktop/osv-scanner.toml; anything not listed there fails it.
 name: Security
 
+# Weekly, and by hand: the release gate without a version, strict. It fails on every open
+# code-scanning or secret-scanning alert that code-scanning-ignores.toml does not accept, on a
+# known vulnerability, on an unmaintained dependency and on a licence outside the allowlist,
+# and when an accepted finding's date has passed: that is the review.
 on:
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "23 5 * * 1"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  osv-scanner:
-    name: Vulnerable dependencies (OSV-Scanner)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: osv-scanner
-        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
-        with:
-          scan-args: |-
-            --recursive
-            ./
+  gate:
+    uses: paxel/gates/.github/workflows/release-gate.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+    permissions:
+      contents: read
+      security-events: read
+      pull-requests: read
+      checks: read
+    with:
+      strict: true
+    secrets:
+      alerts-token: ${{ secrets.GATES_ALERTS_TOKEN }}

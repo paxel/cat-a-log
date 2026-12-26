@@ -1,167 +1,192 @@
+# Every check of a pull request: the gates of paxel/gates (its standard.toml) for what they
+# cover, and this repository's own jobs for the rest (docs/adr/0013-move-to-gates.md). A branch
+# gets its run through its pull request. summer gets one run per merge, which keeps its
+# SonarQube Cloud analysis current.
+#
+#   vulns              gates vulns.yml: OSV-Scanner on every lockfile, the licence allowlist;
+#                      exceptions in the osv-scanner.toml beside each lockfile
+#   rust               gates rust.yml for desktop/: the lint set, fmt, clippy and tests, and
+#                      clippy on Windows and macOS
+#   dart               gates dart.yml: format, strict analysis, tests and the coverage ratchet
+#                      of the app and the Dart core
+#   phone              what dart.yml does not check: no `!` null assertion, translations
+#   desktop            what rust.yml does not check: render and snapshot tests, the fixtures
+#                      both ways between the Dart and the Rust core, the Rust coverage ratchet
+#   tools              the Python tools' tests
+#   apk                the signed release APK
+#   sonar              gates sonar.yml, with the coverage the jobs above measured
 name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: [summer]
   pull_request:
 
-# Read-only by default; a job that writes widens it itself.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
-  test:
-    name: Analyze & test (Linux)
+  vulns:
+    uses: paxel/gates/.github/workflows/vulns.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+
+  rust:
+    uses: paxel/gates/.github/workflows/rust.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+    with:
+      root: desktop
+      apt-packages: libasound2-dev pkg-config mesa-vulkan-drivers libvulkan1
+      # Measured per crate by the desktop job below, with cargo llvm-cov.
+      coverage: ""
+      also-on: '["windows-latest","macos-latest"]'
+
+  dart:
+    uses: paxel/gates/.github/workflows/dart.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+    with:
+      apt-packages: libsqlite3-dev
+      packages: |
+        flutter-app .
+        dart-core packages/catalog_core
+
+  phone:
+    name: Phone checks (null assertions, translations)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          persist-credentials: false
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
-      - name: Install sqlite3 for pure-Dart core tests
-        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
-      # The app, the Dart core and the tools, formatted as `dart format`
-      # writes them (cat-1008). It reads each package's language version
-      # from .dart_tool/package_config.json, so the packages come first.
-      - name: Dart format
-        run: |
-          flutter pub get
-          (cd packages/catalog_core && dart pub get)
-          dart format --output=none --set-exit-if-changed .
-      - name: Core — analyze and test
-        working-directory: packages/catalog_core
-        run: |
-          dart pub get
-          dart analyze --fatal-infos
-          dart test
       # No `!` null assertion outside tests (cat-1015), in the core and the
       # app: the Dart counterpart of the desktop's ban on panics.
       - name: No null assertion outside tests
         working-directory: packages/catalog_core
-        run: dart run tool/no_null_assertions.dart lib ../../lib
-      - name: Core — the fixture corpus the desktop core is tested against is current
-        working-directory: packages/catalog_core
         run: |
-          dart run tool/gen_fixtures.dart ../../desktop/fixtures
-          git diff --exit-code -- ../../desktop/fixtures
-      - name: App — analyze and test
-        run: |
-          flutter pub get
-          flutter analyze --fatal-infos
-          flutter test
+          dart pub get
+          dart run tool/no_null_assertions.dart lib ../../lib
       # flutter pub get runs gen-l10n, which lists every message missing
       # in a locale in build/untranslated.json (l10n.yaml); any of them
       # fails the build (cat-1009).
       - name: No untranslated strings
-        run: test "$(tr -d '[:space:]' < build/untranslated.json)" = "{}"
-      - name: Tools — test
-        run: python3 -m unittest discover -s tool -p 'test_*.py'
-      # Line coverage of the Dart core and the app against
-      # tool/coverage-floors.txt (cat-1016).
-      - name: Coverage floors — Dart core and app
-        run: tool/coverage.sh dart-core flutter-app
-
-  # Known vulnerabilities in any lockfile (pubspec.lock, the core's
-  # pubspec.lock, desktop/Cargo.lock) fail every push (cat-1004). A notice
-  # that a crate is unmaintained is listed but does not fail;
-  # tool/osv_gate.py decides. Ignores live in desktop/osv-scanner.toml, each
-  # with a reason and an ignoreUntil date. The weekly Security run stays
-  # stricter: there an unmaintained notice fails too.
-  osv-scanner:
-    name: ${{ github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork && 'Vulnerable dependencies (OSV-Scanner) (runs on push)' || 'Vulnerable dependencies (OSV-Scanner)' }}
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Exits 1 on any finding, unmaintained notices too; the next step
-      # decides from the results, and fails when there are none.
-      - name: osv-scanner
-        continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
-        with:
-          scan-args: |-
-            --format=json
-            --output-file=osv-results.json
-            --recursive
-            ./
-      - name: No known vulnerability (unmaintained notices reported only)
-        run: python3 tool/osv_gate.py osv-results.json
-
-  # The desktop's dependencies (cat-1022): RustSec advisories, unsound
-  # and yanked crates, licences outside desktop/deny.toml's list and
-  # unknown sources fail every push.
-  cargo-deny:
-    name: cargo-deny
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-        with:
-          manifest-path: desktop/Cargo.toml
-          command: check advisories licenses sources
+        run: |
+          flutter pub get
+          test "$(tr -d '[:space:]' < build/untranslated.json)" = "{}"
 
   desktop:
-    name: Desktop (Rust)
+    name: Desktop (render, snapshots, fixtures, coverage)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: desktop
+    # The coverage build's test binaries with full debug info would fill
+    # the runner's disk.
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
         with:
-          components: rustfmt, clippy, llvm-tools-preview
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: desktop
-      - name: System dependencies (software Vulkan for the render tests)
+          persist-credentials: false
+      - name: System libraries (ALSA, software Vulkan for the render tests, sqlite3 for the Dart core)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            mesa-vulkan-drivers libvulkan1 pkg-config libasound2-dev
-      - run: cargo fmt --check
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo test --workspace --locked
-      - name: Render tests (headless wgpu)
-        run: cargo test -p catlog-gui --test render --locked -- --ignored
-      - name: Snapshot tests (the look of the six views and a card)
-        run: cargo test -p catlog-gui --test snapshots --locked -- --ignored
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+            libasound2-dev pkg-config mesa-vulkan-drivers libvulkan1 libsqlite3-dev
+      - name: Toolchain from desktop/rust-toolchain.toml
+        working-directory: desktop
+        run: |
+          rustup toolchain install
+          rustup component add llvm-tools-preview
+          rustc --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          tool: cargo-llvm-cov
-      # Line coverage per crate against tool/coverage-floors.txt (cat-1016):
-      # below its floor fails; the floors only rise.
-      - name: Coverage floors — Rust core, GUI and l10n
-        run: ../tool/coverage.sh rust-core rust-gui rust-l10n
+          workspaces: desktop
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: ${{ steps.flutter.outputs.version }}
+          cache: true
+      - name: The fixture corpus the desktop core is tested against is current
+        working-directory: packages/catalog_core
+        run: |
+          dart pub get
+          dart run tool/gen_fixtures.dart ../../desktop/fixtures
+          git diff --exit-code -- ../../desktop/fixtures
+      # One test at a time: with several software Vulkan devices open at once, the test
+      # process now and then died with a segmentation fault.
+      - name: Render tests (headless wgpu)
+        working-directory: desktop
+        run: cargo test -p catlog-gui --test render --locked -- --ignored --test-threads=1
+      - name: Snapshot tests (the look of the six views and a card)
+        working-directory: desktop
+        run: cargo test -p catlog-gui --test snapshots --locked -- --ignored --test-threads=1
       - name: Reverse corpus — the desktop writes, the Dart core reads
+        working-directory: desktop
         run: cargo run -p catlog-core --example reverse_corpus --locked -- target/reverse
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
-      - name: Install sqlite3 for the Dart core
-        run: sudo apt-get install -y --no-install-recommends libsqlite3-dev
       - name: Dart core reads what the desktop wrote
         working-directory: packages/catalog_core
         env:
           CATLOG_REVERSE_DIR: ../../desktop/target/reverse
-        run: |
-          dart pub get
-          dart test test/reverse_corpus_test.dart
+        run: dart test test/reverse_corpus_test.dart
+      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        with:
+          tool: cargo-llvm-cov
+      - name: Coverage of the Rust core, GUI and l10n
+        run: tool/coverage.sh rust-core rust-gui rust-l10n
+      - uses: paxel/gates/actions/ratchet@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+        with:
+          parts: |
+            rust-core
+            rust-gui
+            rust-l10n
+      # cargo llvm-cov names every file with the runner's absolute path;
+      # SonarQube Cloud's job finds only paths relative to the repository.
+      - name: Name the covered files relative to the repository
+        run: sed -i "s|^SF:$GITHUB_WORKSPACE/|SF:|" coverage/rust-*.lcov
+      - name: Keep the coverage for SonarQube Cloud
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-desktop
+          path: coverage/rust-*.lcov
+          if-no-files-found: error
+
+  tools:
+    name: Tools (Python unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tool -p 'test_*.py'
 
   apk:
     name: Android APK
     runs-on: ubuntu-latest
-    needs: test
+    needs: dart
+    # Dependabot's runs and forks get no secrets, so there is no keystore to sign with.
+    if: github.event.pull_request.user.login != 'dependabot[bot]' && !github.event.pull_request.head.repo.fork
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
       - name: Write signing config from secrets
         run: |
@@ -178,3 +203,10 @@ jobs:
         with:
           name: catlog-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+  sonar:
+    needs: [rust, dart, desktop]
+    uses: paxel/gates/.github/workflows/sonar.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+    permissions:
+      contents: read
+      id-token: write

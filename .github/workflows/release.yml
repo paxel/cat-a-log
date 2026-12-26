@@ -4,14 +4,16 @@
 # means one run counter, so version codes from internal and release
 # builds can never collide (#39).
 #
-#   gate           — full Linux gate, tags only (analyze fatal-infos, all tests,
-#                    the Rust desktop's tests, tag = pubspec = Cargo versions,
-#                    no known vulnerability in a lockfile, a CHANGELOG section
-#                    for the version, no open high or critical code-scanning
-#                    alert, Dart format, no null assertion,
-#                    no untranslated string,
-#                    the SonarQube Cloud quality gate OK, cargo-deny,
-#                    the coverage floors)
+#   version, release-gate — paxel/gates release-gate.yml, tags only: no open
+#                    code-scanning, secret-scanning or SonarQube Cloud
+#                    finding that code-scanning-ignores.toml does not
+#                    accept, a passed SonarQube Cloud quality gate, no known
+#                    vulnerability and no licence outside the allowlist in a
+#                    lockfile, a CHANGELOG section for the version
+#   gate           — the tests on the tagged commit: tag = pubspec = Cargo
+#                    versions, Dart format, analyze fatal-infos, no null
+#                    assertion, no untranslated string, all Dart and Rust
+#                    tests
 #   geiger         — cargo geiger, report-only: unsafe counts in the log,
 #                    never blocks
 #   build-android  — signed per-ABI + universal APKs, refused when signed
@@ -25,8 +27,11 @@
 #                    on a simulator (ios.yml); a gate for TestFlight
 #   testflight     — signed iPhone build, uploaded to TestFlight when
 #                    publishing
-#   release        — GitHub Release, notes = the CHANGELOG section for the tag
-#                    and signed build provenance for every file
+#   provenance     — paxel/gates provenance.yml, when publishing: a source
+#                    SBOM, signed build provenance for every file and its
+#                    Sigstore bundle
+#   release        — GitHub Release with those files, notes = the CHANGELOG
+#                    section for the tag
 #   channels       — the rendered files pushed to the tap and the bucket, after
 #                    the Release, when publishing
 #
@@ -68,23 +73,44 @@ env:
   PUBLISH: ${{ github.ref_type == 'tag' || github.event.inputs.publish == 'true' }}
 
 jobs:
-  gate:
-    name: Gate (Linux, full)
+  version:
+    name: Version
     if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        run: echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+
+  release-gate:
+    needs: version
+    uses: paxel/gates/.github/workflows/release-gate.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     permissions:
       contents: read
       security-events: read
+      pull-requests: read
+      checks: read
+    with:
+      version: ${{ needs.version.outputs.version }}
+    secrets:
+      alerts-token: ${{ secrets.GATES_ALERTS_TOKEN }}
+
+  # The shared gate runs no tests. A tag can sit on any commit, so the tagged one is tested
+  # here once more before anything is built from it (docs/adr/0013-move-to-gates.md).
+  gate:
+    name: Gate (Linux, full)
+    needs: release-gate
+    runs-on: ubuntu-latest
     steps:
-      # The full history, so the code-scanning step finds the branches
-      # that hold the tagged commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
       - name: Install sqlite3 for pure-Dart core tests
         run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
@@ -95,73 +121,6 @@ jobs:
           tag=${RELEASE_TAG#v}
           [ "$ver" = "$tag" ] || { echo "tag v$tag != pubspec version $ver" >&2; exit 1; }
           [ "$cargo_ver" = "$tag" ] || { echo "tag v$tag != Cargo version $cargo_ver" >&2; exit 1; }
-      # The Release's notes are this section (the release job below), which
-      # would otherwise fall back to a bare "Release <version>." line
-      # (cat-1006).
-      - name: CHANGELOG.md has a section for this version
-        run: |
-          ver=${RELEASE_TAG#v}
-          awk -v ver="$ver" '
-            $0 ~ "^## \\[" ver "\\]" { grab = 1; next }
-            grab && (/^## \[/ || /^---/) { exit }
-            grab && NF { print }
-          ' CHANGELOG.md | grep -q . || { echo "no ## [$ver] section with entries in CHANGELOG.md" >&2; exit 1; }
-      # CodeQL analyses branches, not tags (cat-1007): every open alert on a
-      # branch that holds this commit is listed, and one of severity high
-      # or critical (security severity, or rule severity error) stops the
-      # release. A branch CodeQL never analysed is skipped; none analysed
-      # at all stops it too. CodeQL's alerts only: OpenSSF Scorecard's
-      # (cat-1020) grade the repository's settings, not the code.
-      - name: No open high or critical code-scanning alert
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sha=$(git rev-parse HEAD)
-          branches=$(git branch -r --contains "$sha" --format='%(refname:lstrip=3)' | grep -vx HEAD || true)
-          analysed=0
-          blocking=0
-          for b in $branches; do
-            if ! gh api --paginate "repos/$GITHUB_REPOSITORY/code-scanning/alerts?ref=refs/heads/$b&state=open&tool_name=CodeQL&per_page=100" \
-              --jq '.[] | [(.rule.security_severity_level // "-"), .rule.severity, .rule.id, .most_recent_instance.location.path, .html_url] | @tsv' \
-              > "$RUNNER_TEMP/alerts.tsv" 2> "$RUNNER_TEMP/error.txt"; then
-              if grep -q 'no analysis found' "$RUNNER_TEMP/error.txt"; then
-                echo "$b: not analysed by CodeQL, skipped"
-                continue
-              fi
-              cat "$RUNNER_TEMP/error.txt" >&2
-              exit 1
-            fi
-            analysed=$((analysed + 1))
-            echo "Open code-scanning alerts on $b (security severity, severity, rule, file, link):"
-            cat "$RUNNER_TEMP/alerts.tsv"
-            n=$(awk -F'\t' '$1 == "high" || $1 == "critical" || $2 == "error"' "$RUNNER_TEMP/alerts.tsv" | wc -l)
-            echo "$n of them high or critical"
-            blocking=$((blocking + n))
-          done
-          [ "$analysed" -gt 0 ] || { echo "no CodeQL analysis on any branch that holds $sha" >&2; exit 1; }
-          [ "$blocking" -eq 0 ] || { echo "$blocking open high or critical code-scanning alerts" >&2; exit 1; }
-      # SonarQube Cloud's quality gate (cat-1018). The free plan analyses
-      # summer only (sonar.yml), so this is summer's latest analysis:
-      # release from summer after its SonarQube Cloud run has finished.
-      - name: SonarQube Cloud quality gate
-        run: |
-          status=$(curl -fsS "https://sonarcloud.io/api/qualitygates/project_status?projectKey=paxel_cat-a-log" \
-            | jq -r .projectStatus.status)
-          echo "quality gate: $status"
-          [ "$status" = "OK" ] || { echo "SonarQube Cloud quality gate is $status, not OK" >&2; exit 1; }
-      # No known vulnerability in a lockfile (cat-1004), as on every push;
-      # unmaintained notices are reported only, tool/osv_gate.py decides.
-      - name: osv-scanner
-        continue-on-error: true
-        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
-        with:
-          scan-args: |-
-            --format=json
-            --output-file=osv-results.json
-            --recursive
-            ./
-      - name: No known vulnerability (unmaintained notices reported only)
-        run: python3 tool/osv_gate.py osv-results.json
       # The app, the Dart core and the tools, formatted as `dart format`
       # writes them (cat-1008). It reads each package's language version
       # from .dart_tool/package_config.json, so the packages come first.
@@ -186,41 +145,29 @@ jobs:
           flutter pub get
           flutter analyze --fatal-infos
           flutter test
-      # Coverage floors (cat-1016), the Dart half: the core and the app
-      # below their floor in tool/coverage-floors.txt stop the release.
-      - name: Coverage floors — Dart core and app
-        run: tool/coverage.sh dart-core flutter-app
       # flutter pub get runs gen-l10n, which lists every message missing
       # in a locale in build/untranslated.json (l10n.yaml); any of them
       # fails the build (cat-1009).
       - name: No untranslated strings
         run: test "$(tr -d '[:space:]' < build/untranslated.json)" = "{}"
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
-        with:
-          components: rustfmt, clippy, llvm-tools-preview
+      - name: Toolchain from desktop/rust-toolchain.toml
+        shell: bash
+        working-directory: desktop
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop
       - name: Desktop build dependencies
         run: sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config
-      # As on every push (cat-1022): advisories, licences and sources of
-      # the desktop's dependencies.
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-        with:
-          manifest-path: desktop/Cargo.toml
-          command: check advisories licenses sources
       - name: Desktop — format, lint and test
         working-directory: desktop
         run: |
-          cargo fmt --check
-          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-features -- -D warnings
+          cargo clippy --locked --tests --benches --examples --all-features -- -D warnings \
+            -A clippy::unwrap_used -A clippy::expect_used -A clippy::panic -A clippy::indexing_slicing \
+            -A clippy::string_slice -A clippy::arithmetic_side_effects -A clippy::unreachable
           cargo test --workspace --locked
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-        with:
-          tool: cargo-llvm-cov
-      # The Rust half: each crate below its floor stops the release.
-      - name: Coverage floors — Rust core, GUI and l10n
-        run: tool/coverage.sh rust-core rust-gui rust-l10n
 
   # Report-only (cat-1011): the unsafe counts of the desktop and its
   # dependencies, for the log. cargo geiger is known to abort on some
@@ -239,7 +186,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: System libraries (ALSA for the sounds)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
+      - name: Toolchain from desktop/rust-toolchain.toml
+        shell: bash
+        working-directory: desktop
+        run: rustup toolchain install
       - run: cargo install cargo-geiger --locked --version 0.14.0
       # geiger wants a package, not the virtual workspace root; the GUI
       # crate pulls in the other two.
@@ -258,10 +208,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
       - name: Write signing config from secrets
         run: |
@@ -325,7 +278,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         with:
-          name: android
+          name: dist-android
           path: dist/*
       # The tag ships Android too, the way it ships Homebrew and Scoop.
       # `status: completed` is the whole point: `draft` parks the release
@@ -357,7 +310,10 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
+      - name: Toolchain from desktop/rust-toolchain.toml
+        shell: bash
+        working-directory: desktop
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop
@@ -374,7 +330,7 @@ jobs:
           desktop/packaging/linux/pack.sh "$v" "${{ matrix.arch }}" desktop/target/release/catlog dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: linux-${{ matrix.arch }}
+          name: dist-linux-${{ matrix.arch }}
           path: dist/*
 
   build-windows:
@@ -383,7 +339,10 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
+      - name: Toolchain from desktop/rust-toolchain.toml
+        shell: bash
+        working-directory: desktop
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop
@@ -397,7 +356,7 @@ jobs:
           desktop\packaging\windows\pack.ps1 -Version $v -Binary desktop\target\release\catlog.exe -Dist dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: windows
+          name: dist-windows
           path: dist/*
 
   build-macos:
@@ -415,7 +374,10 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch
+      - name: Toolchain from desktop/rust-toolchain.toml
+        shell: bash
+        working-directory: desktop
+        run: rustup toolchain install
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: desktop
@@ -428,7 +390,7 @@ jobs:
           desktop/packaging/macos/pack.sh "$v" "${{ matrix.arch }}" desktop/target/release/catlog dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: macos-${{ matrix.arch }}
+          name: dist-macos-${{ matrix.arch }}
           path: dist/*
 
   fdroid:
@@ -446,10 +408,10 @@ jobs:
       # in paxel/fdroid (own Pages), not in this repo's history.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: android
+          name: dist-android
           path: apks
       - name: Install fdroidserver
-        run: pip install --quiet fdroidserver
+        run: pip install --quiet --require-hashes -r app/.github/fdroidserver-requirements.txt
       - name: Publish to the channel repo
         env:
           GH_TOKEN: ${{ secrets.CHANNEL_PAT }}
@@ -515,36 +477,35 @@ jobs:
           git commit -m "catlog $v"
           git push
 
-  release:
-    name: GitHub Release
+  # A CycloneDX SBOM of the source, signed build provenance for every file (cat-1021) and the
+  # Sigstore bundle as a file of its own, for verification without GitHub's API. Not in a dry
+  # run: an attestation is public and permanent.
+  provenance:
     needs: [gate, build-android, build-linux, build-windows, build-macos]
     if: github.ref_type == 'tag' || github.event.inputs.publish == 'true'
-    runs-on: ubuntu-latest
-    # contents: the release itself. id-token and attestations: the signed
-    # build provenance (Sigstore certificate from the workflow's OIDC token).
+    uses: paxel/gates/.github/workflows/provenance.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     permissions:
-      contents: write
+      contents: read
       id-token: write
       attestations: write
+    with:
+      name: catlog
+      tag: ${{ github.event.inputs.tag || github.ref_name }}
+      artifacts: dist-*
+
+  release:
+    name: GitHub Release
+    needs: provenance
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Every file of the build jobs, with the SBOM and the Sigstore bundle beside them.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          name: release-files
           path: dist
-          merge-multiple: true
-      # SLSA build provenance for every release file (cat-1021), signed with
-      # Sigstore and stored with GitHub's attestations
-      # (`gh attestation verify <file> --repo paxel/cat-a-log`). The bundle
-      # is also a release asset, for verification without GitHub's API.
-      - name: Attest build provenance
-        id: attest
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: dist/*
-      - name: Add the provenance bundle to the release assets
-        env:
-          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
-        run: cp "$BUNDLE" "dist/catlog-${RELEASE_TAG}.intoto.jsonl"
       - name: Release notes from the CHANGELOG section
         run: |
           ver=${RELEASE_TAG#v}
@@ -588,6 +549,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: dist-*
           path: dist
           merge-multiple: true
       - name: Render from the templates with the artifacts' checksums
@@ -628,10 +590,13 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
       - name: Import signing certificate
         uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0

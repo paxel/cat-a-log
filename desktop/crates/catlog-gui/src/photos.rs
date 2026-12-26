@@ -60,27 +60,27 @@ impl PhotoViewer {
             )
         });
         if left {
-            self.index = (self.index + count - 1) % count;
+            self.index = self.index.checked_sub(1).unwrap_or(count.saturating_sub(1));
         }
         if right {
-            self.index = (self.index + 1) % count;
+            self.index = self.index.saturating_add(1).checked_rem(count).unwrap_or(0);
         }
         let size = ctx.viewport_rect().size() - Vec2::new(80.0, 80.0);
         let modal = egui::Modal::new(egui::Id::unique("photo-viewer")).show(ctx, |ui| {
             ui.set_width(size.x.max(200.0));
             ui.horizontal(|ui| {
-                ui.heading(format!("{} / {count}", self.index + 1));
+                ui.heading(format!("{} / {count}", self.index.saturating_add(1)));
                 if ui
                     .add_enabled(count > 1, egui::Button::new(t.previous_photo()))
                     .clicked()
                 {
-                    self.index = (self.index + count - 1) % count;
+                    self.index = self.index.checked_sub(1).unwrap_or(count.saturating_sub(1));
                 }
                 if ui
                     .add_enabled(count > 1, egui::Button::new(t.next_photo()))
                     .clicked()
                 {
-                    self.index = (self.index + 1) % count;
+                    self.index = self.index.saturating_add(1).checked_rem(count).unwrap_or(0);
                 }
                 if ui.button(t.save_photo_as()).clicked()
                     && let Some(hash) = self.hashes.get(self.index)

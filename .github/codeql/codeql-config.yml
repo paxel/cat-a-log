@@ -1,0 +1,5 @@
+# Test code holds fixed keys and secrets on purpose; shipped code keeps every rule.
+paths-ignore:
+  - desktop/crates/*/tests
+  - desktop/crates/**/*tests.rs
+  - desktop/fixtures

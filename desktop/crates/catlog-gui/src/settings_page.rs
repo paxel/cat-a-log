@@ -91,7 +91,10 @@ impl SettingsPage {
         self.author = author.unwrap_or_default().to_string();
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn show(
         &mut self,
         ui: &mut Ui,

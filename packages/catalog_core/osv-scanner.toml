@@ -1,0 +1,59 @@
+# osv-scanner's exceptions for the Dart core's pubspec.lock beside it, read by the OSV gate of
+# paxel/gates. Every entry carries a reason and a date; when the date passes, the gate fails
+# again: that is the review.
+
+[[PackageOverrides]]
+name = "coverage"
+version = "1.15.1"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for coverage 1.15.1 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "frontend_server_client"
+version = "4.0.0"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for frontend_server_client 4.0.0 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "shelf_static"
+version = "1.1.3"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for shelf_static 1.1.3 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "test"
+version = "1.31.2"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for test 1.31.2 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "test_api"
+version = "0.7.13"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for test_api 0.7.13 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "test_core"
+version = "0.6.19"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for test_core 0.6.19 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "vm_service"
+version = "15.2.0"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for vm_service 15.2.0 from pub.dev; the LICENSE file in the package is BSD-3-Clause."

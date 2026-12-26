@@ -199,9 +199,14 @@ pub fn age_display(store: &Catalog, t: &L10n, cat: &str, today: NaiveDate) -> Op
 /// "2 years 3 months" from a birth date.
 pub fn age_text(t: &L10n, birth: Option<&str>, today: NaiveDate) -> Option<String> {
     let born = PartialDate::parse(birth?)?.earliest()?;
-    let mut months = (today.year() - born.year()) * 12 + today.month() as i32 - born.month() as i32;
+    let mut months = today
+        .year()
+        .saturating_sub(born.year())
+        .saturating_mul(12)
+        .saturating_add(today.month() as i32)
+        .saturating_sub(born.month() as i32);
     if today.day() < born.day() {
-        months -= 1;
+        months = months.saturating_sub(1);
     }
     if months < 0 {
         return None;
@@ -698,7 +703,7 @@ impl DocumentPage {
                         self.photos
                             .iter()
                             .position(|h| *h == hash)
-                            .map(|i| (i + 1).to_string())
+                            .map(|i| i.saturating_add(1).to_string())
                             .unwrap_or_default()
                     );
                     if crate::icons::check_box(ui, &mut on, label.trim()).changed() {
@@ -778,7 +783,10 @@ impl DocumentPage {
     /// Card is drawn as the picture it becomes; the poster and the vet
     /// report are PDFs, and the desk has no renderer for one, so they
     /// show what will be printed on them instead.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     fn preview(
         &mut self,
         ui: &mut Ui,
@@ -900,7 +908,7 @@ pub fn card_png(card: &CardContent, fonts: &FontSet) -> Option<Vec<u8>> {
     let mut y = 40.0;
     if let Some(decoded) = &photo {
         let thumb = decoded.to_rgba8();
-        let x = (width - thumb.width()) / 2;
+        let x = width.saturating_sub(thumb.width()) / 2;
         image::imageops::overlay(&mut img, &thumb, x as i64, y as i64);
         y += thumb.height() as f32 + 24.0;
     }

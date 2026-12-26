@@ -399,7 +399,7 @@ pub fn document_words(raw: &str) -> Option<String> {
             match v {
                 serde_json::Value::Object(inner) => {
                     lines.push(format!("{pad}{k}:"));
-                    walk(inner, depth + 1, lines);
+                    walk(inner, depth.saturating_add(1), lines);
                 }
                 serde_json::Value::Array(items) => {
                     let words: Vec<String> = items
@@ -461,7 +461,7 @@ pub fn weekday_full(t: &L10n, day: u32) -> String {
             "Saturday",
             "Sunday",
         ]
-        .get((day.clamp(1, 7) - 1) as usize)
+        .get(day.clamp(1, 7).saturating_sub(1) as usize)
         .map_or_else(String::new, |d| d.to_string())
     })
 }
@@ -479,7 +479,7 @@ pub fn weekday_short(t: &L10n, day: u32) -> String {
     };
     t.raw_by_name(key).map(String::from).unwrap_or_else(|| {
         ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-            .get((day.clamp(1, 7) - 1) as usize)
+            .get(day.clamp(1, 7).saturating_sub(1) as usize)
             .map_or_else(String::new, |d| d.to_string())
     })
 }

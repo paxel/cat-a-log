@@ -48,12 +48,13 @@ impl Catalog {
             let Some(last) = newest.get(&self.resolve_entity(id)?).copied() else {
                 return Ok(());
             };
-            if (today - last).num_days() < inactive_days {
+            if today.signed_duration_since(last).num_days() < inactive_days {
                 return Ok(());
             }
             let mut bytes = 0u64;
             for hash in self.images(id)? {
-                bytes += self.image_bytes(&hash).map(|b| b.len() as u64).unwrap_or(0);
+                bytes = bytes
+                    .saturating_add(self.image_bytes(&hash).map(|b| b.len() as u64).unwrap_or(0));
             }
             result.push(ArchiveCandidate {
                 id: id.to_string(),
@@ -99,7 +100,7 @@ impl Catalog {
                 entries.push(Entry {
                     seq: -1,
                     device: device.clone(),
-                    dseq: entries.len() as i64 + 1,
+                    dseq: (entries.len() as i64).saturating_add(1),
                     sig: None,
                     ..e
                 });

@@ -119,7 +119,7 @@ impl Range {
                     .map(|d| d.and_utc().timestamp_millis())
             };
             let from = day(RANGE_FROM_KEY);
-            let to = day(RANGE_TO_KEY).map(|ms| ms + 24 * 60 * 60 * 1000);
+            let to = day(RANGE_TO_KEY).map(|ms| ms.saturating_add(24 * 60 * 60 * 1000));
             return points
                 .iter()
                 .filter(|p| from.is_none_or(|f| p.at >= f) && to.is_none_or(|t| p.at <= t))
@@ -132,7 +132,7 @@ impl Range {
         let Some(last) = points.last().map(|p| p.at) else {
             return Vec::new();
         };
-        let first = last - days * 24 * 60 * 60 * 1000;
+        let first = last.saturating_sub(days.saturating_mul(24 * 60 * 60 * 1000));
         points.iter().filter(|p| p.at >= first).cloned().collect()
     }
 }
@@ -260,7 +260,6 @@ impl HistoryPage {
     /// The readings as a curve: dots on a line, the smoothed line and
     /// the trend on request, the change per month under it. The sheet
     /// comes back when the keeper asked for the graph as a picture.
-    #[allow(clippy::too_many_arguments)]
     fn show_graph(
         &mut self,
         ui: &mut Ui,
@@ -338,10 +337,11 @@ impl HistoryPage {
         );
         let painter = ui.painter();
         painter.rect_filled(rect, 4.0, ui.visuals().extreme_bg_color);
-        let span = (to - from).max(1) as f64;
+        let span = to.saturating_sub(from).max(1) as f64;
         let at = |p: &catlog_core::GraphPoint| -> Pos2 {
-            let x =
-                rect.left() + 8.0 + ((p.at - from) as f64 / span) as f32 * (rect.width() - 16.0);
+            let x = rect.left()
+                + 8.0
+                + (p.at.saturating_sub(from) as f64 / span) as f32 * (rect.width() - 16.0);
             let y =
                 rect.bottom() - 8.0 - ((p.value - lo) / (hi - lo)) as f32 * (rect.height() - 16.0);
             Pos2::new(x, y)

@@ -32,7 +32,7 @@ impl ChoresAgenda {
     /// True when every chore today asks for is ticked; a one-time chore
     /// still waiting for its day does not count.
     pub fn all_done_today(&self, store: &Catalog) -> bool {
-        let mut asked = 0;
+        let mut asked = 0_usize;
         for c in &self.today {
             let ticks = store.chore_ticks(c).unwrap_or_default();
             if !counts_today(c, &ticks, self.day) {
@@ -41,7 +41,7 @@ impl ChoresAgenda {
             if open_today(c, &ticks, self.day) {
                 return false;
             }
-            asked += 1;
+            asked = asked.saturating_add(1);
         }
         asked > 0
     }
@@ -50,7 +50,11 @@ impl ChoresAgenda {
 fn by_time(a: &Chore, b: &Chore) -> std::cmp::Ordering {
     let minutes = |c: &Chore| {
         c.time
-            .map(|t| t.hour as i64 * 60 + t.minute as i64)
+            .map(|t| {
+                (t.hour as i64)
+                    .saturating_mul(60)
+                    .saturating_add(t.minute as i64)
+            })
             .unwrap_or(-1)
     };
     minutes(a)
@@ -168,7 +172,12 @@ impl Catalog {
                 AppointmentAlert::DayBefore => 24 * 60,
                 AppointmentAlert::HourBefore => 60,
             };
-            let at = a.start() - chrono::Duration::minutes(minutes);
+            let Some(at) = a
+                .start()
+                .checked_sub_signed(chrono::Duration::minutes(minutes))
+            else {
+                continue;
+            };
             if at <= now {
                 continue;
             }

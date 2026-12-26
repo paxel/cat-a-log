@@ -502,7 +502,7 @@ impl App {
     /// the desk. The new view fades in.
     pub fn open_view(&mut self, view: View) {
         if view != self.view {
-            self.view_opened += 1;
+            self.view_opened = self.view_opened.saturating_add(1);
         }
         self.view = view;
         self.notice = None;
@@ -512,7 +512,7 @@ impl App {
     /// Opens `modal` over the desk; it fades in.
     pub fn open_modal(&mut self, modal: Modal) {
         self.modal = Some(modal);
-        self.modal_opened += 1;
+        self.modal_opened = self.modal_opened.saturating_add(1);
         self.notice = None;
     }
 
@@ -586,7 +586,7 @@ impl App {
                 .map_err(|e| e.to_string())
                 .and_then(|raw| self.store.add_photo(cat, &raw).map_err(|e| e.to_string()));
             match result {
-                Ok(_) => added += 1,
+                Ok(_) => added = added.saturating_add(1),
                 Err(e) => {
                     self.fail(format!("{}: {e}", path.display()));
                     return;
@@ -1341,7 +1341,11 @@ impl App {
                 }
             }
             ViewerAction::Save(hash) => {
-                let name = format!("{}-{}.jpg", self.title(), self.viewer.index + 1);
+                let name = format!(
+                    "{}-{}.jpg",
+                    self.title(),
+                    self.viewer.index.saturating_add(1)
+                );
                 if let Some(path) = (self.save_file)(t.save_photo_as(), &name)
                     && let Some(bytes) = self.store.image_bytes(&hash)
                     && let Err(e) = std::fs::write(&path, bytes)
@@ -1440,7 +1444,7 @@ impl App {
         let t = self.t;
         let value = self.dialog.show(ctx, t.cancel());
         if std::mem::take(&mut self.dialog.rolled) {
-            self.roll += 1;
+            self.roll = self.roll.saturating_add(1);
             if let Some(name) = crate::names::propose(
                 &self.store,
                 t.locale(),
@@ -1774,7 +1778,7 @@ impl App {
     pub fn fire_reminders(&mut self) {
         let now = (self.now)();
         let since = self.last_reminder_check;
-        if now < since + chrono::Duration::seconds(30) {
+        if now.signed_duration_since(since) < chrono::Duration::seconds(30) {
             return;
         }
         self.last_reminder_check = now;
@@ -2061,13 +2065,13 @@ impl App {
                 }
             }
             HouseAction::Restore(indexes) => {
-                let mut count = 0;
+                let mut count = 0_i64;
                 for i in indexes {
                     let Some(set) = self.restore_sets.get(i).cloned() else {
                         continue;
                     };
                     match catlog_core::backup::restore_backup_set(&mut self.manager, &set) {
-                        Ok(_) => count += 1,
+                        Ok(_) => count = count.saturating_add(1),
                         Err(e) => self.fail(e.to_string()),
                     }
                 }
@@ -2427,7 +2431,7 @@ impl App {
             }
             PageAction::History(entity, slug) => {
                 self.history_of = Some((entity, slug));
-                self.history_opened += 1;
+                self.history_opened = self.history_opened.saturating_add(1);
             }
             PageAction::NewField(scope) => self.new_field.ask(scope),
             PageAction::Move(cat) => self.mover.ask(&self.store, &cat),
@@ -3091,7 +3095,10 @@ impl App {
         match tap {
             TimelineTap::Move => self.mover.ask_correction(&self.store, &entry),
             TimelineTap::Appointment => {
-                let id = &entry.field[keys::APPOINTMENT_PREFIX.len()..];
+                let id = entry
+                    .field
+                    .strip_prefix(keys::APPOINTMENT_PREFIX)
+                    .unwrap_or_default();
                 if let Some(a) = catlog_core::appointments::Appointment::from_json(
                     id,
                     &entry.entity,
@@ -3102,7 +3109,10 @@ impl App {
                 }
             }
             TimelineTap::Chore | TimelineTap::ChoreTick => {
-                let rest = &entry.field[keys::CHORE_PREFIX.len()..];
+                let rest = entry
+                    .field
+                    .strip_prefix(keys::CHORE_PREFIX)
+                    .unwrap_or_default();
                 let id = rest.split('@').next().unwrap_or(rest);
                 let key = format!("{}{id}", keys::CHORE_PREFIX);
                 let Some(chore) = catlog_core::chores::Chore::from_json(
@@ -3475,13 +3485,14 @@ pub fn new_uuid() -> String {
     b[6] = (b[6] & 0x0f) | 0x40;
     b[8] = (b[8] & 0x3f) | 0x80;
     let h = hex::encode(b);
+    let part = |range| h.get(range).unwrap_or_default();
     format!(
         "{}-{}-{}-{}-{}",
-        &h[..8],
-        &h[8..12],
-        &h[12..16],
-        &h[16..20],
-        &h[20..]
+        part(0..8),
+        part(8..12),
+        part(12..16),
+        part(16..20),
+        part(20..32)
     )
 }
 

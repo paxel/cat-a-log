@@ -101,9 +101,9 @@ impl ChoreSchedule {
     pub fn step(&self, day: NaiveDate) -> NaiveDate {
         match self.unit {
             ChoreUnit::Days => days_from(day, self.every as i64),
-            ChoreUnit::Weeks => days_from(day, 7 * self.every as i64),
+            ChoreUnit::Weeks => days_from(day, (self.every as i64).saturating_mul(7)),
             ChoreUnit::Months => months_from(day, self.every as i32),
-            ChoreUnit::Years => months_from(day, 12 * self.every as i32),
+            ChoreUnit::Years => months_from(day, (self.every as i32).saturating_mul(12)),
         }
     }
 
@@ -289,25 +289,25 @@ pub fn days_from(d: NaiveDate, n: i64) -> NaiveDate {
     if n >= 0 {
         d.checked_add_days(Days::new(n as u64)).unwrap_or(d)
     } else {
-        d.checked_sub_days(Days::new((-n) as u64)).unwrap_or(d)
+        d.checked_sub_days(Days::new(n.unsigned_abs())).unwrap_or(d)
     }
 }
 
 /// `day` plus `n` calendar months, the day of month clamped to the
 /// target month's last day.
 pub fn months_from(day: NaiveDate, n: i32) -> NaiveDate {
-    let month0 = day.month0() as i32 + n;
-    let year = day.year() + month0.div_euclid(12);
-    let month = month0.rem_euclid(12) as u32 + 1;
+    let month0 = (day.month0() as i32).saturating_add(n);
+    let year = day.year().saturating_add(month0.div_euclid(12));
+    let month = (month0.rem_euclid(12) as u32).saturating_add(1);
     let last = last_day(year, month);
     NaiveDate::from_ymd_opt(year, month, day.day().min(last)).unwrap_or(day)
 }
 
 fn last_day(year: i32, month: u32) -> u32 {
     let next = if month == 12 {
-        NaiveDate::from_ymd_opt(year + 1, 1, 1)
+        NaiveDate::from_ymd_opt(year.saturating_add(1), 1, 1)
     } else {
-        NaiveDate::from_ymd_opt(year, month + 1, 1)
+        NaiveDate::from_ymd_opt(year, month.saturating_add(1), 1)
     };
     next.and_then(|n| n.pred_opt())
         .map(|d| d.day())
@@ -490,10 +490,10 @@ pub fn streak(chore: &Chore, ticks: &Ticks, today: NaiveDate) -> u32 {
     if chore.once() {
         return 0;
     }
-    let mut run = 0;
+    let mut run = 0_u32;
     for o in occurrences(chore, ticks, chore.start, today).iter().rev() {
         if o.done() {
-            run += 1;
+            run = run.saturating_add(1);
         } else if o.due == today {
             continue;
         } else {
@@ -509,10 +509,10 @@ pub fn best_streak(chore: &Chore, ticks: &Ticks, today: NaiveDate) -> u32 {
         return 0;
     }
     let mut best = 0;
-    let mut run = 0;
+    let mut run = 0_u32;
     for o in occurrences(chore, ticks, chore.start, today) {
         if o.done() {
-            run += 1;
+            run = run.saturating_add(1);
             best = best.max(run);
         } else if o.due != today {
             run = 0;
@@ -523,9 +523,9 @@ pub fn best_streak(chore: &Chore, ticks: &Ticks, today: NaiveDate) -> u32 {
 
 /// The last seven days ending `today`, one state each: the week dots.
 pub fn week_dots(chore: &Chore, ticks: &Ticks, today: NaiveDate) -> Vec<ChoreDay> {
-    (0..7)
+    (0_i64..7)
         .rev()
-        .map(|i| state_on(chore, ticks, days_from(today, -i), today))
+        .map(|i| state_on(chore, ticks, days_from(today, i.saturating_neg()), today))
         .collect()
 }
 
@@ -570,7 +570,10 @@ pub fn shows_today(chore: &Chore, ticks: &Ticks, today: NaiveDate) -> bool {
 /// Days from `today` to a one-time chore's due day: negative when
 /// overdue, none without a due day.
 pub fn days_to_due(chore: &Chore, today: NaiveDate) -> Option<i64> {
-    chore.schedule.due.map(|due| (due - today).num_days())
+    chore
+        .schedule
+        .due
+        .map(|due| due.signed_duration_since(today).num_days())
 }
 
 /// Whether `chore` is part of what `today` asks for, the "all done

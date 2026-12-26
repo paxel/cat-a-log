@@ -32,7 +32,7 @@ pub fn fixed_clock() -> Clock {
     let tick = std::sync::atomic::AtomicI64::new(0);
     Box::new(move || {
         let n = tick.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-        chrono::DateTime::from_timestamp(1_767_261_600 + 1 + n, 0).unwrap_or_default()
+        chrono::DateTime::from_timestamp(n.saturating_add(1_767_261_601), 0).unwrap_or_default()
     })
 }
 
