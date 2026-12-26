@@ -1,0 +1,27 @@
+# osv-scanner's exceptions for the fuzz workspace's Cargo.lock beside it, read by the OSV gate
+# of paxel/gates. Every entry carries a reason and a date; when the date passes, the gate fails
+# again: that is the review.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0192"
+ignoreUntil = 2027-02-14
+reason = "ttf-parser is unmaintained, no fixed version. The fuzz targets link catlog-core; desktop/osv-scanner.toml says where it is used."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-02-14
+reason = "chrono is unmaintained, no fixed version. The fuzz targets link catlog-core; desktop/osv-scanner.toml says where it is used."
+
+[[PackageOverrides]]
+name = "libfuzzer-sys"
+ecosystem = "crates.io"
+license.ignore = true
+effectiveUntil = 2027-06-26
+reason = "NCSA AND (Apache-2.0 OR MIT): the NCSA part is LLVM's libFuzzer, a permissive licence that is not on the standard's allowlist. It is linked only into the fuzz targets, which are never part of a release."
+
+[[PackageOverrides]]
+name = "webpki-roots"
+ecosystem = "crates.io"
+license.ignore = true
+effectiveUntil = 2027-06-26
+reason = "CDLA-Permissive-2.0 covers the bundled list of Mozilla's root certificates, which is data. It asks only that its text goes along with the data."

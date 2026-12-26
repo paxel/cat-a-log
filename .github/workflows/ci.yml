@@ -31,10 +31,10 @@ permissions:
 
 jobs:
   vulns:
-    uses: paxel/gates/.github/workflows/vulns.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/vulns.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
 
   rust:
-    uses: paxel/gates/.github/workflows/rust.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/rust.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     with:
       root: desktop
       apt-packages: libasound2-dev pkg-config mesa-vulkan-drivers libvulkan1
@@ -43,7 +43,7 @@ jobs:
       also-on: '["windows-latest","macos-latest"]'
 
   dart:
-    uses: paxel/gates/.github/workflows/dart.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/dart.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     with:
       apt-packages: libsqlite3-dev
       packages: |
@@ -119,12 +119,14 @@ jobs:
           dart pub get
           dart run tool/gen_fixtures.dart ../../desktop/fixtures
           git diff --exit-code -- ../../desktop/fixtures
+      # One test at a time: with several software Vulkan devices open at once, the test
+      # process now and then died with a segmentation fault.
       - name: Render tests (headless wgpu)
         working-directory: desktop
-        run: cargo test -p catlog-gui --test render --locked -- --ignored
+        run: cargo test -p catlog-gui --test render --locked -- --ignored --test-threads=1
       - name: Snapshot tests (the look of the six views and a card)
         working-directory: desktop
-        run: cargo test -p catlog-gui --test snapshots --locked -- --ignored
+        run: cargo test -p catlog-gui --test snapshots --locked -- --ignored --test-threads=1
       - name: Reverse corpus — the desktop writes, the Dart core reads
         working-directory: desktop
         run: cargo run -p catlog-core --example reverse_corpus --locked -- target/reverse
@@ -138,7 +140,7 @@ jobs:
           tool: cargo-llvm-cov
       - name: Coverage of the Rust core, GUI and l10n
         run: tool/coverage.sh rust-core rust-gui rust-l10n
-      - uses: paxel/gates/actions/ratchet@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+      - uses: paxel/gates/actions/ratchet@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
         with:
           parts: |
             rust-core
@@ -204,7 +206,7 @@ jobs:
 
   sonar:
     needs: [rust, dart, desktop]
-    uses: paxel/gates/.github/workflows/sonar.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/sonar.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     permissions:
       contents: read
       id-token: write

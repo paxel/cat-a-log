@@ -85,7 +85,7 @@ jobs:
 
   release-gate:
     needs: version
-    uses: paxel/gates/.github/workflows/release-gate.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/release-gate.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     permissions:
       contents: read
       security-events: read
@@ -483,7 +483,7 @@ jobs:
   provenance:
     needs: [gate, build-android, build-linux, build-windows, build-macos]
     if: github.ref_type == 'tag' || github.event.inputs.publish == 'true'
-    uses: paxel/gates/.github/workflows/provenance.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # gates#108, before v1.8.0
+    uses: paxel/gates/.github/workflows/provenance.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
     permissions:
       contents: read
       id-token: write

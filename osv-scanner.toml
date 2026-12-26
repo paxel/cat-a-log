@@ -37,3 +37,187 @@ ecosystem = "Pub"
 license.override = ["BSD-3-Clause"]
 effectiveUntil = 2027-06-26
 reason = "sky_engine is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."
+
+[[PackageOverrides]]
+name = "android_file_picker"
+version = "2.2.2"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for android_file_picker 2.2.2 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "cli_util"
+version = "0.4.2"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for cli_util 0.4.2 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "cross_file"
+version = "0.3.5+5"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for cross_file 0.3.5+5 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "dbus"
+version = "0.7.15"
+ecosystem = "Pub"
+license.override = ["MPL-2.0"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for dbus 0.7.15 from pub.dev; the LICENSE file in the package is MPL-2.0."
+
+[[PackageOverrides]]
+name = "file_picker"
+version = "13.4.1"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for file_picker 13.4.1 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "file_picker_darwin"
+version = "2.5.2"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for file_picker_darwin 2.5.2 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "file_picker_linux"
+version = "2.0.5"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for file_picker_linux 2.0.5 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "file_picker_platform_interface"
+version = "4.3.0"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for file_picker_platform_interface 4.3.0 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "file_picker_web"
+version = "4.2.2"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for file_picker_web 4.2.2 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "flutter_local_notifications"
+version = "18.0.1"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for flutter_local_notifications 18.0.1 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "flutter_local_notifications_platform_interface"
+version = "8.0.0"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for flutter_local_notifications_platform_interface 8.0.0 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "geolocator_android"
+version = "5.2.1"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for geolocator_android 5.2.1 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "geolocator_apple"
+version = "2.4.3"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for geolocator_apple 2.4.3 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "geolocator_windows"
+version = "0.2.5"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for geolocator_windows 0.2.5 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "html"
+version = "0.15.7"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for html 0.15.7 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "material_ui"
+version = "1.11.1"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for material_ui 1.11.1 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "printing"
+version = "5.14.3"
+ecosystem = "Pub"
+license.override = ["Apache-2.0"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for printing 5.14.3 from pub.dev; the LICENSE file in the package is Apache-2.0."
+
+[[PackageOverrides]]
+name = "screen_retriever"
+version = "0.2.2"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for screen_retriever 0.2.2 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "synchronized"
+version = "3.6.1+1"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for synchronized 3.6.1+1 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "test_api"
+version = "0.7.14"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for test_api 0.7.14 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "wakelock_plus"
+version = "1.8.0"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for wakelock_plus 1.8.0 from pub.dev; the LICENSE file in the package is BSD-3-Clause."
+
+[[PackageOverrides]]
+name = "window_manager"
+version = "0.4.3"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for window_manager 0.4.3 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "windows_file_picker"
+version = "2.0.2"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for windows_file_picker 2.0.2 from pub.dev; the LICENSE file in the package is MIT."
