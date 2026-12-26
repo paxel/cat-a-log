@@ -1,0 +1,66 @@
+# The coverage ratchet (paxel/gates coverage_ratchet.py): line coverage of each part may only
+# go up. CI fails a part below its floor: dart.yml measures the Dart core and the app, CI's
+# desktop job the three Rust crates (cargo llvm-cov, through tool/coverage.sh). After a rise,
+# run tool/coverage.sh with GATES set to a paxel/gates checkout: the ratchet raises the floor to
+# the measured value minus 0.1 and rewrites .github/badges/coverage-<name>.json. Commit both
+# with the change that earned them.
+#
+# exclude: files left out of the measure, matched against each file's path from the repository
+# root (fnmatch; `*` crosses folders). A Rust part is its crate's own src/ only: the report of
+# its tests also names the other crates of the workspace, the dependencies (absolute paths
+# outside the repository) and generated code in target/.
+
+[[parts]]
+name = "rust-core"
+lcov = "coverage/rust-core.lcov"
+floor = 94.00
+exclude = [
+  "/*",
+  "desktop/target/*",
+  "desktop/crates/catlog-core/tests/*",
+  "desktop/crates/catlog-core/examples/*",
+  "desktop/crates/catlog-core/build.rs",
+  "desktop/crates/catlog-gui/*",
+  "desktop/crates/catlog-l10n/*",
+]
+
+[[parts]]
+name = "rust-gui"
+lcov = "coverage/rust-gui.lcov"
+floor = 92.00
+exclude = [
+  "/*",
+  "desktop/target/*",
+  "desktop/crates/catlog-gui/tests/*",
+  "desktop/crates/catlog-gui/examples/*",
+  "desktop/crates/catlog-gui/build.rs",
+  "desktop/crates/catlog-gui/src/main.rs",
+  "desktop/crates/catlog-core/*",
+  "desktop/crates/catlog-l10n/*",
+]
+
+[[parts]]
+name = "rust-l10n"
+lcov = "coverage/rust-l10n.lcov"
+floor = 96.00
+exclude = [
+  "/*",
+  "desktop/target/*",
+  "desktop/crates/catlog-l10n/tests/*",
+  "desktop/crates/catlog-l10n/examples/*",
+  "desktop/crates/catlog-l10n/build.rs",
+  "desktop/crates/catlog-core/*",
+  "desktop/crates/catlog-gui/*",
+]
+
+[[parts]]
+name = "dart-core"
+lcov = "coverage/dart-core.lcov"
+floor = 92.00
+
+# The generated localizations are code no one wrote.
+[[parts]]
+name = "flutter-app"
+lcov = "coverage/flutter-app.lcov"
+floor = 77.00
+exclude = ["lib/l10n/app_localizations*.dart"]

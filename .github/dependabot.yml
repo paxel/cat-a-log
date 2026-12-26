@@ -1,15 +1,37 @@
-# Update pull requests for the actions the workflows use, weekly. Every
-# third-party action is pinned to a full commit SHA with its version in a
-# comment; Dependabot moves the SHA and the comment together.
+# Update pull requests, weekly, for the actions the workflows use and for the Rust and Dart
+# packages. A new version waits 14 days (cooldown), so a bad release is usually pulled before it
+# arrives; one pull request per ecosystem. Every third-party action is pinned to a full commit
+# SHA with its version in a comment; Dependabot moves the SHA and the comment together.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    # CodeQL's init and analyze steps must run the same version, or the
-    # analysis fails: they move in one pull request.
+    cooldown:
+      default-days: 14
     groups:
-      codeql-action:
-        patterns:
-          - "github/codeql-action*"
+      githubactions:
+        patterns: ["*"]
+  - package-ecosystem: cargo
+    directories:
+      - /desktop
+      - /desktop/fuzz
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      cargo:
+        patterns: ["*"]
+  - package-ecosystem: pub
+    directories:
+      - /
+      - /packages/catalog_core
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      pub:
+        patterns: ["*"]

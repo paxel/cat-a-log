@@ -1,0 +1,39 @@
+# osv-scanner's exceptions for the app's pubspec.lock, read by the OSV gate of paxel/gates
+# (vulns.yml in CI, before a release and in the weekly Security run). Each lockfile has its own
+# file beside it; the desktop's is desktop/osv-scanner.toml. Every entry carries a reason and a
+# date; when the date passes, the gate fails again: that is the review.
+
+[[PackageOverrides]]
+name = "flutter"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "flutter is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."
+
+[[PackageOverrides]]
+name = "flutter_localizations"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "flutter_localizations is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."
+
+[[PackageOverrides]]
+name = "flutter_test"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "flutter_test is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."
+
+[[PackageOverrides]]
+name = "flutter_web_plugins"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "flutter_web_plugins is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."
+
+[[PackageOverrides]]
+name = "sky_engine"
+ecosystem = "Pub"
+license.override = ["BSD-3-Clause"]
+effectiveUntil = 2027-06-26
+reason = "sky_engine is part of the Flutter SDK, not published on pub.dev, so pub.dev has no page for it; the SDK is under BSD-3-Clause (flutter/flutter LICENSE)."

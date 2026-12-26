@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. Implemented by the tickets [cat-1000](https://github.com/paxel/cat-a-log/issues/173) to [cat-1027](https://github.com/paxel/cat-a-log/issues/200), milestone 2.6.0.
+Accepted. Implemented by the tickets [cat-1000](https://github.com/paxel/cat-a-log/issues/173) to [cat-1027](https://github.com/paxel/cat-a-log/issues/200), milestone 2.6.0. The gates named here moved to the shared ones of paxel/gates with [ADR-0013](0013-move-to-gates.md).
 
 ## Context
 
