@@ -379,22 +379,7 @@ impl MapPage {
             ui.separator();
             // What a phone does with two fingers and a swipe, a desk does
             // with buttons: closer, further, and pin by pin.
-            if crate::icons::icon_button(ui, crate::icons::ADD, t.zoom_in()).clicked() {
-                self.map.viewport.zoom = self
-                    .map
-                    .viewport
-                    .zoom
-                    .saturating_add(1)
-                    .min(crate::map::MAX_ZOOM);
-            }
-            if crate::icons::icon_button(ui, crate::icons::REMOVE, t.zoom_out()).clicked() {
-                self.map.viewport.zoom = self
-                    .map
-                    .viewport
-                    .zoom
-                    .saturating_sub(1)
-                    .max(crate::map::MIN_ZOOM);
-            }
+            self.map.viewport.zoom_buttons(ui, t);
             if crate::icons::icon_button(ui, crate::icons::CHEVRON_LEFT, t.prev_pin()).clicked() {
                 step = -1;
             }

@@ -10,6 +10,8 @@ use catlog_core::geo::{lat_lon_of, meters_per_pixel, tile_xy};
 use catlog_core::tiles::{TileFetcher, TileId};
 use egui::{Color32, Context, Pos2, Rect, Sense, Stroke, TextureHandle, TextureOptions, Ui, Vec2};
 
+use crate::l10n::L10n;
+
 /// Tiles are 256 pixels; the zoom stays between these.
 pub const TILE_SIZE: f32 = 256.0;
 pub const MIN_ZOOM: u32 = 2;
@@ -241,6 +243,16 @@ impl Viewport {
             lon,
             zoom: zoom.clamp(MIN_ZOOM, MAX_ZOOM),
         })
+    }
+
+    /// The two buttons for a level closer and a level further.
+    pub fn zoom_buttons(&mut self, ui: &mut Ui, t: &L10n) {
+        if crate::icons::icon_button(ui, crate::icons::ADD, t.zoom_in()).clicked() {
+            self.zoom = self.zoom.saturating_add(1).min(MAX_ZOOM);
+        }
+        if crate::icons::icon_button(ui, crate::icons::REMOVE, t.zoom_out()).clicked() {
+            self.zoom = self.zoom.saturating_sub(1).max(MIN_ZOOM);
+        }
     }
 
     /// A viewport that shows every given position, or the default.
