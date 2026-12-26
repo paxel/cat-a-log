@@ -488,7 +488,7 @@ impl Catalog {
             let fields = self.current_fields(&id)?;
             let get = |k: &str| fields.get(k).cloned().flatten();
             let def = FieldDef {
-                slug: id["fielddef:".len()..].to_string(),
+                slug: id.strip_prefix("fielddef:").unwrap_or_default().to_string(),
                 name: get(keys::NAME).unwrap_or_else(|| "(unnamed)".to_string()),
                 field_type: get(keys::FIELD_TYPE)
                     .and_then(|t| FieldType::parse(&t))
@@ -526,7 +526,10 @@ impl Catalog {
 
     /// Creates a new global Field definition and returns its entity id.
     /// Fails when a Field with the same slug exists.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn define_field(
         &mut self,
         name: &str,

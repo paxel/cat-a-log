@@ -91,7 +91,7 @@ pub fn propose(store: &Catalog, locale: &str, roll: u64) -> Option<String> {
     x ^= x >> 29;
     x = x.wrapping_mul(0xBF58_476D_1CE4_E5B9);
     x ^= x >> 32;
-    free.get((x % free.len() as u64) as usize)
+    free.get(x.checked_rem(free.len() as u64).unwrap_or(0) as usize)
         .map(|name| name.to_string())
 }
 

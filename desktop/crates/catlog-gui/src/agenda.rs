@@ -191,7 +191,6 @@ pub struct AgendaData {
 pub type AgendaMemo = Memo<NaiveDate, AgendaData>;
 
 /// The page: the sections as cards, the plans as two-line rows.
-#[allow(clippy::too_many_arguments)]
 pub fn show_agenda(
     ui: &mut Ui,
     store: &Catalog,
@@ -409,7 +408,8 @@ fn set_anchor(store: &Catalog, day: NaiveDate) {
 /// A week back, or a month when `days` is zero.
 fn back(day: NaiveDate, days: i64) -> NaiveDate {
     if days > 0 {
-        day - chrono::Duration::days(days)
+        day.checked_sub_signed(chrono::Duration::days(days))
+            .unwrap_or(day)
     } else {
         day.checked_sub_months(chrono::Months::new(1))
             .unwrap_or(day)
@@ -418,7 +418,7 @@ fn back(day: NaiveDate, days: i64) -> NaiveDate {
 
 fn forward(day: NaiveDate, days: i64) -> NaiveDate {
     if days > 0 {
-        day + chrono::Duration::days(days)
+        catlog_core::chores::days_from(day, days)
     } else {
         day.checked_add_months(chrono::Months::new(1))
             .unwrap_or(day)
@@ -455,12 +455,18 @@ fn month_picker(ui: &mut Ui, store: &Catalog, t: &L10n, anchor: NaiveDate) {
         ui.horizontal(|ui| {
             if crate::icons::icon_button(ui, crate::icons::CHEVRON_LEFT, t.month_before()).clicked()
             {
-                set_anchor(store, same_day_in_year(anchor, anchor.year() - 1));
+                set_anchor(
+                    store,
+                    same_day_in_year(anchor, anchor.year().saturating_sub(1)),
+                );
             }
             ui.label(anchor.year().to_string());
             if crate::icons::icon_button(ui, crate::icons::CHEVRON_RIGHT, t.month_after()).clicked()
             {
-                set_anchor(store, same_day_in_year(anchor, anchor.year() + 1));
+                set_anchor(
+                    store,
+                    same_day_in_year(anchor, anchor.year().saturating_add(1)),
+                );
             }
         });
         ui.separator();
@@ -510,7 +516,7 @@ fn day_entries(
     today: NaiveDate,
 ) -> Vec<DayEntry> {
     let (first, days) = span(anchor, mode);
-    let last = first + chrono::Duration::days(days - 1);
+    let last = catlog_core::chores::days_from(first, days.saturating_sub(1));
     let mut out = Vec::new();
     for item in items {
         let when = item.when();
@@ -588,7 +594,10 @@ fn span(anchor: NaiveDate, mode: Calendar) -> (NaiveDate, i64) {
     use chrono::Datelike;
     match mode {
         Calendar::Week => (
-            anchor - chrono::Duration::days(anchor.weekday().num_days_from_monday() as i64),
+            catlog_core::chores::days_from(
+                anchor,
+                (anchor.weekday().num_days_from_monday() as i64).saturating_neg(),
+            ),
             7,
         ),
         Calendar::Month => {
@@ -598,7 +607,10 @@ fn span(anchor: NaiveDate, mode: Calendar) -> (NaiveDate, i64) {
                 .checked_add_months(chrono::Months::new(1))
                 .map(|next| next.signed_duration_since(first).num_days())
                 .unwrap_or(30);
-            (first - chrono::Duration::days(lead), lead + length)
+            (
+                catlog_core::chores::days_from(first, lead.saturating_neg()),
+                lead.saturating_add(length),
+            )
         }
     }
 }
@@ -669,7 +681,7 @@ fn week_view(
             },
         );
         for step in 0..days {
-            let day = first + chrono::Duration::days(step);
+            let day = catlog_core::chores::days_from(first, step);
             ui.allocate_ui_with_layout(
                 egui::vec2(column, 52.0),
                 egui::Layout::top_down(egui::Align::LEFT),
@@ -736,7 +748,7 @@ fn week_view(
             );
         }
         // Where the day has got to, when today is in view.
-        if (first..first + chrono::Duration::days(days)).contains(&today) {
+        if (first..catlog_core::chores::days_from(first, days)).contains(&today) {
             use chrono::Timelike;
             let minutes = now.time().hour() as f32 * 60.0 + now.time().minute() as f32;
             let y = rect.top() + minutes / 60.0 * HOUR;
@@ -748,7 +760,7 @@ fn week_view(
         }
         for entry in entries.iter().filter(|e| e.at.is_some()) {
             let Some(at) = entry.at else { continue };
-            let step = (entry.day - first).num_days();
+            let step = entry.day.signed_duration_since(first).num_days();
             if !(0..days).contains(&step) {
                 continue;
             }
@@ -799,7 +811,7 @@ fn month_view(
                 .striped(false)
                 .show(ui, |ui| {
                     for step in 0..7 {
-                        let day = first + chrono::Duration::days(step);
+                        let day = catlog_core::chores::days_from(first, step);
                         ui.label(
                             egui::RichText::new(crate::labels::weekday_full(
                                 t,
@@ -811,7 +823,7 @@ fn month_view(
                     }
                     ui.end_row();
                     for step in 0..days {
-                        let day = first + chrono::Duration::days(step);
+                        let day = catlog_core::chores::days_from(first, step);
                         ui.allocate_ui_with_layout(
                             egui::vec2(cell, 96.0),
                             egui::Layout::top_down(egui::Align::LEFT),
@@ -837,7 +849,7 @@ fn month_view(
                                 }
                             },
                         );
-                        if (step + 1) % 7 == 0 {
+                        if step.saturating_add(1) % 7 == 0 {
                             ui.end_row();
                         }
                     }
@@ -907,7 +919,11 @@ pub fn ics_events(store: &Catalog, t: &L10n) -> Vec<IcsEvent> {
                 events.push(IcsEvent {
                     uid: format!("catlog-{}@catlog", key.replace([':', '|'], "-")),
                     start,
-                    end: (!a.all_day()).then(|| start + chrono::Duration::hours(1)),
+                    end: (!a.all_day()).then(|| {
+                        start
+                            .checked_add_signed(chrono::Duration::hours(1))
+                            .unwrap_or(start)
+                    }),
                     summary,
                     description,
                     alert_minutes_before: match a.alert {

@@ -305,7 +305,7 @@ pub fn trim(dir: &Path, max_bytes: u64) {
             break;
         }
         if std::fs::remove_file(&path).is_ok() {
-            total -= size;
+            total = total.saturating_sub(size);
         }
     }
 }

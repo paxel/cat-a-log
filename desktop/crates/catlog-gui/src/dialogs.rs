@@ -31,7 +31,7 @@ impl NameDialog {
         self.error = None;
         self.dice = None;
         self.rolled = false;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
     }
 
     /// Draws the dialog; the value on confirm, none while open or when
@@ -172,7 +172,7 @@ impl ConfirmDialog {
         self.title = title.to_string();
         self.body = body.to_string();
         self.confirm = confirm.to_string();
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
     }
 
     /// Draws the dialog; true once on confirm. Escape cancels.

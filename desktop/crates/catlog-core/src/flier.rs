@@ -288,14 +288,14 @@ impl FlierTemplateSet {
         let mut best = None;
         let mut best_score = 1;
         for template in &self.templates {
-            let mut score = 0;
+            let mut score = 0_usize;
             for pair in pairs {
                 let Some(label) = &pair.label else {
                     continue;
                 };
                 for part in label.split(',') {
                     if template.target_of(part.trim()).is_some() {
-                        score += 1;
+                        score = score.saturating_add(1);
                     }
                 }
             }
@@ -440,7 +440,10 @@ fn find_missing_since(entries: &mut [FlierEntry], words: &[String]) {
         let hit = if dated(entry) {
             Some(i)
         } else {
-            entries.get(i + 1).filter(|next| dated(next)).map(|_| i + 1)
+            {
+                let after = i.saturating_add(1);
+                entries.get(after).filter(|next| dated(next)).map(|_| after)
+            }
         };
         if let Some(entry) = hit.and_then(|hit| entries.get_mut(hit)) {
             entry.target = target::MISSING_SINCE.to_string();
@@ -543,7 +546,7 @@ pub fn parse_flier_date_at(text: &str, today: NaiveDate) -> Option<PartialDate> 
         Regex::new(r"(?:^|[^\d])(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?:$|[^\d])").ok()?;
     if let Some(c) = dmy.captures(&s) {
         let year = if c[3].len() == 2 {
-            2000 + number(&c[3])
+            number(&c[3]).saturating_add(2000)
         } else {
             number(&c[3])
         };

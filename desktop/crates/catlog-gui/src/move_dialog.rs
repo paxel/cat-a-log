@@ -38,7 +38,7 @@ impl MoveDialog {
     /// share one, is the one already ticked.
     pub fn ask_many(&mut self, store: &Catalog, cats: &[String]) {
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         self.cats = cats.to_vec();
         let homes: Vec<Option<String>> = cats
             .iter()
@@ -58,7 +58,7 @@ impl MoveDialog {
     /// home ticked, its day set; saving corrects where to and when.
     pub fn ask_correction(&mut self, store: &Catalog, entry: &Entry) {
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         self.cats = vec![entry.entity.clone()];
         self.mixed = false;
         self.picked = false;

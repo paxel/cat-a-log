@@ -29,25 +29,25 @@ pub fn strip_jpeg_metadata(jpeg: &[u8]) -> Vec<u8> {
         return jpeg.to_vec();
     }
     let mut out = vec![0xFF, 0xD8];
-    let mut i = 2;
+    let mut i = 2_usize;
     let mut changed = false;
     // A segment: 0xFF, its marker, and for most markers a two-byte length
     // that counts itself.
-    while let Some(&[0xFF, marker, high, low]) = jpeg.get(i..i + 4) {
+    while let Some(&[0xFF, marker, high, low]) = jpeg.get(i..i.saturating_add(4)) {
         if marker == 0xD9 || marker == 0xDA {
             break;
         }
         if marker == 0xFF {
-            i += 1;
+            i = i.saturating_add(1);
             continue;
         }
         if (0xD0..=0xD7).contains(&marker) {
             out.extend_from_slice(&[0xFF, marker]);
-            i += 2;
+            i = i.saturating_add(2);
             continue;
         }
         let length = (usize::from(high) << 8) | usize::from(low);
-        let end = i + 2 + length;
+        let end = i.saturating_add(2).saturating_add(length);
         let Some(segment) = jpeg.get(i..end) else {
             return jpeg.to_vec();
         };
@@ -79,7 +79,7 @@ pub fn image_too_large(bytes: &[u8]) -> bool {
         return false;
     };
     match reader.into_dimensions() {
-        Ok((w, h)) => w as u64 * h as u64 > MAX_IMAGE_PIXELS,
+        Ok((w, h)) => (w as u64).saturating_mul(h as u64) > MAX_IMAGE_PIXELS,
         Err(_) => false,
     }
 }
@@ -130,13 +130,13 @@ pub fn crop_image(bytes: &[u8], x: f64, y: f64, w: f64, h: f64) -> Result<Vec<u8
     if pw < 8 || ph < 8 {
         return Err(Error::Invalid("Crop rectangle too small".into()));
     }
-    let px = px.min(width - 1);
-    let py = py.min(height - 1);
+    let px = px.min(width.saturating_sub(1));
+    let py = py.min(height.saturating_sub(1));
     let cropped = decoded.crop_imm(
         px,
         py,
-        pw.min(width - px).max(1),
-        ph.min(height - py).max(1),
+        pw.min(width.saturating_sub(px)).max(1),
+        ph.min(height.saturating_sub(py)).max(1),
     );
     encode(&cropped)
 }
@@ -152,7 +152,7 @@ pub fn mark_image(bytes: &[u8], cx: f64, cy: f64, rx: f64, ry: f64) -> Result<Ve
     if radius.0 < 4.0 || radius.1 < 4.0 {
         return Err(Error::Invalid("Mark ellipse too small".into()));
     }
-    let thickness = (width.max(height) / 150 + 3) as f64;
+    let thickness = (width.max(height) / 150).saturating_add(3) as f64;
     const SEGMENTS: usize = 90;
     for (color, t) in [
         (image::Rgb([255, 255, 255]), thickness + 4.0),
@@ -160,7 +160,7 @@ pub fn mark_image(bytes: &[u8], cx: f64, cy: f64, rx: f64, ry: f64) -> Result<Ve
     ] {
         for i in 0..SEGMENTS {
             let a1 = std::f64::consts::TAU * i as f64 / SEGMENTS as f64;
-            let a2 = std::f64::consts::TAU * (i + 1) as f64 / SEGMENTS as f64;
+            let a2 = std::f64::consts::TAU * i.saturating_add(1) as f64 / SEGMENTS as f64;
             let p1 = (
                 centre.0 + radius.0 * a1.cos(),
                 centre.1 + radius.1 * a1.sin(),
@@ -235,7 +235,7 @@ impl Catalog {
     /// one is marked deleted, a profile picture follows. Returns how many
     /// photos were rewritten.
     pub fn strip_photo_locations(&mut self) -> Result<usize> {
-        let mut rewritten = 0;
+        let mut rewritten = 0_usize;
         let entities: Vec<String> = self
             .cats(None)?
             .into_iter()
@@ -265,7 +265,7 @@ impl Catalog {
                 if was_profile {
                     self.set_profile_image(&entity, &new_hash)?;
                 }
-                rewritten += 1;
+                rewritten = rewritten.saturating_add(1);
             }
         }
         Ok(rewritten)

@@ -70,7 +70,7 @@ fn band_viewport(from: Viewport, rect: Rect, a: Pos2, b: Pos2) -> Viewport {
     Viewport {
         lat,
         lon,
-        zoom: (from.zoom + closer).min(MAX_ZOOM),
+        zoom: from.zoom.saturating_add(closer).min(MAX_ZOOM),
     }
 }
 
@@ -102,7 +102,7 @@ impl TileLoader {
     /// A tile already on disk is decoded here; the rest are asked for
     /// and appear on a later frame.
     pub fn tile(&mut self, ctx: &Context, id: TileId) -> Option<TextureHandle> {
-        self.tick += 1;
+        self.tick = self.tick.saturating_add(1);
         if let Some(kept) = self.textures.get_mut(&id) {
             kept.used = self.tick;
             return kept.texture.clone();
@@ -151,7 +151,12 @@ impl TileLoader {
         }
         let mut used: Vec<u64> = self.textures.values().map(|k| k.used).collect();
         used.sort_unstable();
-        if let Some(&cutoff) = used.get(self.textures.len() - MAX_TEXTURES - 1) {
+        if let Some(&cutoff) = used.get(
+            self.textures
+                .len()
+                .saturating_sub(MAX_TEXTURES)
+                .saturating_sub(1),
+        ) {
             self.textures.retain(|_, kept| kept.used > cutoff);
         }
     }
@@ -356,7 +361,7 @@ impl MapView {
                     .hover_pos()
                     .map(|pos| self.unproject(rect, pos))
                     .unwrap_or((self.viewport.lat, self.viewport.lon));
-                let z = self.viewport.zoom as i64 + steps as i64;
+                let z = (self.viewport.zoom as i64).saturating_add(steps as i64);
                 self.viewport.zoom = (z.max(MIN_ZOOM as i64) as u32).min(MAX_ZOOM);
                 if let Some(pos) = response.hover_pos() {
                     let now = self.unproject(rect, pos);
@@ -376,12 +381,12 @@ impl MapView {
         let zoom = self.viewport.zoom;
         let n = 2u32.pow(zoom);
         let (cx, cy) = tile_xy(self.viewport.lat, self.viewport.lon, zoom);
-        let cols = (rect.width() / TILE_SIZE / 2.0).ceil() as i64 + 1;
-        let rows = (rect.height() / TILE_SIZE / 2.0).ceil() as i64 + 1;
-        for dy in -rows..=rows {
-            for dx in -cols..=cols {
-                let tx = cx.floor() as i64 + dx;
-                let ty = cy.floor() as i64 + dy;
+        let cols = ((rect.width() / TILE_SIZE / 2.0).ceil() as i64).saturating_add(1);
+        let rows = ((rect.height() / TILE_SIZE / 2.0).ceil() as i64).saturating_add(1);
+        for dy in rows.saturating_neg()..=rows {
+            for dx in cols.saturating_neg()..=cols {
+                let tx = (cx.floor() as i64).saturating_add(dx);
+                let ty = (cy.floor() as i64).saturating_add(dy);
                 if ty < 0 || ty >= n as i64 {
                     continue;
                 }

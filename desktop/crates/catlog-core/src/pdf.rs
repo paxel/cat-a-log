@@ -247,7 +247,6 @@ impl Page {
     }
 
     /// Draws an image scaled to (dw, dh) at (dx, dy), clipped to the frame.
-    #[allow(clippy::too_many_arguments)]
     pub fn image_clipped(
         &mut self,
         image: &ImageRef,
@@ -521,13 +520,17 @@ impl Pdf {
         let mut offsets = Vec::new();
         for (i, body) in objects.iter().enumerate() {
             offsets.push(out.len());
-            out.extend_from_slice(format!("{} 0 obj\n", i + 1).as_bytes());
+            out.extend_from_slice(format!("{} 0 obj\n", i.saturating_add(1)).as_bytes());
             out.extend_from_slice(body);
             out.extend_from_slice(b"\nendobj\n");
         }
         let xref = out.len();
         out.extend_from_slice(
-            format!("xref\n0 {}\n0000000000 65535 f \n", objects.len() + 1).as_bytes(),
+            format!(
+                "xref\n0 {}\n0000000000 65535 f \n",
+                objects.len().saturating_add(1)
+            )
+            .as_bytes(),
         );
         for offset in offsets {
             out.extend_from_slice(format!("{offset:010} 00000 n \n").as_bytes());
@@ -535,7 +538,7 @@ impl Pdf {
         out.extend_from_slice(
             format!(
                 "trailer\n<< /Size {} /Root 1 0 R /Info 3 0 R >>\nstartxref\n{xref}\n%%EOF\n",
-                objects.len() + 1
+                objects.len().saturating_add(1)
             )
             .as_bytes(),
         );

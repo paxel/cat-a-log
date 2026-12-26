@@ -147,7 +147,6 @@ impl ClowdersTable {
     }
 
     /// Draws the toolbar and the table; says what the keeper did.
-    #[allow(clippy::too_many_arguments)]
     /// The marked Clowders in the table's order, then any the filters
     /// have since hidden.
     pub fn selected_in_order(&self) -> Vec<String> {
@@ -180,8 +179,13 @@ impl ClowdersTable {
             if !modifiers.command {
                 self.selected.clear();
             }
-            self.selected
-                .extend(self.order.iter().take(to + 1).skip(from).cloned());
+            self.selected.extend(
+                self.order
+                    .iter()
+                    .take(to.saturating_add(1))
+                    .skip(from)
+                    .cloned(),
+            );
             return;
         }
         self.anchor = Some(id.to_string());
@@ -195,7 +199,10 @@ impl ClowdersTable {
         }
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn show(
         &mut self,
         ui: &mut Ui,
@@ -261,7 +268,7 @@ impl ClowdersTable {
             if down || up {
                 let next = match (at, down) {
                     (None, _) => 0,
-                    (Some(i), true) => (i + 1).min(self.order.len() - 1),
+                    (Some(i), true) => i.saturating_add(1).min(self.order.len().saturating_sub(1)),
                     (Some(i), false) => i.saturating_sub(1),
                 };
                 self.cursor = self.order.get(next).cloned();

@@ -150,10 +150,10 @@ fn devices_in<'a>(
         } else if let Some(d) = name.strip_suffix(".jsonl") {
             out.insert(d.to_string());
         } else if name.ends_with(".seg")
-            && let Some(dot) = name.find('.')
-            && dot > 0
+            && let Some((device, _)) = name.split_once('.')
+            && !device.is_empty()
         {
-            out.insert(name[..dot].to_string());
+            out.insert(device.to_string());
         }
     }
     out
@@ -311,7 +311,9 @@ impl Catalog {
                 if !(name.ends_with(".jsonl") || name.ends_with(".jsonl2")) {
                     continue;
                 }
-                let device = &name[..name.rfind('.').unwrap_or(name.len())];
+                let device = name
+                    .rsplit_once('.')
+                    .map_or(name.as_str(), |(device, _)| device);
                 if device == me || with_manifest.contains(device) {
                     continue;
                 }
@@ -346,7 +348,8 @@ impl Catalog {
                 // leaves everyone here: a stale warning costs a line,
                 // cutting a live phone off costs it the catalog.
                 let gone = written.is_some_and(|n| {
-                    self.now_utc() - n >= chrono::Duration::days(STALE_AFTER_DAYS)
+                    self.now_utc().signed_duration_since(n)
+                        >= chrono::Duration::days(STALE_AFTER_DAYS)
                 });
                 if gone && covers(&self.version_vector()?, &vector) {
                     result.lagging.retain(|d| d != device);
@@ -402,7 +405,7 @@ impl Catalog {
         }
         let imported =
             self.apply_entries_from(fresh, writer_vector, None, None, &mut result.report)?;
-        result.entries_in += imported.len();
+        result.entries_in = result.entries_in.saturating_add(imported.len());
         result.applied.extend(imported);
         Ok(())
     }
@@ -477,7 +480,7 @@ impl Catalog {
                 if buffer.is_empty() {
                     return Ok(());
                 }
-                let name = segment_name(&me, segments.len() + 1);
+                let name = segment_name(&me, segments.len().saturating_add(1));
                 write_atomically(&own_root.join(&name), buffer.join("\n").as_bytes())?;
                 segments.push(Segment {
                     name,
@@ -488,7 +491,7 @@ impl Catalog {
             };
             for e in &all {
                 let line = line_of(e)?;
-                size += line.len() + 1;
+                size = size.saturating_add(line.len()).saturating_add(1);
                 buffer.push(line);
                 if size >= SEGMENT_CAP {
                     flush(&mut buffer, &mut segments)?;
@@ -496,7 +499,11 @@ impl Catalog {
                 }
             }
             flush(&mut buffer, &mut segments)?;
-            let generation = previous.as_ref().map(|p| p.generation).unwrap_or(0) + 1;
+            let generation = previous
+                .as_ref()
+                .map(|p| p.generation)
+                .unwrap_or(0)
+                .saturating_add(1);
             write_manifest(generation, segments)?;
             out = all.len();
         } else if let Some(previous) = &previous {
@@ -523,7 +530,7 @@ impl Catalog {
                         // a segment is small by design, and the phones do
                         // the same through a folder that knows no append.
                         let mut held: Vec<String> = text.lines().map(String::from).collect();
-                        let count = held.len() + lines.len();
+                        let count = held.len().saturating_add(lines.len());
                         held.extend(lines);
                         write_atomically(&own_root.join(&name), held.join("\n").as_bytes())?;
                         if let Some(last) = segments.last_mut() {
@@ -531,7 +538,7 @@ impl Catalog {
                         }
                     }
                     None => {
-                        let name = segment_name(&me, segments.len() + 1);
+                        let name = segment_name(&me, segments.len().saturating_add(1));
                         write_atomically(&own_root.join(&name), lines.join("\n").as_bytes())?;
                         segments.push(Segment {
                             name,
@@ -621,7 +628,7 @@ impl Catalog {
             }
             if let Some(bytes) = self.image_bytes(hash) {
                 write_atomically(&blob_dir.join(&file), &bytes)?;
-                result.blobs_out += 1;
+                result.blobs_out = result.blobs_out.saturating_add(1);
             }
         }
         for name in names {
@@ -663,7 +670,7 @@ impl Catalog {
         } else {
             list_files(legacy)?
         };
-        let mut blobs_in = 0;
+        let mut blobs_in = 0_usize;
         for hash in missing {
             let file = format!("{hash}.jpg");
             let dir = if names.contains(&file) {
@@ -686,7 +693,7 @@ impl Catalog {
             if self.image_bytes(&hash).is_none() {
                 continue;
             }
-            blobs_in += 1;
+            blobs_in = blobs_in.saturating_add(1);
         }
         Ok(blobs_in)
     }

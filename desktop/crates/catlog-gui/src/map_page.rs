@@ -380,7 +380,12 @@ impl MapPage {
             // What a phone does with two fingers and a swipe, a desk does
             // with buttons: closer, further, and pin by pin.
             if crate::icons::icon_button(ui, crate::icons::ADD, t.zoom_in()).clicked() {
-                self.map.viewport.zoom = (self.map.viewport.zoom + 1).min(crate::map::MAX_ZOOM);
+                self.map.viewport.zoom = self
+                    .map
+                    .viewport
+                    .zoom
+                    .saturating_add(1)
+                    .min(crate::map::MAX_ZOOM);
             }
             if crate::icons::icon_button(ui, crate::icons::REMOVE, t.zoom_out()).clicked() {
                 self.map.viewport.zoom = self
@@ -417,7 +422,11 @@ impl MapPage {
         let pins = Self::pins(store, self.trail_of.as_deref(), &self.stray_areas);
         if step != 0 && !pins.is_empty() {
             let count = pins.len() as i32;
-            let at = (self.walked + step).rem_euclid(count);
+            let at = self
+                .walked
+                .saturating_add(step)
+                .checked_rem_euclid(count)
+                .unwrap_or(0);
             self.walked = at;
             if let Some(pin) = pins.get(at as usize) {
                 self.map.viewport.lat = pin.lat;

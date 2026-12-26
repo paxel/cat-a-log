@@ -40,9 +40,9 @@ impl PartialDate {
             (Some(m), Some(d)) => NaiveDate::from_ymd_opt(self.year, m, d),
             (Some(m), None) => {
                 let next = if m == 12 {
-                    NaiveDate::from_ymd_opt(self.year + 1, 1, 1)
+                    NaiveDate::from_ymd_opt(self.year.saturating_add(1), 1, 1)
                 } else {
-                    NaiveDate::from_ymd_opt(self.year, m + 1, 1)
+                    NaiveDate::from_ymd_opt(self.year, m.saturating_add(1), 1)
                 };
                 next.and_then(|n| n.pred_opt())
             }
@@ -128,19 +128,19 @@ impl PartialDate {
     /// Full years and months elapsed at `today`, as far as the precision
     /// allows: a year-only date yields no months. None before the date.
     pub fn age_at(&self, today: NaiveDate) -> Option<(i32, Option<i32>)> {
-        let mut years = today.year() - self.year;
+        let mut years = today.year().saturating_sub(self.year);
         let Some(month) = self.month else {
             return (years >= 0).then_some((years, None));
         };
-        let mut months = today.month() as i32 - month as i32;
+        let mut months = (today.month() as i32).saturating_sub(month as i32);
         if let Some(day) = self.day
             && today.day() < day
         {
-            months -= 1;
+            months = months.saturating_sub(1);
         }
         if months < 0 {
-            years -= 1;
-            months += 12;
+            years = years.saturating_sub(1);
+            months = months.saturating_add(12);
         }
         (years >= 0).then_some((years, Some(months)))
     }

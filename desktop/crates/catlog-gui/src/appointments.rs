@@ -46,7 +46,7 @@ impl AppointmentDialog {
         self.entity = entity.to_string();
         self.open = true;
         self.error = None;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         self.members.clear();
         match &existing {
             Some(a) => {
@@ -314,7 +314,7 @@ impl FinishDialog {
             .collect();
         self.notes = appointment.notes.clone();
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
     }
 
     /// Draws the dialog; the treated members and the notes on Finish.

@@ -60,7 +60,7 @@ impl MergeDialog {
         self.survivor = None;
         self.confirming = false;
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
     }
 
     /// "Merge this … into…": every other record of the kind is offered.
@@ -97,7 +97,7 @@ impl MergeDialog {
         self.survivor = None;
         self.confirming = false;
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         true
     }
 
@@ -235,7 +235,7 @@ impl TransferDialog {
             _ => None,
         };
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         true
     }
 
@@ -266,7 +266,7 @@ impl TransferDialog {
             _ => None,
         };
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         true
     }
 

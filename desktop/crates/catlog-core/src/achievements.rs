@@ -26,7 +26,7 @@ pub fn rank_for(tier: i64) -> Option<&'static str> {
     if tier <= 0 {
         return None;
     }
-    let index = ((tier - 1) as usize).min(TITLE_RANKS.len() - 1);
+    let index = (tier.saturating_sub(1) as usize).min(TITLE_RANKS.len().saturating_sub(1));
     TITLE_RANKS.get(index).copied()
 }
 
@@ -62,15 +62,24 @@ impl Catalog {
                 .titles
                 .entry(key.clone())
                 .or_insert_with(|| chore.title.trim().to_string());
-            *stats.ticks_by_title.entry(key).or_insert(0) += ticks.len() as i64;
+            {
+                let n = stats.ticks_by_title.entry(key).or_insert(0);
+                *n = n.saturating_add(ticks.len() as i64);
+            }
             for o in occurrences(&chore, &ticks, chore.start, today) {
                 if o.due == today && !o.done() {
                     continue;
                 }
                 let month = format!("{:04}-{:02}", o.due.year(), o.due.month());
-                *seen.entry(month.clone()).or_insert(0) += 1;
+                {
+                    let n = seen.entry(month.clone()).or_insert(0);
+                    *n = n.saturating_add(1);
+                }
                 if !o.done() {
-                    *missed.entry(month).or_insert(0) += 1;
+                    {
+                        let n = missed.entry(month).or_insert(0);
+                        *n = n.saturating_add(1);
+                    }
                 }
             }
         }
@@ -108,17 +117,17 @@ pub fn ladders(stats: &ChoreStats) -> Vec<LadderState> {
     let months = &stats.full_months;
     let years: BTreeSet<String> = months
         .iter()
-        .map(|m| m[..4].to_string())
+        .map(|m| m.get(..4).unwrap_or_default().to_string())
         .filter(|y| (1..=12).all(|i| months.contains(&format!("{y}-{i:02}"))))
         .collect();
     let decades: BTreeSet<String> = years
         .iter()
-        .map(|y| y[..3].to_string())
+        .map(|y| y.get(..3).unwrap_or_default().to_string())
         .filter(|d| (0..10).all(|i| years.contains(&format!("{d}{i}"))))
         .collect();
     let centuries: BTreeSet<String> = decades
         .iter()
-        .map(|d| d[..2].to_string())
+        .map(|d| d.get(..2).unwrap_or_default().to_string())
         .filter(|c| (0..10).all(|i| decades.contains(&format!("{c}{i}"))))
         .collect();
     let stretch = |id: &str, reached: &BTreeSet<String>| LadderState {
