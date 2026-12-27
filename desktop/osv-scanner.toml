@@ -1,5 +1,6 @@
 # Advisories the Security workflow accepts for this lockfile. Only "unmaintained"
 # notices without a fixed version belong here; a vulnerability gets fixed instead.
+# The one exception is RUSTSEC-2026-0724 (cat-1051).
 # Every ignore has a reason and an ignoreUntil date (cat-1005): when it expires,
 # the scan fails again and the notice is looked at anew.
 
@@ -27,6 +28,11 @@ reason = "zvariant_derive is unmaintained, no fixed version. Comes from eframe's
 id = "RUSTSEC-2026-0543"
 ignoreUntil = 2027-02-14
 reason = "chrono is unmaintained, no fixed version. Used directly for dates in catlog-core and catlog-gui, and through lopdf."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0724"
+ignoreUntil = 2027-02-14
+reason = "A malformed message from another local program can cut zbus off from D-Bus. zbus 6 is updated to the fixed 6.9.0; zbus 5 has no fixed version and comes from eframe's Linux accessibility bus (accesskit, atspi), so only screen reader support is exposed. Leaves when accesskit and atspi move to zbus 6."
 
 [[PackageOverrides]]
 name = "webpki-roots"

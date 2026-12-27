@@ -10,6 +10,7 @@ Die deutschen Änderungsnotizen zu cat(a)log, Abschnitt für Abschnitt wie `CHAN
 
 ### Sicherheit
 - Das SQLite des Schreibtischs ist 3.54 oder neuer und gibt keinen veralteten Speicher mehr zurück, wenn eine Datenbank neben einem Write-Ahead-Log mit anderer Seitengröße geöffnet wird ([cat-1022](https://github.com/paxel/cat-a-log/issues/195)).
+- Die Benachrichtigungen des Schreibtischs unter Linux nutzen zbus 6.9.0, das eine fehlerhafte Nachricht eines anderen Programms nicht mehr von D-Bus trennt (RUSTSEC-2026-0724); die Unterstützung für Bildschirmleser nutzt weiter zbus 5, für das es noch keine korrigierte Version gibt ([cat-1051](https://github.com/paxel/cat-a-log/issues/246)).
 
 ## [2.5.0] - 2026-10-22
 
