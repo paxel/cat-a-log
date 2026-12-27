@@ -221,3 +221,19 @@ ecosystem = "Pub"
 license.override = ["MIT"]
 effectiveUntil = 2027-06-26
 reason = "The gate got no licence for windows_file_picker 2.0.2 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "archive"
+version = "4.7.1"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for archive 4.7.1 from pub.dev; the LICENSE file in the package is MIT."
+
+[[PackageOverrides]]
+name = "image"
+version = "4.13.1"
+ecosystem = "Pub"
+license.override = ["MIT"]
+effectiveUntil = 2027-06-26
+reason = "The gate got no licence for image 4.13.1 from pub.dev; the LICENSE file in the package is MIT."
