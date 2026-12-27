@@ -795,7 +795,7 @@ dependencies = [
 
 [[package]]
 name = "catlog-core"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "axt-protocol",
  "barcoders",
@@ -827,7 +827,7 @@ dependencies = [
 
 [[package]]
 name = "catlog-gui"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "ab_glyph",
  "barcoders",
@@ -858,7 +858,7 @@ dependencies = [
 
 [[package]]
 name = "catlog-l10n"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "serde_json",
  "tempfile",
