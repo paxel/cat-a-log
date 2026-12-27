@@ -191,6 +191,9 @@ test("one version per minor, the newest patch, the working tree replacing its ow
   // A working tree ahead of every tag is its own newest entry.
   const ahead = planVersions({ tags: ["v2.4.1"], workingVersion: "2.5.0" });
   assert.deepEqual(ahead.map((e) => e.version), ["2.5.0", "2.4.1"]);
+  // v2.6.0 was tagged, but never became a release.
+  const skipped = planVersions({ tags: ["v2.5.0", "v2.6.0"], workingVersion: "2.7.0" });
+  assert.deepEqual(skipped.map((e) => e.version), ["2.7.0", "2.5.0"]);
   assert.deepEqual(["2.9.0", "2.10.0", "3.0.0"].sort(compareVersions), ["3.0.0", "2.10.0", "2.9.0"]);
 });
 

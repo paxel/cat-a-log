@@ -36,6 +36,9 @@ export const RELEASE_PATHS = [
 
 const RELEASE_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
 
+/** Tags whose release run failed: nobody has that version, and it has no frames asset. */
+const NEVER_RELEASED = new Set(["v2.6.0"]);
+
 function git(repoRoot, args, options = {}) {
   return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8", ...options });
 }
@@ -121,7 +124,7 @@ export function fetchFrames(repoRoot, tag, destDir) {
  */
 export function planVersions({ tags, workingVersion }) {
   const minor = (v) => v.split(".").slice(0, 2).join(".");
-  const candidates = tags.map((tag) => ({ version: tag.slice(1), tag, source: "tag" }));
+  const candidates = tags.filter((tag) => !NEVER_RELEASED.has(tag)).map((tag) => ({ version: tag.slice(1), tag, source: "tag" }));
   candidates.push({
     version: workingVersion,
     tag: tags.includes(`v${workingVersion}`) ? `v${workingVersion}` : null,
