@@ -171,7 +171,7 @@ impl Desk {
                 let _ = store.set_local_setting(&pos_key(id), &format!("{},{}", pos.x, pos.y));
             }
             self.raise = Some(id.clone());
-            self.opened += 1;
+            self.opened = self.opened.saturating_add(1);
         }
         self.save_open(store);
     }
@@ -187,7 +187,10 @@ impl Desk {
         };
         let per_row = ((width - 16.0) / step).floor().clamp(1.0, 64.0) as usize;
         let n = self.open.len();
-        let (col, row) = (n % per_row, n / per_row);
+        let (col, row) = (
+            n.checked_rem(per_row).unwrap_or(0),
+            n.checked_div(per_row).unwrap_or(0),
+        );
         Pos2::new(16.0 + col as f32 * step, 16.0 + row as f32 * 48.0)
     }
 
@@ -210,7 +213,6 @@ impl Desk {
 
     /// Draws every open card into `desk`, the pane's rect; says what the
     /// keeper did.
-    #[allow(clippy::too_many_arguments)]
     pub fn show(
         &mut self,
         ui: &mut Ui,
@@ -479,7 +481,10 @@ impl Desk {
         let row_height = ((usable - gap) / rows as f32 - gap).max(120.0);
         self.cell = Some(row_height);
         for (i, id) in shown.iter().enumerate() {
-            let (column, row) = (i % columns, i / columns);
+            let (column, row) = (
+                i.checked_rem(columns).unwrap_or(0),
+                i.checked_div(columns).unwrap_or(0),
+            );
             let x = gap + column as f32 * step;
             let y = gap + row as f32 * (row_height + gap);
             self.place(store, id, Pos2::new(x, y));
@@ -785,7 +790,10 @@ impl Desk {
 
     /// One card's face, home, the chosen Fields, its codes; the name and
     /// the menu are the title bar's.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     fn card(
         &mut self,
         ui: &mut Ui,
@@ -1059,7 +1067,10 @@ impl Desk {
     /// editor and the history behind the ⋮. A Field nobody filled in is
     /// no row; the button under them reaches those. `chosen` limits
     /// them.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     fn field_rows(
         &mut self,
         ui: &mut Ui,
@@ -1170,7 +1181,7 @@ impl Desk {
                         .rect;
                     // A hairline under the row, all the way across the
                     // card, in place of the alternating colours.
-                    if rows + 1 < row_count {
+                    if rows.saturating_add(1) < row_count {
                         let left = row.left() - NAME_WIDTH - 12.0;
                         ui.painter().hline(
                             left..=row.right(),
@@ -1179,7 +1190,7 @@ impl Desk {
                         );
                     }
                     ui.end_row();
-                    rows += 1;
+                    rows = rows.saturating_add(1);
                 }
             });
         // The Fields this one has nothing in, each a click from a value.
@@ -1211,7 +1222,10 @@ impl Desk {
 
     /// The card's menu: the page, photos, chores and plans, the fields
     /// on the card, the moves, the documents, hiding, closing.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     fn menu(
         &mut self,
         ui: &mut Ui,
@@ -1385,11 +1399,11 @@ fn trend(ui: &mut Ui, store: &Catalog, t: &L10n, id: &str, def: &FieldDef) {
         hi = lo + 1.0;
         lo -= 1.0;
     }
-    let span = (to - from).max(1) as f64;
+    let span = to.saturating_sub(from).max(1) as f64;
     let line: Vec<Pos2> = points
         .iter()
         .map(|p| {
-            let x = rect.left() + ((p.at - from) as f64 / span) as f32 * rect.width();
+            let x = rect.left() + (p.at.saturating_sub(from) as f64 / span) as f32 * rect.width();
             let y = rect.bottom() - ((p.value - lo) / (hi - lo)) as f32 * rect.height();
             Pos2::new(x, y)
         })

@@ -105,9 +105,10 @@ bool f(bool a, int? b) => !a && b != null && 'x!' != "y!";
       expect(scan(['${dir.path}/lib']), isEmpty);
     });
 
-    // The check as CI runs it: its exit code fails the job.
+    // The check as CI runs it: its exit code fails the job. `dart` by name: under
+    // `flutter test`, Platform.resolvedExecutable is the test runner, which never ends.
     ProcessResult run(List<String> args) => Process.runSync(
-          Platform.resolvedExecutable,
+          'dart',
           ['tool/no_null_assertions.dart', ...args],
         );
 

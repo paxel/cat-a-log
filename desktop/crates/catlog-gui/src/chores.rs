@@ -84,7 +84,7 @@ pub fn chore_row(
     let mut tone = None;
     match to_due {
         Some(n) if n < 0 => {
-            parts.push(t.overdue_by_days(-n));
+            parts.push(t.overdue_by_days(n.saturating_neg()));
             tone = Some(ui.visuals().error_fg_color);
         }
         Some(0) => parts.push(t.due_today().to_string()),
@@ -219,7 +219,7 @@ impl ChoreDialog {
         self.error = None;
         self.picking = false;
         self.today = today;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         match &existing {
             Some(c) => {
                 self.title = c.title.clone();
@@ -402,7 +402,11 @@ impl ChoreDialog {
                     if self.repeat == Some(ChoreRepeat::Weekdays) {
                         ui.horizontal(|ui| {
                             for (i, on) in self.weekdays.iter_mut().enumerate() {
-                                crate::icons::check_box(ui, on, weekday_short(t, i as u32 + 1));
+                                crate::icons::check_box(
+                                    ui,
+                                    on,
+                                    weekday_short(t, (i as u32).saturating_add(1)),
+                                );
                             }
                         });
                     }

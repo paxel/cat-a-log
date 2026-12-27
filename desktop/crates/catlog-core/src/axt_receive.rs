@@ -359,7 +359,7 @@ fn read_value(input: &mut &[u8], depth: usize) -> Option<Value> {
     if depth > MAX_DEPTH {
         return None;
     }
-    let inner = depth + 1;
+    let inner = depth.saturating_add(1);
     let [tag] = take_n::<1>(input)?;
     Some(match tag {
         0 => Value::Null,
@@ -1252,7 +1252,7 @@ fn take_stays(c: &mut Catalog, ch: &RecordChange) -> Result<()> {
         // A stay that ended without another one beginning that day left
         // the Cat with no Clowder.
         if let Some((end, end_iso)) = end {
-            let next = stays.get(i + 1).map(|n| n.1.0);
+            let next = stays.get(i.saturating_add(1)).map(|n| n.1.0);
             if next != Some(*end) && !has(c, None, *end)? {
                 c.append_at(&cat, keys::CLOWDER, None, Some(end_iso), false)?;
             }

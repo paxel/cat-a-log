@@ -70,7 +70,11 @@ impl PinSpot {
     /// "Eckesloft +2" for a shared spot, the name alone for a single one.
     pub fn label(&self) -> String {
         if self.merged() {
-            format!("{} +{}", self.front().name, self.pins.len() - 1)
+            format!(
+                "{} +{}",
+                self.front().name,
+                self.pins.len().saturating_sub(1)
+            )
         } else {
             self.front().name.clone()
         }

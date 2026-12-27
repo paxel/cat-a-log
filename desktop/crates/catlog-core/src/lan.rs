@@ -130,9 +130,15 @@ pub fn decode_pair_code(input: &str) -> Option<PairInfo> {
                 .into_iter()
                 .map(move |fp| (*a, fp))
         })
-        .find(|(a, fp)| ((a + 5 + fp) * 8).div_ceil(5) == cleaned.len())?;
+        .find(|(a, fp)| {
+            a.saturating_add(5)
+                .saturating_add(*fp)
+                .saturating_mul(8)
+                .div_ceil(5)
+                == cleaned.len()
+        })?;
     let (address_length, fp_length) = shape;
-    if bytes.len() < address_length + 5 + fp_length {
+    if bytes.len() < address_length.saturating_add(5).saturating_add(fp_length) {
         return None;
     }
     let host = if address_length == 4 {
@@ -148,7 +154,7 @@ pub fn decode_pair_code(input: &str) -> Option<PairInfo> {
         return None;
     }
     let fingerprint = if fp_length > 0 {
-        Some(rest.get(5..5 + fp_length)?.to_vec())
+        Some(rest.get(5..fp_length.saturating_add(5))?.to_vec())
     } else {
         None
     };
@@ -170,18 +176,18 @@ fn symbol(value: u32) -> char {
 fn to_base32(bytes: &[u8]) -> String {
     let mut out = String::new();
     let mut buffer: u32 = 0;
-    let mut bits = 0;
+    let mut bits = 0_u32;
     for &byte in bytes {
         buffer = (buffer << 8) | u32::from(byte);
-        bits += 8;
+        bits = bits.saturating_add(8);
         while bits >= 5 {
-            out.push(symbol(buffer >> (bits - 5)));
-            bits -= 5;
+            out.push(symbol(buffer >> (bits.saturating_sub(5))));
+            bits = bits.saturating_sub(5);
         }
-        buffer &= (1 << bits) - 1;
+        buffer &= (1_u32 << bits).saturating_sub(1);
     }
     if bits > 0 {
-        out.push(symbol(buffer << (5 - bits)));
+        out.push(symbol(buffer << (5_u32.saturating_sub(bits))));
     }
     out
 }
@@ -189,16 +195,16 @@ fn to_base32(bytes: &[u8]) -> String {
 fn from_base32(s: &str) -> Option<Vec<u8>> {
     let mut out = Vec::new();
     let mut buffer: u32 = 0;
-    let mut bits = 0;
+    let mut bits = 0_u32;
     for c in s.bytes() {
         let value = ALPHABET.iter().position(|a| *a == c)? as u32;
         buffer = (buffer << 5) | value;
-        bits += 5;
+        bits = bits.saturating_add(5);
         if bits >= 8 {
-            out.push(((buffer >> (bits - 8)) & 0xff) as u8);
-            bits -= 8;
+            out.push(((buffer >> (bits.saturating_sub(8))) & 0xff) as u8);
+            bits = bits.saturating_sub(8);
         }
-        buffer &= (1 << bits) - 1;
+        buffer &= (1_u32 << bits).saturating_sub(1);
     }
     Some(out)
 }
@@ -377,7 +383,7 @@ struct Failures {
 pub fn new_pin() -> String {
     let mut random = [0u8; 4];
     let _ = getrandom::fill(&mut random);
-    let n = u32::from_be_bytes(random) % 900_000 + 100_000;
+    let n = (u32::from_be_bytes(random) % 900_000).saturating_add(100_000);
     n.to_string()
 }
 
@@ -503,8 +509,11 @@ impl Gate {
             return Err(Response::text(403, "locked"));
         }
         if pin != Some(self.pin.as_str()) {
-            *failures.per_address.entry(from).or_insert(0) += 1;
-            failures.total += 1;
+            {
+                let n = failures.per_address.entry(from).or_insert(0);
+                *n = n.saturating_add(1);
+            }
+            failures.total = failures.total.saturating_add(1);
             if failures.total >= PIN_FAILURES_TOTAL {
                 self.locked.store(true, Ordering::Relaxed);
             }
@@ -682,7 +691,7 @@ fn read_chunked<R: BufRead>(reader: &mut R, limit: usize) -> std::io::Result<Opt
             }
             return Ok(Some(body));
         }
-        if body.len() + size > limit {
+        if body.len().saturating_add(size) > limit {
             return Ok(None);
         }
         let mut chunk = vec![0; size];
@@ -737,11 +746,12 @@ impl Catalog {
         Ok(match (request.method.as_str(), path) {
             ("GET", "/vector") => (self.serve_vector()?, None),
             ("POST", "/sync") => self.serve_sync(&request.body, include_private)?,
-            ("GET", p) if p.starts_with("/blob/") => {
-                (self.serve_blob_get(&p["/blob/".len()..]), None)
-            }
+            ("GET", p) if p.starts_with("/blob/") => (
+                self.serve_blob_get(p.strip_prefix("/blob/").unwrap_or_default()),
+                None,
+            ),
             ("POST", p) if p.starts_with("/blob/") => (
-                self.serve_blob_put(&p["/blob/".len()..], &request.body)?,
+                self.serve_blob_put(p.strip_prefix("/blob/").unwrap_or_default(), &request.body)?,
                 None,
             ),
             _ => (Response::status(404), None),

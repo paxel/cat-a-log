@@ -22,7 +22,7 @@ class _ScanScreenState extends State<ScanScreen> {
       appBar: pageBar(
         context,
         title: Text(context.t.scanCode),
-        help: PageHelp('scan'),
+        help: const PageHelp('scan'),
       ),
       body: MobileScanner(
         onDetect: (capture) {

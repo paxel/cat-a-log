@@ -133,7 +133,10 @@ impl FieldEditor {
 
     /// Opens the editor on `entity`'s `def` with the current value, as
     /// of now, or as of `as_of` for a correction.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn ask(
         &mut self,
         store: &Catalog,
@@ -145,7 +148,7 @@ impl FieldEditor {
         locale: &str,
     ) {
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
         self.month = None;
         self.query.clear();
         self.hits.clear();
@@ -399,7 +402,7 @@ impl FieldEditor {
                         self.choice = Some(date.format("%Y-%m-%d").to_string());
                         self.month = Some(date);
                     }
-                    if (lead + day as usize).is_multiple_of(7) {
+                    if lead.saturating_add(day as usize).is_multiple_of(7) {
                         ui.end_row();
                     }
                 }
@@ -586,9 +589,12 @@ impl FieldEditor {
 
 /// The same day one month on or back, kept inside the month's length.
 fn step_month(day: NaiveDate, by: i32) -> NaiveDate {
-    let month0 = day.month0() as i32 + by;
-    let (year, month0) = (day.year() + month0.div_euclid(12), month0.rem_euclid(12));
-    NaiveDate::from_ymd_opt(year, month0 as u32 + 1, 1).unwrap_or(day)
+    let month0 = (day.month0() as i32).saturating_add(by);
+    let (year, month0) = (
+        day.year().saturating_add(month0.div_euclid(12)),
+        month0.rem_euclid(12),
+    );
+    NaiveDate::from_ymd_opt(year, (month0 as u32).saturating_add(1), 1).unwrap_or(day)
 }
 
 /// How many days the month of `day` has.

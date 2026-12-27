@@ -405,8 +405,13 @@ impl CatsTable {
             if !modifiers.command {
                 self.selected.clear();
             }
-            self.selected
-                .extend(self.order.iter().take(to + 1).skip(from).cloned());
+            self.selected.extend(
+                self.order
+                    .iter()
+                    .take(to.saturating_add(1))
+                    .skip(from)
+                    .cloned(),
+            );
             return;
         }
         if modifiers.command {
@@ -421,7 +426,10 @@ impl CatsTable {
     }
 
     /// Draws the toolbar and the table; says what the keeper did.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn show(
         &mut self,
         ui: &mut Ui,
@@ -528,7 +536,7 @@ impl CatsTable {
             if down || up {
                 let next = match (at, down) {
                     (None, _) => 0,
-                    (Some(i), true) => (i + 1).min(self.order.len() - 1),
+                    (Some(i), true) => i.saturating_add(1).min(self.order.len().saturating_sub(1)),
                     (Some(i), false) => i.saturating_sub(1),
                 };
                 if let Some(id) = self.order.get(next).cloned() {

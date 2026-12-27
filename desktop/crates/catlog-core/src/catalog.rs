@@ -315,7 +315,7 @@ impl Catalog {
             .get(&self.device_id())
             .copied()
             .unwrap_or(0)
-            + 1;
+            .saturating_add(1);
         self.raw_set("signseed", &key.seed_hex())?;
         self.raw_set("signsince", &since.to_string())
     }
@@ -555,15 +555,15 @@ impl Catalog {
             .filter_map(|n| std::fs::metadata(self.images.with_file_name(n)).ok())
             .map(|m| m.len())
             .sum();
-        let mut photo_bytes = 0;
-        let mut photo_count = 0;
+        let mut photo_bytes = 0_u64;
+        let mut photo_count = 0_u64;
         if let Ok(read) = std::fs::read_dir(&self.images) {
             for entry in read.flatten() {
                 if let Ok(m) = entry.metadata()
                     && m.is_file()
                 {
-                    photo_bytes += m.len();
-                    photo_count += 1;
+                    photo_bytes = photo_bytes.saturating_add(m.len());
+                    photo_count = photo_count.saturating_add(1);
                 }
             }
         }
@@ -710,7 +710,7 @@ impl Catalog {
     /// moves on.
     fn touch(&self) {
         let mut cache = self.cache.borrow_mut();
-        cache.generation += 1;
+        cache.generation = cache.generation.saturating_add(1);
         cache.merge_targets = None;
         cache.deleted = None;
     }
@@ -789,7 +789,9 @@ impl Catalog {
             let key: String = r.get(0)?;
             let value: String = r.get(1)?;
             Ok((
-                key["u:banvector:".len()..].to_string(),
+                key.strip_prefix("u:banvector:")
+                    .unwrap_or_default()
+                    .to_string(),
                 value.parse::<i64>().unwrap_or(0),
             ))
         })?;
@@ -820,11 +822,14 @@ impl Catalog {
             .local_setting(&format!("banvector:{device}"))
             .and_then(|v| v.parse::<i64>().ok())
             .unwrap_or(0);
-        Ok(highest.max(removed) + 1)
+        Ok(highest.max(removed).saturating_add(1))
     }
 
     /// Writes one row under this Catalog's own device.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub(crate) fn insert_own(
         &self,
         device: &str,
@@ -1046,7 +1051,7 @@ impl Catalog {
         let sql = format!(
             "SELECT * FROM entries WHERE entity IN ({}) AND field = ?{} {LIVE} ORDER BY device, dseq",
             placeholders(entities.len()),
-            entities.len() + 1
+            entities.len().saturating_add(1)
         );
         let mut args: Vec<&dyn rusqlite::ToSql> =
             entities.iter().map(|s| s as &dyn rusqlite::ToSql).collect();
@@ -1129,7 +1134,10 @@ impl Catalog {
             // A definition's mark covers that field everywhere: only the
             // public trace that says a value is there, on every entity
             // that has one.
-            let field = self.canonical_key(&format!("f:{}", &canonical["fielddef:".len()..]))?;
+            let field = self.canonical_key(&format!(
+                "f:{}",
+                canonical.strip_prefix("fielddef:").unwrap_or_default()
+            ))?;
             for entity in self.entities_with_value_for(&field)? {
                 if self.current(&entity, &keys::withheld(&field))?.as_deref() == Some(flag) {
                     continue;
@@ -1169,7 +1177,7 @@ impl Catalog {
         }
         sql.push_str(&format!(
             ") AND field != ?{} {LIVE} ORDER BY device, dseq",
-            args.len() + 1
+            args.len().saturating_add(1)
         ));
         args.push(keys::PRIVATE.to_string());
         let refs: Vec<&dyn rusqlite::ToSql> =
@@ -1245,7 +1253,7 @@ impl Catalog {
             .collect::<std::result::Result<_, _>>()?;
         Ok(keys
             .into_iter()
-            .map(|k| k["u:hidden:".len()..].to_string())
+            .map(|k| k.strip_prefix("u:hidden:").unwrap_or_default().to_string())
             .collect())
     }
 
@@ -1326,7 +1334,7 @@ impl Catalog {
         let like = format!("{}%", keys::IMAGE_PREFIX);
         let sql = format!(
             "SELECT DISTINCT field FROM entries WHERE {where_sql} AND field LIKE ?{}",
-            args.len() + 1
+            args.len().saturating_add(1)
         );
         let mut touched_args = args.clone();
         touched_args.push(like);
@@ -1338,7 +1346,9 @@ impl Catalog {
         self.remove_entries(&where_sql, &args, &[])?;
         let mut removed = Vec::new();
         for field in touched {
-            let hash = field[keys::IMAGE_PREFIX.len()..].to_string();
+            let Some(hash) = field.strip_prefix(keys::IMAGE_PREFIX).map(str::to_string) else {
+                continue;
+            };
             if !self.image_referenced(&hash)? && self.image_bytes(&hash).is_some() {
                 self.remove_blob(&hash)?;
                 removed.push(hash);
@@ -1396,7 +1406,7 @@ impl Catalog {
         // from the start on the next publish (ADR 0010).
         self.set_local_setting(
             HISTORY_GENERATION_KEY,
-            &(self.history_generation() + 1).to_string(),
+            &self.history_generation().saturating_add(1).to_string(),
         )?;
         self.rebuild_voids()
     }
@@ -1608,7 +1618,10 @@ impl Catalog {
             .collect::<std::result::Result<_, _>>()?;
         let mut out = Vec::new();
         for (entity, field) in rows {
-            let inner = field[keys::CONFLICT_PREFIX.len()..].to_string();
+            let inner = field
+                .strip_prefix(keys::CONFLICT_PREFIX)
+                .unwrap_or_default()
+                .to_string();
             if self.current(&entity, &field)?.as_deref() == Some("open")
                 && keys::is_conflictable(&inner)
             {
@@ -1710,10 +1723,11 @@ impl Catalog {
                 if let Some(Some(key)) = pinned.get(&e.device)
                     && !Self::signed(&e, key)
                 {
-                    *report
+                    let refused = report
                         .refused
                         .entry((e.author.clone(), e.device.clone()))
-                        .or_insert(0) += 1;
+                        .or_insert(0);
+                    *refused = refused.saturating_add(1);
                     continue;
                 }
                 let n = insert.execute(params![
@@ -1865,7 +1879,7 @@ impl Catalog {
         Ok(self
             .group(&format!("fielddef:{slug}"))?
             .into_iter()
-            .map(|id| format!("f:{}", &id["fielddef:".len()..]))
+            .map(|id| format!("f:{}", id.strip_prefix("fielddef:").unwrap_or_default()))
             .collect())
     }
 
@@ -1876,7 +1890,10 @@ impl Catalog {
             return Ok(field.to_string());
         };
         let resolved = self.resolve_entity(&format!("fielddef:{slug}"))?;
-        Ok(format!("f:{}", &resolved["fielddef:".len()..]))
+        Ok(format!(
+            "f:{}",
+            resolved.strip_prefix("fielddef:").unwrap_or_default()
+        ))
     }
 
     fn union_kind(entity: &str) -> bool {
@@ -2205,7 +2222,7 @@ impl Catalog {
         let sql = format!(
             "SELECT DISTINCT field FROM entries WHERE entity IN ({}) AND field LIKE ?{} ORDER BY seq",
             placeholders(entities.len()),
-            entities.len() + 1
+            entities.len().saturating_add(1)
         );
         let like = format!("{}%", keys::IMAGE_PREFIX);
         let mut stmt = self.db.prepare(&sql)?;
@@ -2219,7 +2236,12 @@ impl Catalog {
         let mut out = Vec::new();
         for field in fields {
             if self.current(entity, &field)?.as_deref() == Some("added") {
-                out.push(field[keys::IMAGE_PREFIX.len()..].to_string());
+                out.push(
+                    field
+                        .strip_prefix(keys::IMAGE_PREFIX)
+                        .unwrap_or_default()
+                        .to_string(),
+                );
             }
         }
         Ok(out)
@@ -2321,7 +2343,9 @@ impl Catalog {
             .collect::<std::result::Result<_, _>>()?;
         let mut missing = Vec::new();
         for field in fields {
-            let hash = &field[keys::IMAGE_PREFIX.len()..];
+            let Some(hash) = field.strip_prefix(keys::IMAGE_PREFIX) else {
+                continue;
+            };
             if self.image_referenced(hash)? && self.image_bytes(hash).is_none() {
                 missing.push(hash.to_string());
             }
@@ -2369,12 +2393,12 @@ fn placeholders(n: usize) -> String {
 /// The (device, dseq) a `$void:` key names, or none when malformed.
 fn void_target(field: &str) -> Option<(String, i64)> {
     let body = field.strip_prefix(keys::VOID_PREFIX)?;
-    let cut = body.rfind(':')?;
-    if cut == 0 {
+    let (device, dseq) = body.rsplit_once(':')?;
+    if device.is_empty() {
         return None;
     }
-    let dseq = body[cut + 1..].parse().ok()?;
-    Some((body[..cut].to_string(), dseq))
+    let dseq = dseq.parse().ok()?;
+    Some((device.to_string(), dseq))
 }
 
 #[cfg(test)]

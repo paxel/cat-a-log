@@ -92,7 +92,10 @@ impl VetView {
     }
 
     /// Draws the table and the patient sheet; says what the keeper did.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     pub fn show(
         &mut self,
         ui: &mut Ui,
@@ -256,7 +259,10 @@ impl VetView {
 
     /// The patient: face, name, the summary the report opens with, and
     /// the way to the report.
-    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "each argument is one part of what it writes or draws"
+    )]
     fn patient_sheet(
         &self,
         ui: &mut Ui,

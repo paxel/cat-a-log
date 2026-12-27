@@ -249,8 +249,8 @@ class _ToyPainter extends CustomPainter {
       at,
       r * 2.6,
       Paint()
-        ..shader = RadialGradient(
-          colors: [const Color(0x66FF1A1A), const Color(0x00FF1A1A)],
+        ..shader = const RadialGradient(
+          colors: [Color(0x66FF1A1A), Color(0x00FF1A1A)],
         ).createShader(Rect.fromCircle(center: at, radius: r * 2.6)),
     );
     canvas.drawCircle(at, r, Paint()..color = const Color(0xFFFF2020));

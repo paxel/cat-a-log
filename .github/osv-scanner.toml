@@ -1,0 +1,112 @@
+# osv-scanner's exceptions for fdroidserver-requirements.txt beside it, read by
+# the OSV gate of paxel/gates. These packages are the tool release.yml's F-Droid
+# job installs to publish the F-Droid repo; none is built into or shipped with
+# the app, so their licences do not reach it. Their advisories are still
+# checked: only the licence check is waived, until the date below.
+#
+# An advisory is accepted only with why the release job is not exposed and
+# why no update removes it, and a date; when the date passes, the gate fails
+# again: that is the review.
+
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-03-14
+reason = "Pillow's ImageMath integer division and modulo of a crafted 32-bit TIFF by -1 raise a hardware exception, which ends the process (CVE-2026-137940). Pillow is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app, and a crash there fails that job and nothing else. No release fixes it yet: 13.0.0 is the latest and is named as affected."
+
+[[PackageOverrides]]
+name = "androguard"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "androguard (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "argcomplete"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "argcomplete (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "args"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "args (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "colorama"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "colorama (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "defusedxml"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "defusedxml (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "fdroidserver"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "fdroidserver (AGPL-3.0) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "gitdb"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "gitdb (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "looseversion"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "looseversion (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "paramiko"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "paramiko (LGPL-2.1) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "pillow"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "pillow (MIT-CMU) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "prompt-toolkit"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "prompt-toolkit (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "qrcode"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "qrcode (licence not given in a form the scanner names) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "sdkmanager"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "sdkmanager (AGPL-3.0) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."
+
+[[PackageOverrides]]
+name = "yamllint"
+ecosystem = "PyPI"
+license.ignore = true
+effectiveUntil = 2027-06-07
+reason = "yamllint (GPL-3.0-or-later) is part of fdroidserver, which only the release's F-Droid job runs to publish the F-Droid repo; it is not built into or shipped with the app."

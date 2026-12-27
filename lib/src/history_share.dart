@@ -30,7 +30,10 @@ pw.Document historyPdf({
       build: (context) => [
         pw.Text(
           title,
-          style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
+          style: const pw.TextStyle(
+            fontSize: 20,
+            fontWeight: pw.FontWeight.bold,
+          ),
         ),
         pw.SizedBox(height: 4),
         pw.Text(
@@ -51,7 +54,7 @@ pw.Document historyPdf({
             for (final l in lines)
               [l.when, l.value, l.who, if (hasNotes) l.note],
           ],
-          headerStyle: pw.TextStyle(
+          headerStyle: const pw.TextStyle(
             fontSize: 10,
             fontWeight: pw.FontWeight.bold,
           ),

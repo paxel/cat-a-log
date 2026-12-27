@@ -233,7 +233,7 @@ pub fn review_import(
         for c in &changes {
             if c.is_photo() {
                 if c.after.as_deref() != Some("deleted") {
-                    photos += 1;
+                    photos = photos.saturating_add(1);
                 }
             } else if c.field == keys::CLOWDER && !is_new {
                 match &c.after {

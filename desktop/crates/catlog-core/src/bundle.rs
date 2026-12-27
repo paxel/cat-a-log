@@ -168,7 +168,7 @@ impl Catalog {
         let writer_vector = crate::folder::writer_vector(&entries);
         let applied =
             self.apply_entries_from(entries, &writer_vector, Some(&keys), None, &mut report)?;
-        let mut blobs_in = 0;
+        let mut blobs_in = 0_usize;
         for (hash, index) in blobs {
             if !self.knows_image(&hash)? || self.image_bytes(&hash).is_some() {
                 continue;
@@ -177,7 +177,7 @@ impl Catalog {
             let mut bytes = Vec::with_capacity(f.size() as usize);
             f.read_to_end(&mut bytes).map_err(|e| Error::io(path, e))?;
             if self.put_blob(&hash, &bytes).is_ok() && self.image_bytes(&hash).is_some() {
-                blobs_in += 1;
+                blobs_in = blobs_in.saturating_add(1);
             }
         }
         let conflicts = self.conflicts()?;

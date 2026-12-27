@@ -104,7 +104,7 @@ impl InPerson {
                 }
             }
         }
-        self.sessions += sessions.len() as u32;
+        self.sessions = self.sessions.saturating_add(sessions.len() as u32);
         sessions
     }
 

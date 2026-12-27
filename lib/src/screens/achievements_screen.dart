@@ -79,7 +79,7 @@ class _AchievementsScreenState extends State<AchievementsScreen> {
       appBar: pageBar(
         context,
         title: Text(t.achievementsTitle),
-        help: PageHelp('achievements'),
+        help: const PageHelp('achievements'),
       ),
       body: ListView(
         children: [

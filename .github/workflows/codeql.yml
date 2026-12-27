@@ -1,101 +1,70 @@
-# CodeQL code scanning (cat-1003), advanced setup so it is versioned here:
-# Rust (desktop/), Kotlin (android/) and the workflows themselves. Dart is
-# not a CodeQL language; SonarQube Cloud covers it. The alerts show under
-# Security ▸ Code scanning; the release gate refuses a tag while a high or
-# critical one is open (cat-1007).
-#
-# Once per tree, as in oldbrainfix: on a push to any branch but summer,
-# whose merged tree is the pull request head's tree that was analysed; on a
-# pull request only for one from a fork, whose commits are never pushed
-# here, and under another name for one from this repository, so its skipped
-# job stands in for no required check. Weekly on summer, because new
-# queries appear without any change in this repo.
-# Settings ▸ Code security ▸ Code scanning ▸ Default setup stays off: it
-# cannot run beside this workflow.
-#
-# Third-party actions are pinned to full commit SHAs; the comment names the
-# version.
+# CodeQL code scanning (cat-1003): the workflows and Rust (desktop/) through paxel/gates
+# codeql.yml, Kotlin (android/) in a job of this repository, because Kotlin is only extracted
+# while the app compiles. Dart is not a CodeQL language; SonarQube Cloud covers it. The alerts
+# show under Security ▸ Code scanning; the release gate refuses a tag while one is open that
+# code-scanning-ignores.toml does not accept.
 name: CodeQL
 
 on:
-  push:
-    branches-ignore: [summer]
   pull_request:
   schedule:
-    - cron: "41 4 * * 1"
+    - cron: "47 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  analyze:
-    name: ${{ github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork && 'Analyze (runs on push)' || format('Analyze ({0})', matrix.language) }}
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork
+  codeql:
+    uses: paxel/gates/.github/workflows/codeql.yml@88697f427610f1c7c74d8842666aec8960d4f3fe # v1.8.0
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      languages: '["rust"]'
+      config-file: .github/codeql/codeql-config.yml
+
+  kotlin:
+    name: Analyze (java-kotlin)
     runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - language: rust
-            build-mode: none
-          - language: actions
-            build-mode: none
-          # Kotlin is only extracted while kotlinc compiles it; with
-          # build-mode none CodeQL skips it with a warning.
-          - language: java-kotlin
-            build-mode: manual
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      # The Rust extractor may run build scripts: ALSA for the sounds, as in
-      # CI's Desktop job.
-      - name: System libraries for the Rust build scripts
-        if: matrix.language == 'rust'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libasound2-dev pkg-config
-
+        with:
+          persist-credentials: false
       # The Gradle project needs the Flutter SDK, android/local.properties and
       # the Gradle wrapper: `flutter pub get` writes the properties, `flutter
       # build apk --config-only` the wrapper and the rest of the build files,
       # without building anything.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        if: matrix.language == 'java-kotlin'
         with:
           distribution: temurin
           java-version: '17'
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
-        if: matrix.language == 'java-kotlin'
+      - name: Flutter version from .fvmrc
+        id: flutter
+        run: echo "version=$(python3 -c 'import json; print(json.load(open(".fvmrc"))["flutter"])')" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           channel: stable
-          flutter-version: 3.50.1
+          flutter-version: ${{ steps.flutter.outputs.version }}
           cache: true
       - name: Flutter packages and the Gradle project's local.properties
-        if: matrix.language == 'java-kotlin'
         run: flutter pub get
       - name: The Gradle wrapper and build files
-        if: matrix.language == 'java-kotlin'
         run: flutter build apk --debug --config-only
 
-      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          languages: ${{ matrix.language }}
-          build-mode: ${{ matrix.build-mode }}
-          # Test code holds fixed keys and secrets on purpose; shipped code keeps every rule.
-          config: |
-            paths-ignore:
-              - desktop/crates/*/tests
-              - desktop/crates/**/*tests.rs
-              - desktop/fixtures
-
+          languages: java-kotlin
+          build-mode: manual
+          config-file: .github/codeql/codeql-config.yml
       # Only the app's Kotlin compile. No daemon, so every compilation runs
       # under CodeQL's tracer.
       - name: Compile the app's Kotlin
-        if: matrix.language == 'java-kotlin'
         working-directory: android
         run: ./gradlew --no-daemon :app:compileDebugKotlin
-
-      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          category: /language:${{ matrix.language }}
+          category: /language:java-kotlin

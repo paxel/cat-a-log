@@ -193,11 +193,9 @@ impl Pages {
                 }
             });
             let cats = store.cats(Some(id)).unwrap_or_default();
-            let plans = store.chores_of(id, false).map(|c| c.len()).unwrap_or(0)
-                + store
-                    .appointments_of(id, false)
-                    .map(|a| a.len())
-                    .unwrap_or(0);
+            let chores = store.chores_of(id, false).map_or(0, |c| c.len());
+            let appointments = store.appointments_of(id, false).map_or(0, |a| a.len());
+            let plans = chores.saturating_add(appointments);
             let tabs = [
                 (PageTab::Fields, t.tab_fields().to_string()),
                 (
@@ -346,11 +344,9 @@ impl Pages {
             // The page is cut into tabs, so its sections are not one
             // long scroll.
             let images = store.images(id).unwrap_or_default();
-            let plans = store.chores_of(id, false).map(|c| c.len()).unwrap_or(0)
-                + store
-                    .appointments_of(id, false)
-                    .map(|a| a.len())
-                    .unwrap_or(0);
+            let chores = store.chores_of(id, false).map_or(0, |c| c.len());
+            let appointments = store.appointments_of(id, false).map_or(0, |a| a.len());
+            let plans = chores.saturating_add(appointments);
             let tabs = [
                 (PageTab::Fields, t.tab_fields().to_string()),
                 (
@@ -382,7 +378,7 @@ impl Pages {
                                 .fit_to_exact_size(Vec2::splat(96.0))
                                 .sense(egui::Sense::click());
                             let response = ui.add(image);
-                            let label = format!("{} {}", t.photos(), i + 1);
+                            let label = format!("{} {}", t.photos(), i.saturating_add(1));
                             response.widget_info(|| {
                                 egui::WidgetInfo::labeled(egui::Role::Button, true, &label)
                             });

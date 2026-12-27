@@ -38,7 +38,7 @@ impl ArrivalSummary {
         self.review = review;
         self.applied = applied;
         self.open = true;
-        self.id += 1;
+        self.id = self.id.saturating_add(1);
     }
 
     pub fn show(
@@ -218,7 +218,11 @@ impl ArrivalSummary {
 /// digits of its id, which is the key's fingerprint.
 fn key_code_of(device: &str) -> String {
     if device.len() >= 8 {
-        format!("{}-{}", &device[..4], &device[4..8])
+        format!(
+            "{}-{}",
+            device.get(..4).unwrap_or_default(),
+            device.get(4..8).unwrap_or_default()
+        )
     } else {
         device.to_string()
     }

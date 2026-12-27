@@ -102,7 +102,7 @@ fn parse_parts(chars: &[char], pos: &mut usize, in_form: bool) -> Vec<Part> {
             if !text.is_empty() {
                 parts.push(Part::Text(std::mem::take(&mut text)));
             }
-            *pos += 1;
+            *pos = pos.saturating_add(1);
             parts.push(parse_argument(chars, pos));
             continue;
         }
@@ -111,11 +111,11 @@ fn parse_parts(chars: &[char], pos: &mut usize, in_form: bool) -> Vec<Part> {
                 parts.push(Part::Text(std::mem::take(&mut text)));
             }
             parts.push(Part::Hash);
-            *pos += 1;
+            *pos = pos.saturating_add(1);
             continue;
         }
         text.push(c);
-        *pos += 1;
+        *pos = pos.saturating_add(1);
     }
     if !text.is_empty() {
         parts.push(Part::Text(text));
@@ -128,43 +128,43 @@ fn parse_argument(chars: &[char], pos: &mut usize) -> Part {
     let mut name = String::new();
     while let Some(&c) = chars.get(*pos).filter(|&&c| c != '}' && c != ',') {
         name.push(c);
-        *pos += 1;
+        *pos = pos.saturating_add(1);
     }
     let name = name.trim().to_string();
     if matches!(chars.get(*pos), None | Some('}')) {
-        *pos += 1;
+        *pos = pos.saturating_add(1);
         return Part::Var(name);
     }
-    *pos += 1; // the comma
+    *pos = pos.saturating_add(1); // the comma
     let mut kind = String::new();
     while let Some(&c) = chars.get(*pos).filter(|&&c| c != ',' && c != '}') {
         kind.push(c);
-        *pos += 1;
+        *pos = pos.saturating_add(1);
     }
     if chars.get(*pos) == Some(&',') {
-        *pos += 1;
+        *pos = pos.saturating_add(1);
     }
     let mut forms = Vec::new();
     loop {
         while chars.get(*pos).is_some_and(|c| c.is_whitespace()) {
-            *pos += 1;
+            *pos = pos.saturating_add(1);
         }
         if matches!(chars.get(*pos), None | Some('}')) {
-            *pos += 1;
+            *pos = pos.saturating_add(1);
             break;
         }
         let mut selector = String::new();
         while let Some(&c) = chars.get(*pos).filter(|&&c| c != '{' && c != '}') {
             selector.push(c);
-            *pos += 1;
+            *pos = pos.saturating_add(1);
         }
         if matches!(chars.get(*pos), None | Some('}')) {
-            *pos += 1;
+            *pos = pos.saturating_add(1);
             break;
         }
-        *pos += 1; // the form's opening brace
+        *pos = pos.saturating_add(1); // the form's opening brace
         let body = parse_parts(chars, pos, true);
-        *pos += 1; // the form's closing brace
+        *pos = pos.saturating_add(1); // the form's closing brace
         forms.push((selector.trim().to_string(), body));
     }
     match kind.trim() {

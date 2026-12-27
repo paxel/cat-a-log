@@ -13,7 +13,7 @@ pub const REPORT_COLOURS: [u32; 8] = [
 
 pub fn report_colour(index: usize) -> u32 {
     REPORT_COLOURS
-        .get(index % REPORT_COLOURS.len())
+        .get(index.checked_rem(REPORT_COLOURS.len()).unwrap_or(0))
         .copied()
         .unwrap_or(0)
 }
@@ -663,7 +663,8 @@ pub fn vet_report_pdf(c: &ReportContent, fonts: &FontSet) -> Vec<u8> {
             let span = (max - min).max(0.1);
             let (lo, hi) = (min - span * 0.1, max + span * 0.1);
             let to_xy = |p: &GraphPoint| -> (f32, f32) {
-                let fx = (p.at - curve.from) as f32 / (curve.to - curve.from).max(1) as f32;
+                let fx = p.at.saturating_sub(curve.from) as f32
+                    / curve.to.saturating_sub(curve.from).max(1) as f32;
                 let fy = ((p.value - lo) / (hi - lo)) as f32;
                 (gx + fx * gw, gy + fy * gh)
             };
@@ -714,7 +715,7 @@ pub fn vet_report_pdf(c: &ReportContent, fonts: &FontSet) -> Vec<u8> {
     }
     let count = pages.len();
     for (i, page) in pages.iter_mut().enumerate() {
-        let footer = format!("cat(a)log · {} · {}/{}", c.name, i + 1, count);
+        let footer = format!("cat(a)log · {} · {}/{}", c.name, i.saturating_add(1), count);
         page.text(
             &regular,
             8.0,

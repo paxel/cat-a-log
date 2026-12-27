@@ -104,7 +104,9 @@ pub fn foreign_file_sizes(
             if !(name.ends_with(".jsonl") || name.ends_with(".jsonl2")) {
                 continue;
             }
-            let device = &name[..name.rfind('.').unwrap_or(name.len())];
+            let device = name
+                .rsplit_once('.')
+                .map_or(name.as_str(), |(device, _)| device);
             if device == device_id || manifests.iter().any(|m| m == device) {
                 continue;
             }

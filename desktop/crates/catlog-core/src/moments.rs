@@ -123,7 +123,9 @@ impl Catalog {
             &[("DELETE FROM moments WHERE seq > ?1", &[&seq])],
         )?;
         for field in touched {
-            let hash = &field[keys::IMAGE_PREFIX.len()..];
+            let Some(hash) = field.strip_prefix(keys::IMAGE_PREFIX) else {
+                continue;
+            };
             if !self.image_referenced(hash)? {
                 self.remove_blob(hash)?;
             }
@@ -197,7 +199,13 @@ impl Catalog {
             let where_sql = slice
                 .iter()
                 .enumerate()
-                .map(|(i, _)| format!("(device = ?{} AND dseq = ?{})", 2 * i + 1, 2 * i + 2))
+                .map(|(i, _)| {
+                    format!(
+                        "(device = ?{} AND dseq = ?{})",
+                        i.saturating_mul(2).saturating_add(1),
+                        i.saturating_mul(2).saturating_add(2)
+                    )
+                })
                 .collect::<Vec<_>>()
                 .join(" OR ");
             let args: Vec<String> = slice

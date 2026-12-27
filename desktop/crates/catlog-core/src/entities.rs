@@ -506,7 +506,7 @@ pub fn transfer_entities(
         }
     }
     // Photos first: a failure here leaves bytes nothing refers to.
-    let mut photos = 0;
+    let mut photos = 0_usize;
     for id in &wanted {
         for hash in from.images(id)? {
             let Some(bytes) = from.image_bytes(&hash) else {
@@ -516,7 +516,7 @@ pub fn transfer_entities(
                 continue;
             }
             to.put_blob(&hash, &bytes)?;
-            photos += 1;
+            photos = photos.saturating_add(1);
         }
     }
     to.adopt_entries(&entries)?;

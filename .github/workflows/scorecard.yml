@@ -1,19 +1,15 @@
-# OpenSSF Scorecard (cat-1020): checks the repository's supply-chain practices (pinned
-# actions, branch protection, token permissions, …) on every push to summer,
-# weekly and when branch protection changes. The results show under Security >
-# Code scanning and on https://scorecard.dev/viewer/?uri=github.com/paxel/cat-a-log,
-# which also serves the README badge (publish_results).
-#
-# publish_results limits this job: no top-level env or defaults, no other steps
-# than these, and the workflow must run from the default branch.
+# OpenSSF Scorecard: rates the repository's supply-chain practices (pinned actions,
+# token permissions, branch protection, …) and publishes the result. Its alerts land in
+# code scanning, where the release gate and the weekly Security run count them like
+# CodeQL's: each one fails until it is fixed or accepted in code-scanning-ignores.toml.
+# The action requires: no top-level env or defaults, and only approved actions in this job.
+# It runs weekly and on demand only: the score changes with a setting or a workflow, and
+# branch_protection_rule fires for classic branch protection, which the rulesets replace.
 name: Scorecard
 
 on:
-  push:
-    branches: [summer]
   schedule:
-    - cron: '17 4 * * 1'
-  branch_protection_rule:
+    - cron: "11 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -22,11 +18,9 @@ permissions:
 jobs:
   analysis:
     name: Scorecard analysis
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
-      # Upload the results to code scanning.
       security-events: write
-      # Publish the results for the badge.
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,6 +31,6 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: results.sarif

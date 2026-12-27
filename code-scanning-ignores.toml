@@ -1,0 +1,54 @@
+# Accepted findings. The release and the weekly Security run (paxel/gates release-gate.yml)
+# fail on every open code-scanning alert, of any tool and severity, every open
+# secret-scanning alert, and every open SonarQube Cloud issue and hotspot to review that is not
+# listed here. Each entry says why the finding stays and
+# when the gate fails again: that is the review. Then fix it, or move the date with a reason.
+# Nothing is dismissed in GitHub or marked in SonarQube Cloud.
+#
+# [[IgnoredAlerts]]   tool, rule (as GitHub reports them), path, reason, ignoreUntil
+#                     path is the file the finding is in; the entry covers that file only.
+#                     Leave it out only for a finding without a file (Scorecard's
+#                     repository-level ones); left out for a finding in a file, it blocks.
+#                     A SonarQube Cloud finding has tool = "SonarQube Cloud" and the rule
+#                     as SonarQube Cloud writes it, e.g. "pythonsecurity:S8707".
+# [[IgnoredSecrets]]  secret_type, reason, ignoreUntil
+
+[[IgnoredAlerts]]
+tool = "Scorecard"
+rule = "CodeReviewID"
+ignoreUntil = 2027-06-26
+reason = """Single maintainer: GitHub forbids approving one's own pull request, so no merge \
+can carry a second person's approval. Every change goes through a pull request with green CI."""
+
+[[IgnoredAlerts]]
+tool = "Scorecard"
+rule = "CIIBestPracticesID"
+ignoreUntil = 2027-06-26
+reason = """Single maintainer: the OpenSSF Best Practices badge is a self-certification \
+questionnaire; the practices it asks for are checked by the gates themselves."""
+
+[[IgnoredAlerts]]
+tool = "Scorecard"
+rule = "BranchProtectionID"
+ignoreUntil = 2027-06-26
+reason = """Single maintainer: the ruleset blocks deletion and force-pushes and requires a \
+pull request with green CI, but no approval, since nobody else can give one. Scorecard scores \
+the missing approvers and stale-review dismissal, so it stays below maximal."""
+
+# The two advisories desktop/osv-scanner.toml accepts, with the same date: neither crate has a
+# release without the notice.
+[[IgnoredAlerts]]
+tool = "Scorecard"
+rule = "VulnerabilitiesID"
+ignoreUntil = 2027-02-14
+reason = """Unmaintained notices for ttf-parser (RUSTSEC-2026-0192) and chrono \
+(RUSTSEC-2026-0543), no vulnerability; neither has a fixed version. desktop/osv-scanner.toml \
+says where each is used."""
+
+[[IgnoredAlerts]]
+tool = "SonarQube Cloud"
+rule = "kotlin:S1313"
+path = "android/app/src/main/kotlin/io/github/paxel/catlog/HotspotChannel.kt"
+ignoreUntil = 2027-06-26
+reason = """192.168.49.1 is the gateway address Android gives a local-only hotspot. It is the \
+last resort when no hotspot interface reports its address; no host on the internet has it."""

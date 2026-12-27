@@ -2,10 +2,10 @@
 
 Die deutschen Änderungsnotizen zu cat(a)log, Abschnitt für Abschnitt wie `CHANGELOG.md` und `OLDER_CHANGES.md` im Wurzelverzeichnis, in einer Datei: die aktuelle Version oben ohne Datum, die veröffentlichten darunter mit dem Datum ihres Tags, ab 2.0.0. Die Seite "Was ist neu" der Dokumentation wird daraus gebaut; eine englische Version ohne deutschen Abschnitt lässt den Bau fehlschlagen. Versionen vor 2.0.0 gibt es nur auf Englisch.
 
-## [2.6.0]
+## [2.7.0]
 
 ### Neu
-- Jede Datei eines Releases trägt eine signierte Herkunftsangabe: `gh attestation verify <Datei> --repo paxel/cat-a-log` zeigt, dass der Release-Workflow dieses Repositorys sie aus dem getaggten Commit gebaut hat ([cat-1021](https://github.com/paxel/cat-a-log/issues/194)).
+- Jede Datei eines Releases trägt eine signierte Herkunftsangabe, die zeigt, dass der Release-Workflow dieses Repositorys sie aus dem getaggten Commit gebaut hat; der Befehl zum Prüfen steht in `SECURITY.md` ([cat-1021](https://github.com/paxel/cat-a-log/issues/194)).
 - Eine Sicherheitsrichtlinie (`SECURITY.md`): Schwachstellen werden vertraulich über GitHubs private Schwachstellenmeldung gemeldet ([cat-1024](https://github.com/paxel/cat-a-log/issues/197)).
 
 ### Sicherheit

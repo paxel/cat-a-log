@@ -64,13 +64,17 @@ pub fn key_fingerprint(public_key: &[u8]) -> String {
 /// dash.
 pub fn key_code(public_key: &[u8]) -> String {
     let f = key_fingerprint(public_key);
-    format!("{}-{}", &f[..4], &f[4..8])
+    format!(
+        "{}-{}",
+        f.get(..4).unwrap_or_default(),
+        f.get(4..8).unwrap_or_default()
+    )
 }
 
 /// A device id for a new Catalog, derived from its key: the first 16
 /// bytes of the fingerprint as hex.
 pub fn device_id_from_key(public_key: &[u8]) -> String {
-    key_fingerprint(public_key)[..32].to_string()
+    key_fingerprint(public_key).chars().take(32).collect()
 }
 
 /// Whether `signature` (base64) signs `message` under `public_key`. Any
@@ -96,7 +100,10 @@ pub fn verify_signature(public_key: &[u8], message: &[u8], signature: Option<&st
 
 /// The bytes an entry's signature covers: a fixed-order JSON list, as
 /// the phones build it. Dates go in as the store writes them.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "each argument is one part of what it writes or draws"
+)]
 pub fn entry_bytes(
     device: &str,
     dseq: i64,

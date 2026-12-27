@@ -50,7 +50,7 @@ pub fn graph_image(sheet: &GraphSheet, fonts: &FontSet) -> Option<RgbaImage> {
     let points = &sheet.points;
     let from = points.first()?.at;
     let to = points.last()?.at;
-    let span = (to - from).max(1) as f64;
+    let span = to.saturating_sub(from).max(1) as f64;
     let (mut lo, mut hi) = points.iter().fold((f64::MAX, f64::MIN), |(lo, hi), p| {
         (lo.min(p.value), hi.max(p.value))
     });
@@ -61,7 +61,8 @@ pub fn graph_image(sheet: &GraphSheet, fonts: &FontSet) -> Option<RgbaImage> {
     let pad = (hi - lo) * 0.1;
     let (lo, hi) = (lo - pad, hi + pad);
     let at = |p: &GraphPoint| -> (f32, f32) {
-        let x = left + 8.0 + ((p.at - from) as f64 / span) as f32 * (right - left - 16.0);
+        let x =
+            left + 8.0 + (p.at.saturating_sub(from) as f64 / span) as f32 * (right - left - 16.0);
         let y = bottom - 8.0 - ((p.value - lo) / (hi - lo)) as f32 * (bottom - top - 16.0);
         (x, y)
     };
@@ -158,9 +159,9 @@ fn frame(img: &mut RgbaImage, left: f32, top: f32, right: f32, bottom: f32) {
 /// A filled circle, blended by coverage at its edge.
 fn dot(img: &mut RgbaImage, (cx, cy): (f32, f32), radius: f32, color: Rgba<u8>) {
     let (w, h) = (img.width() as i32, img.height() as i32);
-    let r = radius.ceil() as i32 + 1;
-    for py in (cy as i32 - r)..=(cy as i32 + r) {
-        for px in (cx as i32 - r)..=(cx as i32 + r) {
+    let r = (radius.ceil() as i32).saturating_add(1);
+    for py in (cy as i32).saturating_sub(r)..=(cy as i32).saturating_add(r) {
+        for px in (cx as i32).saturating_sub(r)..=(cx as i32).saturating_add(r) {
             if px < 0 || py < 0 || px >= w || py >= h {
                 continue;
             }
@@ -185,7 +186,6 @@ fn stroke(img: &mut RgbaImage, a: (f32, f32), b: (f32, f32), width: f32, color: 
 }
 
 /// A dashed line: `on` pixels drawn, `off` pixels left out, in turn.
-#[allow(clippy::too_many_arguments)]
 fn dashed(
     img: &mut RgbaImage,
     a: (f32, f32),
@@ -250,7 +250,7 @@ pub fn wrap_text(font: &ab_glyph::FontRef, size: f32, text: &str, width: f32) ->
                 while text_width(font, size, &cut) > width && cut.chars().count() > 1 {
                     cut.pop();
                 }
-                let rest = line[cut.len()..].to_string();
+                let rest = line.get(cut.len()..).unwrap_or_default().to_string();
                 lines.push(cut);
                 line = rest;
             }
@@ -262,7 +262,10 @@ pub fn wrap_text(font: &ab_glyph::FontRef, size: f32, text: &str, width: f32) ->
 
 /// Draws `text` at (x, y), wrapped to `width`; returns the y below the
 /// last line.
-#[allow(clippy::too_many_arguments)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "each argument is one part of what it writes or draws"
+)]
 pub fn draw_wrapped(
     img: &mut RgbaImage,
     font: &ab_glyph::FontRef,
@@ -300,8 +303,8 @@ pub fn draw_text(
         if let Some(outline) = font.outline_glyph(glyph) {
             let bounds = outline.px_bounds();
             outline.draw(|gx, gy, cov| {
-                let px = bounds.min.x as i32 + gx as i32;
-                let py = bounds.min.y as i32 + gy as i32;
+                let px = (bounds.min.x as i32).saturating_add(gx as i32);
+                let py = (bounds.min.y as i32).saturating_add(gy as i32);
                 if px >= 0 && py >= 0 && (px as u32) < width && (py as u32) < height {
                     let p = img.get_pixel_mut(px as u32, py as u32);
                     let v = (255.0 - (255.0 - gray as f32) * cov) as u8;

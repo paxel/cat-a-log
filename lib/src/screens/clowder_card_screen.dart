@@ -245,7 +245,10 @@ class _ClowderCardScreenState extends State<ClowderCardScreen> {
           ],
           pw.Text(
             name,
-            style: pw.TextStyle(fontSize: 28, fontWeight: pw.FontWeight.bold),
+            style: const pw.TextStyle(
+              fontSize: 28,
+              fontWeight: pw.FontWeight.bold,
+            ),
           ),
           pw.SizedBox(height: 12),
           for (final (label, value) in facts)

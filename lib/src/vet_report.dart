@@ -245,7 +245,7 @@ pw.Document vetReportPdf({
               children: [
                 pw.Text(
                   name,
-                  style: pw.TextStyle(
+                  style: const pw.TextStyle(
                     fontSize: 24,
                     fontWeight: pw.FontWeight.bold,
                   ),
@@ -331,7 +331,7 @@ pw.Document vetReportPdf({
             children: [
               pw.Text(
                 valueLabel(t, store, e.field, e.value),
-                style: pw.TextStyle(
+                style: const pw.TextStyle(
                   fontSize: 11,
                   fontWeight: pw.FontWeight.bold,
                 ),
@@ -369,7 +369,10 @@ pw.Document vetReportPdf({
         if (summary) ...[...summaryPage(), pw.NewPage()],
         pw.Text(
           summary ? t.timeline : '$name · ${t.timeline}',
-          style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
+          style: const pw.TextStyle(
+            fontSize: 16,
+            fontWeight: pw.FontWeight.bold,
+          ),
         ),
         // The legend explains the timeline's colours, so it sits with
         // the timeline, not a page away on the patient sheet.
@@ -398,7 +401,10 @@ pw.Document vetReportPdf({
           pw.NewPage(),
           pw.Text(
             '${fieldDefName(t, c.def)} · ${t.vetReportCurves}',
-            style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
+            style: const pw.TextStyle(
+              fontSize: 16,
+              fontWeight: pw.FontWeight.bold,
+            ),
           ),
           pw.SizedBox(height: 10),
           pw.Image(

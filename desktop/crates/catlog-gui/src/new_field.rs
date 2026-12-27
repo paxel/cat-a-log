@@ -66,7 +66,7 @@ impl NewFieldDialog {
         *self = NewFieldDialog {
             open: true,
             scope,
-            id: self.id + 1,
+            id: self.id.saturating_add(1),
             ..NewFieldDialog::default()
         };
     }

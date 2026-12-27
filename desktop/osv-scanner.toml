@@ -27,3 +27,10 @@ reason = "zvariant_derive is unmaintained, no fixed version. Comes from eframe's
 id = "RUSTSEC-2026-0543"
 ignoreUntil = 2027-02-14
 reason = "chrono is unmaintained, no fixed version. Used directly for dates in catlog-core and catlog-gui, and through lopdf."
+
+[[PackageOverrides]]
+name = "webpki-roots"
+ecosystem = "crates.io"
+license.ignore = true
+effectiveUntil = 2027-06-26
+reason = "CDLA-Permissive-2.0 covers the bundled list of Mozilla's root certificates, which is data. It asks only that its text goes along with the data."

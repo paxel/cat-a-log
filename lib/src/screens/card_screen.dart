@@ -262,7 +262,10 @@ class _CardScreenState extends State<CardScreen> {
             pw.SizedBox(height: 16),
             pw.Text(
               name,
-              style: pw.TextStyle(fontSize: 28, fontWeight: pw.FontWeight.bold),
+              style: const pw.TextStyle(
+                fontSize: 28,
+                fontWeight: pw.FontWeight.bold,
+              ),
             ),
             pw.SizedBox(height: 12),
             for (final (label, value) in facts)

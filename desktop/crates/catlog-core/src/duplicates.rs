@@ -46,10 +46,10 @@ pub fn edit_distance(a: &str, b: &str) -> usize {
     let a: Vec<char> = a.chars().collect();
     let b: Vec<char> = b.chars().collect();
     let mut prev: Vec<usize> = (0..=b.len()).collect();
-    let mut curr = Vec::with_capacity(b.len() + 1);
+    let mut curr = Vec::with_capacity(b.len().saturating_add(1));
     for (i, ca) in a.iter().enumerate() {
         curr.clear();
-        curr.push(i + 1);
+        curr.push(i.saturating_add(1));
         // prev[j] (the cell above) and prev[j + 1] (above right) walk along.
         for (j, (cb, pair)) in b.iter().zip(prev.windows(2)).enumerate() {
             let cost = usize::from(ca != cb);
@@ -58,7 +58,11 @@ pub fn edit_distance(a: &str, b: &str) -> usize {
                 [d, u] => (*d, *u),
                 _ => (usize::MAX - 1, usize::MAX - 1),
             };
-            curr.push((left + 1).min(up + 1).min(diag + cost));
+            curr.push(
+                left.saturating_add(1)
+                    .min(up.saturating_add(1))
+                    .min(diag.saturating_add(cost)),
+            );
         }
         std::mem::swap(&mut prev, &mut curr);
     }
@@ -112,7 +116,7 @@ impl Catalog {
         result: &mut Vec<DuplicateCandidate>,
     ) -> Result<()> {
         for (i, a) in entities.iter().enumerate() {
-            for b in entities.iter().skip(i + 1) {
+            for b in entities.iter().skip(i.saturating_add(1)) {
                 let mut matched = Vec::new();
                 let mut exact = false;
                 let (na, nb) = (norm(&a.name), norm(&b.name));
@@ -120,7 +124,7 @@ impl Catalog {
                     matched.push(keys::NAME.to_string());
                     exact = true;
                 }
-                let mut score = 0;
+                let mut score = 0_i32;
                 if kind == DuplicateKind::Cats {
                     for def in id_defs {
                         let key = def.key();
@@ -141,7 +145,7 @@ impl Catalog {
                             && Some(va) == vb
                         {
                             matched.push(key);
-                            score += if slug == "birthdate" { 2 } else { 1 };
+                            score = score.saturating_add(if slug == "birthdate" { 2 } else { 1 });
                         }
                     }
                 }
@@ -332,7 +336,7 @@ impl Catalog {
             }
             for ids in by_value.values() {
                 for (i, a) in ids.iter().enumerate() {
-                    for b in ids.iter().skip(i + 1) {
+                    for b in ids.iter().skip(i.saturating_add(1)) {
                         if seen.insert(pair_key(a, b)) {
                             result.push(MatchCandidate {
                                 a: a.clone(),
@@ -378,7 +382,7 @@ impl Catalog {
         let mut by_geo = Vec::new();
         let cats_geo: Vec<_> = cats.iter().zip(&geo).collect();
         for (i, (ca, ga)) in cats_geo.iter().enumerate() {
-            for (cb, gb) in cats_geo.iter().skip(i + 1) {
+            for (cb, gb) in cats_geo.iter().skip(i.saturating_add(1)) {
                 let (a, b) = (&ca.id, &cb.id);
                 if seen.contains(&pair_key(a, b)) {
                     continue;
@@ -452,7 +456,7 @@ impl Catalog {
         let mut by_looks: Vec<(i32, MatchCandidate)> = Vec::new();
         let cats_looks: Vec<_> = cats.iter().zip(&looks).collect();
         for (i, (ca, la)) in cats_looks.iter().enumerate() {
-            for (cb, lb) in cats_looks.iter().skip(i + 1) {
+            for (cb, lb) in cats_looks.iter().skip(i.saturating_add(1)) {
                 let (a, b) = (&ca.id, &cb.id);
                 if (!la.stray && !lb.stray) || la.looks.is_empty() || lb.looks.is_empty() {
                     continue;

@@ -41,7 +41,7 @@ pub fn write_ics(events: &[IcsEvent], stamp: DateTime<Utc>) -> String {
             }
             None => {
                 let day = e.start.date();
-                let next = day + chrono::Days::new(1);
+                let next = day.checked_add_days(chrono::Days::new(1)).unwrap_or(day);
                 b.push_str(&format!("DTSTART;VALUE=DATE:{}\r\n", day.format("%Y%m%d")));
                 b.push_str(&format!("DTEND;VALUE=DATE:{}\r\n", next.format("%Y%m%d")));
             }
@@ -83,12 +83,12 @@ fn fold(line: &str) -> String {
     let body = line.strip_suffix("\r\n").unwrap_or(line);
     let mut out = String::new();
     let mut piece = String::new();
-    let mut octets = 0;
+    let mut octets = 0_usize;
     let mut first = true;
     for c in body.chars() {
         let len = c.len_utf8();
         let budget = if first { MAX } else { MAX - 1 };
-        if octets + len > budget {
+        if octets.saturating_add(len) > budget {
             if !first {
                 out.push(' ');
             }
@@ -99,7 +99,7 @@ fn fold(line: &str) -> String {
             first = false;
         }
         piece.push(c);
-        octets += len;
+        octets = octets.saturating_add(len);
     }
     if !piece.is_empty() || first {
         if !first {
