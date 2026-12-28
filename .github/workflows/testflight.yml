@@ -10,10 +10,10 @@
 
 name: TestFlight
 
+# By hand only: a tag's upload is release.yml's, behind the release gate
+# and the iPhone tests (cat-1019).
 on:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 # Read-only by default; a job that writes widens it itself.
 permissions:
