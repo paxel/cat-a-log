@@ -52,6 +52,8 @@ jobs:
       # Also writes ios/Flutter/Generated.xcconfig, which xcodebuild needs.
       - name: Build for the simulator
         run: flutter build ios --simulator --debug
+      # One simulator (cat-1052): Xcode otherwise boots clones of it to test in
+      # parallel, and a clone that does not boot in time fails the job.
       - name: XCTest (RunnerTests) on an iPhone simulator
         working-directory: ios
         run: |
@@ -67,4 +69,5 @@ jobs:
             -workspace Runner.xcworkspace \
             -scheme Runner \
             -configuration Debug \
+            -parallel-testing-enabled NO \
             -destination "id=$udid"
