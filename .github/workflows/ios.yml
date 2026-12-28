@@ -29,6 +29,7 @@ jobs:
     # Xcode 27.2 with the iOS 27 SDK, which App Store Connect requires. Pinned, not
     # the image's default Xcode, so a new Xcode on the image changes nothing.
     runs-on: xcode-27
+    timeout-minutes: 75
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
@@ -49,11 +50,26 @@ jobs:
       - run: flutter pub get
       - name: Build for a device, unsigned
         run: flutter build ios --release --no-codesign
-      # Also writes ios/Flutter/Generated.xcconfig, which xcodebuild needs.
-      - name: Build for the simulator
-        run: flutter build ios --simulator --debug
+      # Writes ios/Flutter/Generated.xcconfig, which xcodebuild needs; the
+      # app for the simulator is built once, by the next step.
+      - name: Configure for the simulator
+        run: flutter build ios --simulator --debug --config-only
+      - name: Build the app and RunnerTests for the simulator
+        working-directory: ios
+        run: |
+          xcodebuild build-for-testing \
+            -workspace Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Debug \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/ios-tests" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES
       # One simulator (cat-1052): Xcode otherwise boots clones of it to test in
       # parallel, and a clone that does not boot in time fails the job.
+      # Xcode sometimes hangs for an hour after the tests have passed
+      # ("Xcode took 3740.89 seconds to acknowledge that testing finished"),
+      # so each try has ten minutes, and a second one starts on a fresh
+      # simulator. A test that fails is not tried again.
       - name: XCTest (RunnerTests) on an iPhone simulator
         working-directory: ios
         run: |
@@ -65,9 +81,23 @@ jobs:
             echo "::error::No iPhone simulator on this runner"
             exit 1
           fi
-          xcodebuild test \
-            -workspace Runner.xcworkspace \
-            -scheme Runner \
-            -configuration Debug \
-            -parallel-testing-enabled NO \
-            -destination "id=$udid"
+          for try in 1 2; do
+            xcrun simctl bootstatus "$udid" -b
+            status=0
+            # macOS has no `timeout`; the alarm outlives the exec and ends
+            # xcodebuild with SIGALRM, exit status 142.
+            perl -e 'alarm shift; exec @ARGV' 600 \
+              xcodebuild test-without-building \
+              -workspace Runner.xcworkspace \
+              -scheme Runner \
+              -configuration Debug \
+              -parallel-testing-enabled NO \
+              -collect-test-diagnostics never \
+              -derivedDataPath "$RUNNER_TEMP/ios-tests" \
+              -destination "id=$udid" || status=$?
+            [ "$status" -eq 142 ] || exit "$status"
+            echo "::warning::xcodebuild did not end within ten minutes (try $try)"
+            xcrun simctl shutdown "$udid" || true
+            xcrun simctl erase "$udid"
+          done
+          exit 1
