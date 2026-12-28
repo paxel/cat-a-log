@@ -9939,7 +9939,7 @@ mod tests {
         phone.create_cat("cat:rex", "Rex", None, "cat").unwrap();
         let config = ureq::Agent::config_builder()
             .tls_config(
-                ureq::tls::TlsConfig::builder()
+                catlog_core::tls::client()
                     .disable_verification(true)
                     .build(),
             )
@@ -10036,7 +10036,7 @@ mod tests {
             .commands
             .iter()
             .find_map(|c| match c {
-                egui::OutputCommand::CopyImage(image) => Some(image.size),
+                egui::OutputCommand::CopyImage(image) => Some(image.resolution()),
                 _ => None,
             })
     }
@@ -10083,7 +10083,7 @@ mod tests {
         assert!(h.state().viewer.open);
         let hash = h.state().viewer.hashes[h.state().viewer.index].clone();
         let bytes = h.state().store().image_bytes(&hash).unwrap();
-        let expected = crate::textures::decode(&bytes).unwrap().size;
+        let expected = crate::textures::decode(&bytes).unwrap().resolution();
         h.get_by_label("Copy photo").click();
         h.step();
         assert_eq!(copied_image(&h), Some(expected));

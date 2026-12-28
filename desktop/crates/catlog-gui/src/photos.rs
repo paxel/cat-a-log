@@ -208,7 +208,7 @@ impl PhotoEditor {
             let area = Vec2::new(size.x.max(200.0), (size.y - 90.0).max(120.0));
             if let Some(texture) = faces.face(ui.ctx(), store, &self.hash) {
                 // Enlarged when small: a tiny photo still takes a drag.
-                let fitted = fit(texture.size_vec2(), area, true);
+                let fitted = fit(texture.resolution_vec2(), area, true);
                 let (rect, response) = ui.allocate_exact_size(fitted, Sense::click_and_drag());
                 egui::Image::from_texture(&texture).paint_at(ui, rect);
                 let fraction = |pos: Pos2| {

@@ -24,6 +24,7 @@ impl FontSource for HttpFonts {
     fn fetch(&self, url: &str) -> std::result::Result<Vec<u8>, String> {
         let agent = ureq::Agent::config_builder()
             .user_agent(crate::tiles::TILE_USER_AGENT)
+            .tls_config(crate::tls::client().build())
             .build()
             .new_agent();
         let body = agent

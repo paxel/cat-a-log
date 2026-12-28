@@ -23,6 +23,7 @@ impl Geocoder for Nominatim {
     fn search(&self, query: &str) -> Result<Vec<GeoHit>, String> {
         let agent = ureq::Agent::config_builder()
             .user_agent(crate::tiles::TILE_USER_AGENT)
+            .tls_config(crate::tls::client().build())
             .timeout_global(Some(std::time::Duration::from_secs(10)))
             .build()
             .new_agent();

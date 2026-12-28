@@ -71,7 +71,7 @@ pub fn visuals(p: Palette) -> Visuals {
     v.extreme_bg_color = p.paper;
     v.faint_bg_color = p.tan;
     v.text_edit_bg_color = Some(p.paper);
-    v.code_bg_color = p.tan;
+    v.code.bg_color = p.tan;
     v.hyperlink_color = Color32::from_rgb(0xC9, 0x6F, 0x22);
     v.warn_fg_color = p.orange;
     v.error_fg_color = p.red;
@@ -110,7 +110,13 @@ pub fn visuals(p: Palette) -> Visuals {
         },
         open: pill(p.peach, p.ink, p.orange),
     };
-    v.striped = true;
+    v.grid.striped = true;
+    v.table.striped = true;
+    // The rows keep the height they had before egui 0.38. The columns stand
+    // a little closer, because their lines and the margins at the table's
+    // edges now take room too: a wider table would leave the desk beside it
+    // too narrow for two cards.
+    v.table.cell_margin = egui::Margin::symmetric(3, 3);
     v
 }
 

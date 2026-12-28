@@ -17,9 +17,9 @@ path = "src/bin/catlog.rs"
 [dependencies]
 catlog-core = { path = "../catlog-core", version = "2.7.0" }
 catlog-l10n = { path = "../catlog-l10n", version = "2.7.0" }
-eframe = "0.37"
-egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
-egui_extras = "0.37"
+eframe = "0.38"
+egui = { version = "0.38", features = ["monochrome_emoji_fonts"] }
+egui_extras = "0.38"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
@@ -41,10 +41,11 @@ catlog-l10n = { path = "../catlog-l10n", version = "2.7.0" }
 
 [dev-dependencies]
 ttf-parser = "0.25"
-lopdf = "0.47"
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot"] }
+lopdf = "0.48"
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }
 tempfile = "3.10"
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+# "rustls" would bring aws-lc-rs beside ring; catlog-core's tls.rs names ring instead.
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
 
 [lints]
 workspace = true
