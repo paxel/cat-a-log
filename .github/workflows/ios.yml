@@ -65,39 +65,50 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/ios-tests" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES
       # One simulator (cat-1052): Xcode otherwise boots clones of it to test in
-      # parallel, and a clone that does not boot in time fails the job.
-      # Xcode sometimes hangs for an hour after the tests have passed
-      # ("Xcode took 3740.89 seconds to acknowledge that testing finished"),
-      # so each try has ten minutes, and a second one starts on a fresh
-      # simulator. A test that fails is not tried again.
+      # parallel, and a clone that does not boot in time fails the job. It has
+      # the newest iOS on the runner, the one this Xcode comes with.
+      # The runner's simulator or Xcode sometimes hangs, once for an hour after
+      # the test had passed ("Xcode took 3740.89 seconds to acknowledge that
+      # testing finished"), so booting and testing have ten minutes each, and a
+      # second try starts on an erased simulator. A failing test is not retried.
       - name: XCTest (RunnerTests) on an iPhone simulator
         working-directory: ios
+        timeout-minutes: 45
         run: |
           udid=$(xcrun simctl list devices available --json | jq -r '
             [.devices | to_entries[]
-              | select(.key | test("SimRuntime\\.iOS-"))
-              | .value[] | select(.name | startswith("iPhone"))][0].udid // empty')
+              | select(.key | test("SimRuntime\\.iOS-[0-9-]+$"))
+              | .version = (.key | sub(".*iOS-"; "") | split("-") | map(tonumber))
+              | .iphones = [.value[] | select(.name | startswith("iPhone"))]
+              | select(.iphones != [])]
+            | sort_by(.version) | last | .iphones[0].udid // empty')
           if [ -z "$udid" ]; then
             echo "::error::No iPhone simulator on this runner"
             exit 1
           fi
+          # macOS has no `timeout`; the alarm outlives the exec and ends the
+          # command with SIGALRM, exit status 142.
+          limit() { perl -e 'alarm shift; exec @ARGV' 600 "$@"; }
           for try in 1 2; do
-            xcrun simctl bootstatus "$udid" -b
             status=0
-            # macOS has no `timeout`; the alarm outlives the exec and ends
-            # xcodebuild with SIGALRM, exit status 142.
-            perl -e 'alarm shift; exec @ARGV' 600 \
-              xcodebuild test-without-building \
-              -workspace Runner.xcworkspace \
-              -scheme Runner \
-              -configuration Debug \
-              -parallel-testing-enabled NO \
-              -collect-test-diagnostics never \
-              -derivedDataPath "$RUNNER_TEMP/ios-tests" \
-              -destination "id=$udid" || status=$?
+            date
+            limit xcrun simctl bootstatus "$udid" -b || status=$?
+            date
+            if [ "$status" -eq 0 ]; then
+              limit xcodebuild test-without-building \
+                -workspace Runner.xcworkspace \
+                -scheme Runner \
+                -configuration Debug \
+                -parallel-testing-enabled NO \
+                -collect-test-diagnostics never \
+                -derivedDataPath "$RUNNER_TEMP/ios-tests" \
+                -destination "id=$udid" || status=$?
+              date
+            fi
             [ "$status" -eq 142 ] || exit "$status"
-            echo "::warning::xcodebuild did not end within ten minutes (try $try)"
+            echo "::warning::The simulator or Xcode did not end within ten minutes (try $try)"
+            top -l 1 -o cpu -n 12 || true
             xcrun simctl shutdown "$udid" || true
-            xcrun simctl erase "$udid"
+            xcrun simctl erase "$udid" || true
           done
           exit 1
