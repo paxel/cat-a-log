@@ -54,6 +54,7 @@ pub mod share;
 pub mod signing;
 pub mod sync;
 pub mod tiles;
+pub mod tls;
 pub mod units;
 
 pub use appointments::{Appointment, AppointmentAlert};

@@ -12,7 +12,7 @@ name = "catlog_core"
 [dependencies]
 # AXT files to and from other apps (cat-1041).
 axt-protocol = "0.5.0"
-rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 serde = { version = "1.0", features = ["derive"] }
 # Documents keep their keys in the order the phones write them.
 serde_json = { version = "1.0", features = ["preserve_order"] }
@@ -32,13 +32,14 @@ ocrs = "0.14"
 rten = "0.28"
 regex = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
-ureq = { version = "3", default-features = false, features = ["rustls"] }
+# "rustls" would bring aws-lc-rs beside ring; catlog-core's tls.rs names ring instead.
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
 # The in-person host: its own self-signed certificate, served over TLS.
 rcgen = "0.14"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 
 [dev-dependencies]
-lopdf = "0.47"
+lopdf = "0.48"
 rqrr = "0.11"
 tempfile = "3.10"
 

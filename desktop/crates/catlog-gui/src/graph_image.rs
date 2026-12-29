@@ -368,7 +368,7 @@ mod tests {
         };
         assert!(graph_image(&one, &fonts).is_none());
         let color = to_color_image(&full);
-        assert_eq!(color.size, [WIDTH as usize, HEIGHT as usize]);
+        assert_eq!(color.resolution(), [WIDTH as usize, HEIGHT as usize]);
         if std::env::var_os("GRAPH_PNG").is_some() {
             let out = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target");
             let _ = std::fs::create_dir_all(&out);

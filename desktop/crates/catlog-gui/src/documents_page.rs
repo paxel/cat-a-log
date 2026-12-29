@@ -823,7 +823,8 @@ impl DocumentPage {
                         egui::Image::from_texture(texture)
                             .fit_to_exact_size(egui::vec2(
                                 width,
-                                width * texture.size()[1] as f32 / texture.size()[0] as f32,
+                                width * texture.resolution()[1] as f32
+                                    / texture.resolution()[0] as f32,
                             ))
                             .corner_radius(4.0),
                     );

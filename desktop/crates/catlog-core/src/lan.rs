@@ -524,8 +524,9 @@ impl Gate {
 }
 
 fn server_config(identity: &Identity) -> Result<Arc<rustls::ServerConfig>> {
-    // The process provider: `ring`, the only one the crate features name.
-    let config = rustls::ServerConfig::builder()
+    let config = rustls::ServerConfig::builder_with_provider(crate::tls::provider())
+        .with_safe_default_protocol_versions()
+        .map_err(|e| Error::Invalid(format!("tls: {e}")))?
         .with_no_client_auth()
         .with_single_cert(
             vec![CertificateDer::from(identity.cert_der.clone())],
@@ -951,11 +952,7 @@ mod tests {
         // The phone pins the certificate by its fingerprint; here the
         // loopback is trusted outright.
         let config = ureq::Agent::config_builder()
-            .tls_config(
-                ureq::tls::TlsConfig::builder()
-                    .disable_verification(true)
-                    .build(),
-            )
+            .tls_config(crate::tls::client().disable_verification(true).build())
             .http_status_as_error(false)
             .build();
         ureq::Agent::new_with_config(config)
